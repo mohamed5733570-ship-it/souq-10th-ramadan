@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سوق العاشر من رمضان</title>
+<meta name="claude:search" content="نموذج تجريبي لمتجر إلكتروني محلي لمدينة العاشر من رمضان بتصميم شبيه بنون وأمازون: هيدر أصفر وبحث وبنرات وأقسام وعروض ومحلات ومنتجات بأسعار وتقييمات، مع شريط تنقل سفلي. المنتجات أمثلة.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#E9E5D8;--card:#FBF9F2;--ink:#1D2A22;--mute:#667064;--line:#D8D2C2;--soft:#EFEADC;--y:#1F6B47;--blue:#1F6B47;--red:#C8452D;--am:#E0A21B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A15;--card:#1B261F;--ink:#EDF2EC;--mute:#A3B0A3;--line:#2B3A30;--soft:#223027;--y:#1F6B47;--blue:#7BD0A0;--am:#E0A21B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121A15;--card:#1B261F;--ink:#EDF2EC;--mute:#A3B0A3;--line:#2B3A30;--soft:#223027;--y:#1F6B47;--blue:#7BD0A0;--am:#E0A21B;color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,system-ui,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.top{background:var(--y);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding:8px 14px 10px}
+.row{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.5rem;letter-spacing:-.5px}
+.loc{font-size:.8rem;font-weight:600}
+.sbx{max-width:900px;margin:8px auto 0;display:flex;background:#fff;border-radius:10px;overflow:hidden}
+.sbx input{flex:1;min-width:0;border:0;font:inherit;padding:11px 14px;background:#fff;color:#111}
+.sbx button{border:0;background:var(--am);color:#1D2A22;padding:0 18px;font-size:1.1rem;cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:12px 12px 96px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ban{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.b{flex:0 0 88%;scroll-snap-align:center;border-radius:16px;padding:22px 18px;min-height:130px;display:flex;flex-direction:column;justify-content:center}
+.b h2{margin:0;font-size:1.35rem;line-height:1.3}.b p{margin:4px 0 0;font-size:.9rem;opacity:.9}
+.b1{background:#1F6B47;color:#fff}.b2{background:#E0A21B;color:#1D2A22}.b3{background:#B85C38;color:#fff}
+@media(min-width:640px){.b{flex-basis:48%}}
+.circ{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 4px}
+.circ a{flex:0 0 74px;text-align:center;font-size:.78rem;font-weight:600;line-height:1.3}
+.circ span{display:flex;width:64px;height:64px;margin:0 auto 4px;border-radius:50%;background:var(--card);border:1px solid var(--line);align-items:center;justify-content:center;font-size:1.9rem}
+.sec{background:var(--card);border-radius:14px;padding:14px 12px;margin-top:12px}
+.sec h2{margin:0 0 10px;font-size:1.05rem;display:flex;justify-content:space-between;align-items:baseline}
+.sec h2 a{font-size:.82rem;color:var(--blue);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.hs{display:flex;gap:10px;overflow-x:auto}.hs>*{flex:0 0 150px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:block;position:relative}
+.ph{background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:3rem;aspect-ratio:1/1}
+.big{font-size:7rem;border-radius:14px}
+.cb{padding:8px 10px 10px}.cb h3{margin:0;font-size:.9rem;line-height:1.4;font-weight:600}.cb small{color:var(--mute)}
+.pr{font-weight:800;font-size:1.02rem}.pr s{color:var(--mute);font-weight:400;font-size:.8rem;margin-inline-start:6px}
+.rt{font-size:.78rem;color:var(--mute)}.rt b{color:#F2A900}
+.dc{position:absolute;top:8px;inset-inline-start:8px;background:var(--red);color:#fff;font-size:.75rem;font-weight:800;padding:1px 8px;border-radius:6px}
+.pn{background:var(--card);border-radius:14px;padding:16px;margin-top:12px}.pn h1{margin:0 0 4px;font-size:1.3rem}
+.mute{color:var(--mute)}
+.btn{display:block;text-align:center;font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 18px;background:var(--am);color:#1D2A22;cursor:pointer;margin-top:12px}
+.chip{display:inline-block;background:var(--soft);border-radius:999px;padding:2px 12px;font-size:.8rem;margin:8px 6px 0 0}
+label{display:block;font-weight:600;margin:12px 0 4px}
+.in{width:100%;font:inherit;padding:11px 13px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ok{background:var(--soft);border-radius:10px;padding:12px;margin-top:12px;font-weight:600}
+.crumb{font-size:.82rem;color:var(--mute);margin:6px 2px}
+.tabs{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
+.tabs a{flex:1;text-align:center;font-size:.72rem;font-weight:600;color:var(--mute)}.tabs span{display:block;font-size:1.35rem;line-height:1.2}
+.tabs a.on{color:var(--ink)}.tabs a.on span{filter:none}.tabs a.on{border-top:3px solid var(--y);margin-top:-6px;padding-top:3px}
+footer{text-align:center;color:var(--mute);font-size:.8rem;padding:0 16px 100px}
+</style>
+</head>
+<body>
+<div class="top"><div class="row"><a class="logo" href="#home" aria-label="سوق العاشر"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E0A21B"/><path d="M13 16C13 5.5 27 5.5 27 16" fill="none" stroke="#1F6B47" stroke-width="2.2" stroke-linecap="round"/><path d="M10 16h20l2 18H8z" fill="#1F6B47" stroke="#1F6B47" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="#E0A21B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 23.4l1.9-1.4v8"/><ellipse cx="23" cy="26" rx="2.9" ry="4.1"/></g></svg><span>سوق العاشر</span></a><span class="loc">📍 التوصيل لـ العاشر من رمضان</span></div>
+<div class="sbx"><input id="hq" placeholder="ابحث عن منتج أو محل" aria-label="بحث" onkeydown="if(event.key==='Enter')go()"><button onclick="go()" aria-label="بحث">🔍</button></div></div>
+<main id="app"></main>
+<footer>نسخة تجريبية. المحلات والمنتجات والأسعار أمثلة فقط.<br><a href="#privacy" style="text-decoration:underline">سياسة الخصوصية</a></footer>
+<nav class="tabs"><a href="#home" id="t-home"><span>🏠</span>الرئيسية</a><a href="#cats" id="t-cats"><span>🗂️</span>الأقسام</a><a href="#shops" id="t-shops"><span>🏪</span>المحلات</a><a href="#join" id="t-join"><span>➕</span>سجّل محلك</a></nav>
+<script>
+var C=[{id:"fashion",n:"ملابس وأحذية",e:"👕"},{id:"phones",n:"موبايلات",e:"📱"},{id:"home",n:"أجهزة منزلية",e:"🔌"},{id:"food",n:"بقالة",e:"🛒"},{id:"office",n:"أدوات مكتبية",e:"✏️"},{id:"auto",n:"سيارات",e:"🚗"}];
+var S=[
+{id:1,n:"معرض النور للأجهزة",c:"home",a:"الحي الأول",w:"201000000001",d:"ثلاجات وغسالات وبوتاجازات بالتقسيط والضمان."},
+{id:2,n:"الأناقة للملابس",c:"fashion",a:"المجاورة 12",w:"201000000002",d:"ملابس رجالي وأطفال وأحذية بأسعار المصنع."},
+{id:3,n:"سنتر الأمل",c:"phones",a:"الحي الثاني",w:"201000000003",d:"موبايلات وإكسسوارات وصيانة."},
+{id:4,n:"سوبر ماركت الخير",c:"food",a:"المجاورة 5",w:"201000000004",d:"بقالة ومنظفات مع توصيل للمنازل."},
+{id:5,n:"مكتبة النيل",c:"office",a:"الحي الأول",w:"201000000005",d:"أدوات مدرسية ومكتبية وطباعة."},
+{id:6,n:"الأمانة لقطع الغيار",c:"auto",a:"المنطقة الصناعية",w:"201000000006",d:"زيوت وفلاتر وبطاريات لكل الماركات."}];
+var P=[
+{id:1,s:1,n:"ثلاجة 14 قدم",pr:"18,500",o:"21,000",r:"4.6",e:"🧊"},{id:2,s:1,n:"غسالة أوتوماتيك",pr:"14,200",o:"15,900",r:"4.5",e:"🧺"},
+{id:3,s:2,n:"قميص رجالي قطن",pr:"350",o:"450",r:"4.3",e:"👔"},{id:4,s:2,n:"حذاء رياضي",pr:"620",r:"4.4",e:"👟"},
+{id:5,s:3,n:"موبايل 128 جيجا",pr:"8,900",o:"9,800",r:"4.7",e:"📱"},{id:6,s:3,n:"سماعة بلوتوث",pr:"450",o:"600",r:"4.2",e:"🎧"},
+{id:7,s:4,n:"سلة بقالة أساسية",pr:"520",r:"4.5",e:"🧺"},{id:8,s:4,n:"زيت عباد الشمس 1 لتر",pr:"75",r:"4.6",e:"🫒"},
+{id:9,s:5,n:"شنطة مدرسية",pr:"280",o:"350",r:"4.4",e:"🎒"},{id:10,s:5,n:"طقم أدوات مكتبية",pr:"120",r:"4.3",e:"✏️"},
+{id:11,s:6,n:"بطارية سيارة",pr:"2,300",o:"2,700",r:"4.5",e:"🔋"},{id:12,s:6,n:"زيت موتور 4 لتر",pr:"680",r:"4.6",e:"🛢️"}];
+var K={fashion:"#D98E6A",phones:"#6FA0C8",home:"#D9A93F",food:"#72AE72",office:"#A592C4",auto:"#7E8E8F"};
+var Q="",app=document.getElementById("app");
+function sh(i){return S.filter(function(s){return s.id==i})[0]}
+function ct(i){return C.filter(function(c){return c.id==i})[0]}
+function num(x){return +String(x).replace(/,/g,"")}
+function pc(p){var d=p.o?Math.round((1-num(p.pr)/num(p.o))*100):0;return '<a class="card" href="#product-'+p.id+'">'+(d?'<span class="dc">-'+d+'%</span>':'')+'<div class="ph" style="background:'+K[sh(p.s).c]+'44">'+p.e+'</div><div class="cb"><h3>'+p.n+'</h3><div class="rt"><b>★</b> '+p.r+'</div><div class="pr">'+p.pr+' ج.م'+(p.o?'<s>'+p.o+'</s>':'')+'</div><small>'+sh(p.s).n+'</small></div></a>'}
+function sc(s){return '<a class="card" href="#shop-'+s.id+'"><div class="ph" style="background:'+K[s.c]+'">'+ct(s.c).e+'</div><div class="cb"><h3>'+s.n+'</h3><small>'+s.a+'</small></div></a>'}
+function wa(s,t){return '<a class="btn" href="https://wa.me/'+s.w+'">'+t+'</a>'}
+function go(){Q=document.getElementById("hq").value.trim();if(location.hash==="#search")route();else location.hash="search"}
+function circ(){return '<div class="circ">'+C.map(function(c){return '<a href="#cat-'+c.id+'"><span style="background:'+K[c.id]+'">'+c.e+'</span>'+c.n+'</a>'}).join("")+'</div>'}
+function home(){return '<div class="ban"><div class="b b1"><h2>كل محلات العاشر في مكان واحد</h2><p>اطلب من جارك التاجر وخلّص في نفس اليوم</p></div><div class="b b2"><h2>عروض الأجهزة المنزلية</h2><p>ثلاجات وغسالات بالتقسيط والضمان</p></div><div class="b b3"><h2>ملابس وأحذية بأسعار المصنع</h2><p>من محلات الحي الأول والمجاورات</p></div></div>'
++circ()
++'<div class="sec"><h2>عروض اليوم <a href="#cats">عرض الكل</a></h2><div class="hs">'+P.filter(function(p){return p.o}).map(pc).join("")+'</div></div>'
++'<div class="sec"><h2>محلات مميزة <a href="#shops">كل المحلات</a></h2><div class="hs">'+S.map(sc).join("")+'</div></div>'
++'<div class="sec"><h2>وصل حديثاً</h2><div class="grid">'+P.slice(0,8).map(pc).join("")+'</div></div>'
++'<div class="sec" style="text-align:center"><h2 style="justify-content:center">عندك محل في العاشر؟</h2><p class="mute">اعرض منتجاتك ببلاش وخلّي أهل العاشر يوصلولك.</p><a class="btn" href="#join">سجّل محلك</a></div>'}
+function cats(){return '<div class="sec"><h2>كل الأقسام</h2><div class="grid">'+C.map(function(c){return '<a class="card" href="#cat-'+c.id+'"><div class="ph" style="background:'+K[c.id]+'">'+c.e+'</div><div class="cb"><h3>'+c.n+'</h3></div></a>'}).join("")+'</div></div>'}
+function shops(){return '<div class="sec"><h2>كل المحلات</h2><div class="grid">'+S.map(sc).join("")+'</div></div>'}
+function cat(i){var c=ct(i);if(!c)return home();return '<div class="crumb"><a href="#home">الرئيسية</a> / '+c.n+'</div>'+circ()+'<div class="sec"><h2>محلات '+c.n+'</h2><div class="grid">'+S.filter(function(s){return s.c==i}).map(sc).join("")+'</div></div><div class="sec"><h2>منتجات '+c.n+'</h2><div class="grid">'+P.filter(function(p){return sh(p.s).c==i}).map(pc).join("")+'</div></div>'}
+function shop(i){var s=sh(i);if(!s)return home();var c=ct(s.c);return '<div class="crumb"><a href="#home">الرئيسية</a> / <a href="#cat-'+c.id+'">'+c.n+'</a> / '+s.n+'</div><div class="pn"><h1>'+s.n+'</h1><div class="mute">📍 '+s.a+' - العاشر من رمضان</div><a class="btn" style="background:var(--card);color:var(--ink);border:2px solid var(--line)" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.n+' العاشر من رمضان')+'">📍 افتح الموقع على الخريطة</a><p>'+s.d+'</p><span class="chip">★ محل موثّق</span><span class="chip">رد سريع</span>'+wa(s,"كلّم المحل على واتساب")+'</div><div class="sec"><h2>منتجات المحل</h2><div class="grid">'+P.filter(function(p){return p.s==i}).map(pc).join("")+'</div></div>'}
+function prod(i){var p=P.filter(function(x){return x.id==i})[0];if(!p)return home();var s=sh(p.s),d=p.o?Math.round((1-num(p.pr)/num(p.o))*100):0;return '<div class="crumb"><a href="#home">الرئيسية</a> / <a href="#shop-'+s.id+'">'+s.n+'</a></div><div class="pn"><div class="ph big">'+p.e+'</div><h1 style="margin-top:12px">'+p.n+'</h1><div class="rt"><b>★</b> '+p.r+'</div><div class="pr" style="font-size:1.5rem">'+p.pr+' ج.م'+(p.o?'<s>'+p.o+'</s> <span class="dc" style="position:static;display:inline-block">-'+d+'%</span>':'')+'</div><span class="chip">📦 متوفر في العاشر</span><span class="chip">💬 تواصل مباشر مع المحل</span><p class="mute">يُباع في <a href="#shop-'+s.id+'"><b>'+s.n+'</b></a> - '+s.a+'</p>'+wa(s,"اطلب عبر واتساب")+'</div><div class="sec"><h2>منتجات مشابهة</h2><div class="hs">'+P.filter(function(x){return x.id!=i&&sh(x.s).c==s.c||x.id!=i&&x.id%4==i%4}).slice(0,4).map(pc).join("")+'</div></div>'}
+function res(){var k=Q,ps=P.filter(function(p){return !k||p.n.indexOf(k)>-1}),ss=S.filter(function(s){return !k||s.n.indexOf(k)>-1||s.d.indexOf(k)>-1});return '<div class="crumb"><a href="#home">الرئيسية</a> / نتائج البحث</div>'+(ss.length?'<div class="sec"><h2>محلات</h2><div class="grid">'+ss.map(sc).join("")+'</div></div>':'')+(ps.length?'<div class="sec"><h2>منتجات</h2><div class="grid">'+ps.map(pc).join("")+'</div></div>':'')+(ps.length||ss.length?'':'<p class="mute" style="text-align:center;padding:30px 0">مفيش نتيجة. جرّب كلمة تانية.</p>')}
+function join(){return '<div class="pn"><h1>سجّل محلك</h1><p class="mute">التسجيل ببلاش. سيب بياناتك وهنتواصل معاك.</p><label>اسم المحل</label><input class="in"><label>نوع النشاط</label><select class="in">'+C.map(function(c){return '<option>'+c.n+'</option>'}).join("")+'</select><label>رقم الواتساب</label><input class="in" inputmode="tel"><label>عنوان المحل أو لينك الموقع على خرائط جوجل (اختياري)</label><input class="in"><button class="btn" style="width:100%" onclick="document.getElementById(\'jo\').hidden=false">إرسال الطلب</button><div class="ok" id="jo" hidden>شكراً! في النسخة النهائية هيوصلنا طلبك ونتواصل معاك. دي نسخة تجريبية ومفيش بيانات بتتحفظ.</div></div>'}
+function about(){return '<div class="pn"><h1>عن سوق العاشر من رمضان</h1><p>موقع بيجمع محلات وتجار العاشر من رمضان في مكان واحد، عشان أي حد محتاج حاجة يلاقيها حواليه وبسرعة، من غير ما يسافر أو يستنى شحن.</p></div>'}
+function privacy(){return '<div class="pn"><h1>سياسة الخصوصية</h1><p class="mute">آخر تحديث: ديسمبر 2026</p><h3>النسخة التجريبية</h3><p>هذه النسخة للتجربة فقط ولا تجمع أي بيانات عن زوارها.</p><h3>عند الإطلاق الرسمي</h3><p>هنجمع بيانات استخدام مجهولة: الصفحات اللي بتفتحها، كلمات البحث، الضغطات، نوع الجهاز، والمدينة بشكل تقريبي. بنستخدم أدوات تحليل زي Google Analytics وMicrosoft Clarity عشان نحسّن الموقع ونفهم الناس محتاجة إيه.</p><h3>بيانات التجار</h3><p>اسم المحل ونشاطه وعنوانه ورقم الواتساب بتتعرض للعملاء علناً، لأن الغرض من الموقع هو التواصل مع المحل.</p><h3>التواصل على واتساب</h3><p>لما تضغط على زر واتساب بتكلّم المحل مباشرة، ومحادثتك معاه تخضع لسياسة واتساب.</p><h3>حماية البيانات</h3><p>ما بنبيعش بياناتك لأي حد. وتقدر تطلب منا حذف بياناتك أي وقت عن طريق صفحة التواصل معنا.</p></div>'}
+function route(){var h=location.hash.slice(1)||"home",p=h.split("-"),v=p[0],a=p.slice(1).join("-"),o;
+o=v=="cat"?cat(a):v=="cats"?cats():v=="shops"?shops():v=="shop"?shop(a):v=="product"?prod(a):v=="search"?res():v=="join"?join():v=="about"?about():v=="privacy"?privacy():home();
+app.innerHTML=o;["home","cats","shops","join"].forEach(function(t){document.getElementById("t-"+t).className=(t==v||(t=="cats"&&v=="cat")||(t=="shops"&&v=="shop"))?"on":""});
+if(v!="search")window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
