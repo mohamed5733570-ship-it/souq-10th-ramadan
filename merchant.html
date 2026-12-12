@@ -7,28 +7,43 @@
 <title>حساب التاجر - سوق العاشر</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#E9E5D8;--card:#FBF9F2;--ink:#1D2A22;--mu:#667064;--line:#D8D2C2;--g:#1F6B47;--am:#E0A21B;--red:#C8452D;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#121A15;--card:#1B261F;--ink:#EDF2EC;--mu:#A3B0A3;--line:#2B3A30;color-scheme:dark}}
+:root{--bg:#F1F3EE;--card:#fff;--ink:#1D2A22;--mu:#667064;--line:#E2E5DC;--g:#1F6B47;--am:#F2B01E;--red:#C8452D;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1511;--card:#1A241D;--ink:#EDF2EC;--mu:#A3B0A3;--line:#2B3A30;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,system-ui,sans-serif;line-height:1.6;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.top{background:var(--g);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.top a{color:#fff;font-weight:800;text-decoration:none;font-size:1.1rem}
-main{max-width:640px;margin:0 auto;padding:14px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.box h3{margin:0 0 6px}
+.top{background:var(--g);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:5}
+.top a{color:#fff;font-weight:800;text-decoration:none;font-size:1.15rem}
+main{max-width:760px;margin:0 auto;padding:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.box h3{margin:0 0 8px}
 .mu{color:var(--mu);font-size:.9rem}
-.ok{background:var(--card);border:2px solid var(--g);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600}
-.er{background:var(--card);border:2px solid var(--red);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600}
-.tb{display:flex;gap:6px;margin-bottom:12px}.tb button{flex:1}
+.ok,.er{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+.ok{border:2px solid var(--g)}.er{border:2px solid var(--red)}
+.hero{background:var(--g);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px}
+.hero h2{margin:0 0 6px;font-size:1.3rem}.hero a{color:#fff;font-weight:700}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:700;background:var(--am);color:#1D2A22;margin-inline-end:8px}
+.tb{display:flex;gap:6px;margin-bottom:14px}.tb button{flex:1}
 button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;background:var(--g);color:#fff;cursor:pointer}
+button:disabled{opacity:.6}
 button.g{background:var(--card);color:var(--ink);border:2px solid var(--line)}
 button.on{background:var(--am);color:#1D2A22}
 button.r{background:var(--red)}
+button.am{background:var(--am);color:#1D2A22;font-size:1.05rem;padding:13px}
 button.w{width:100%;margin-top:4px}
 input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:4px 0 8px}
 label{font-weight:600;font-size:.9rem}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
-.bs{display:flex;gap:6px}.bs button{padding:5px 10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(min-width:640px){.g2{grid-template-columns:repeat(3,1fr)}}
+.pcd{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.im{position:relative;aspect-ratio:1/1;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:3.2rem;overflow:hidden}
+.im img{width:100%;height:100%;object-fit:cover}
+.dc{position:absolute;top:8px;inset-inline-start:8px;background:var(--red);color:#fff;font-size:.75rem;font-weight:800;padding:1px 8px;border-radius:6px;z-index:1}
+.in2{padding:8px 10px 10px}.in2 b{display:block;font-size:.92rem;line-height:1.4}
+.pr{font-weight:800;color:var(--g);margin:2px 0 8px}.pr s{color:var(--mu);font-weight:400;font-size:.8rem}
+.bs{display:flex;gap:6px}.bs button{flex:1;padding:6px 8px;font-size:.85rem}
+.up{position:relative;border:2px dashed var(--line);border-radius:12px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;color:var(--mu);margin-bottom:10px;background:var(--bg)}
+.up img{width:100%;max-height:280px;object-fit:contain}
+.up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 a{color:var(--g);font-weight:600}
 </style>
 </head>
@@ -60,29 +75,40 @@ authCall("signup",{email:e,password:p}).then(function(d){if(!d.access_token){say
 A={t:d.access_token,r:d.refresh_token};save();return api("shops","POST",s).then(function(){MSG="تم إنشاء حسابك وإرسال طلب محلك. هنراجعه ونتواصل معاك على الواتساب.";BAD=false;load()})}).catch(function(){say("حصلت مشكلة. جرّب تاني بعد شوية.",true)})}
 function login(){var e=V("le"),p=document.getElementById("lp").value;if(!e||!p)return;say("جاري الدخول...");authCall("token?grant_type=password",{email:e,password:p}).then(function(d){if(!d.access_token)throw 0;A={t:d.access_token,r:d.refresh_token};save();MSG="";load()}).catch(function(){say("الإيميل أو الباسورد غلط.",true)})}
 function load(){M.innerHTML='<p class="mu">جاري التحميل...</p>';api("shops?select=*&owner_id=eq."+q(uid())).then(function(a){SH=a[0]||null;if(!SH||SH.status!="approved"){PR=[];return[]}return api("products?select=*&shop_id=eq."+q(SH.id)+"&order=created_at.desc")}).then(function(p){PR=p;document.getElementById("out").hidden=false;draw()}).catch(function(e){if(e.message!="auth")M.innerHTML='<div class="er">مش قادر أحمّل البيانات. جرّب تاني بعد شوية.</div>'})}
-function prow(p){var o=OPEN[p.id];return '<div class="row" data-p="'+esc(p.id)+'"><div style="flex:1"><div>'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;vertical-align:middle"> ':esc(p.emoji||"🛍️")+' ')+'<b>'+esc(p.name)+'</b> - '+esc(p.price)+' ج.م'+(p.old_price?' <span class="mu">(كان '+esc(p.old_price)+')</span>':'')+'</div>'+(o?'<input name="n" value="'+esc(p.name)+'"><input name="p" inputmode="decimal" value="'+esc(p.price)+'"><input name="o" inputmode="decimal" placeholder="السعر قبل الخصم" value="'+esc(p.old_price||"")+'"><input name="e" placeholder="رمز" value="'+esc(p.emoji||"")+'"><label>صورة جديدة (اختياري)</label><input name="i" type="file" accept="image/*"><button data-a="ps">حفظ</button>':'')+'</div><div class="bs"><button class="g" data-a="pe">'+(o?"إغلاق":"تعديل")+'</button><button class="r" data-a="pd">حذف</button></div></div>'}
+var TAB="p",FORM=null;
+function pcard(p){var d=Number(p.old_price)>Number(p.price)?Math.round((1-p.price/p.old_price)*100):0;return '<div class="pcd" data-p="'+esc(p.id)+'"><div class="im">'+(d?'<span class="dc">-'+d+'%</span>':'')+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="" loading="lazy">':'<span>'+esc(p.emoji||"🛍️")+'</span>')+'</div><div class="in2"><b>'+esc(p.name)+'</b><div class="pr">'+esc(p.price)+' ج.م'+(p.old_price?' <s>'+esc(p.old_price)+'</s>':'')+'</div><div class="bs"><button class="g" data-a="pe">تعديل</button><button class="r" data-a="pd">حذف</button></div></div></div>'}
+function pform(p){p=p||{};var e=!!p.id;return '<div class="box"><h3>'+(e?"تعديل المنتج":"إضافة منتج جديد")+'</h3><div class="up"><img id="pv" alt="" '+(p.image_url?'src="'+esc(p.image_url)+'"':'hidden')+'><div id="ph0" '+(p.image_url?'hidden':'')+'>🖼️<br>اضغط هنا لاختيار صورة المنتج</div><input id="pi" type="file" accept="image/*"></div><div class="er" id="fe" hidden></div><label>اسم المنتج</label><input id="pn" value="'+esc(p.name||"")+'"><label>السعر (ج.م)</label><input id="pp" inputmode="decimal" value="'+esc(p.price||"")+'"><label>السعر قبل الخصم (اختياري)</label><input id="po" inputmode="decimal" value="'+esc(p.old_price||"")+'"><label>رمز المنتج (إيموجي، لو مفيش صورة)</label><input id="pe" value="'+esc(p.emoji||"")+'"><button class="w am" data-a="'+(e?"ps":"pa")+'">'+(e?"حفظ التعديلات":"إضافة المنتج")+'</button><button class="g w" data-a="pc">إلغاء</button></div>'}
+function ferr(t){var x=document.getElementById("fe");x.textContent=t;x.hidden=false;x.scrollIntoView({block:"center"})}
 function draw(){var h=(MSG?'<div class="'+(BAD?'er':'ok')+'">'+esc(MSG)+'</div>':'');document.getElementById("out").hidden=!A;
 if(!A){h+='<div class="tb"><button class="'+(MODE=="login"?"on":"g")+'" data-a="m1">دخول</button><button class="'+(MODE=="new"?"on":"g")+'" data-a="m2">حساب جديد</button></div>';
 if(MODE=="login")h+='<div class="box"><h3>دخول التاجر</h3><label>الإيميل</label><input id="le" type="email" autocomplete="username"><label>الباسورد</label><input id="lp" type="password" autocomplete="current-password"><button class="w" data-a="li">دخول</button></div>';
 else h+='<div class="box"><h3>حساب جديد لمحلك</h3><p class="mu">التسجيل ببلاش. بعد ما نراجع طلبك ونقبله، تقدر تضيف منتجاتك بنفسك.</p>'+shopForm()+'<label>الإيميل (هتدخل بيه)</label><input id="se" type="email" autocomplete="username"><label>الباسورد (6 حروف على الأقل)</label><input id="sp" type="password" autocomplete="new-password"><button class="w" data-a="su">إنشاء الحساب</button></div>';
 M.innerHTML=h;return}
 if(!SH){M.innerHTML=h+'<div class="box"><h3>بيانات محلك</h3><p class="mu">حسابك جاهز. كمّل بيانات المحل وابعت الطلب.</p>'+shopForm()+'<button class="w" data-a="ns">إرسال طلب المحل</button></div>';return}
-var st=SH.status;h+='<div class="'+(st=="approved"?"ok":"er")+'">'+(st=="approved"?'✅ محلك ظاهر في الموقع. <a href="index.html#shop-'+esc(SH.id)+'">افتح صفحة محلك</a>':st=="pending"?'⏳ طلب محلك تحت المراجعة. هنكلمك على الواتساب.':'❌ الطلب اتّرفض. كلّمنا على الواتساب لو عايز تعرف السبب.')+'</div>';
-h+='<div class="box"><h3>'+esc(SH.name)+'</h3>'+shopForm()+'<label>وصف المحل</label><textarea id="sd" rows="2">'+esc(SH.description)+'</textarea><button class="w" data-a="sv">حفظ بيانات المحل</button></div>';
-if(st=="approved"){h+='<div class="box"><h3>إضافة منتج</h3><label>اسم المنتج</label><input id="pn"><label>السعر (ج.م)</label><input id="pp" inputmode="decimal"><label>السعر قبل الخصم (اختياري)</label><input id="po" inputmode="decimal"><label>صورة المنتج</label><input id="pi" type="file" accept="image/*"><label>رمز المنتج (إيموجي، لو مفيش صورة)</label><input id="pe"><button class="w" data-a="pa">إضافة</button></div><div class="box"><h3>منتجاتك ('+PR.length+')</h3>'+(PR.length?PR.map(prow).join(""):'<p class="mu">لسه مضفتش منتجات.</p>')+'</div>'}
+var st=SH.status,ap=st=="approved",sf='<div class="box"><h3>بيانات المحل</h3>'+shopForm()+'<label>وصف المحل</label><textarea id="sd" rows="2">'+esc(SH.description)+'</textarea><button class="w" data-a="sv">حفظ بيانات المحل</button></div>';
+h+='<div class="hero"><h2>'+esc(SH.name)+'</h2><span class="chip">'+(ap?"✅ ظاهر في الموقع":st=="pending"?"⏳ تحت المراجعة":"❌ مرفوض")+'</span>'+(ap?'<a href="index.html#shop-'+esc(SH.id)+'">شوف صفحة محلك</a>':'')+(st=="pending"?'<div style="margin-top:6px">هنراجع طلبك ونكلمك على الواتساب.</div>':st=="rejected"?'<div style="margin-top:6px">كلّمنا على الواتساب لو عايز تعرف السبب.</div>':'')+'</div>';
+if(!ap){M.innerHTML=h+sf;return}
+h+='<div class="tb"><button class="'+(TAB=="p"?"on":"g")+'" data-a="t1">📦 المنتجات ('+PR.length+')</button><button class="'+(TAB=="s"?"on":"g")+'" data-a="t2">🏪 بيانات المحل</button></div>';
+if(TAB=="s")h+=sf;
+else if(FORM!==null)h+=pform(FORM=="new"?null:PR.filter(function(x){return x.id==FORM})[0]);
+else h+='<button class="w am" data-a="nw">＋ إضافة منتج جديد</button>'+(PR.length?'<div class="g2">'+PR.map(pcard).join("")+'</div>':'<div class="box" style="text-align:center;margin-top:12px"><div style="font-size:3rem">📦</div><h3>لسه مضفتش منتجات</h3><p class="mu">اضغط على "إضافة منتج جديد" وارفع أول منتج بصورته.</p></div>');
 M.innerHTML=h}
-function run(p,ok){p.then(function(){if(ok){MSG=ok;BAD=false}load()}).catch(function(e){if(e.message!="auth")say("حصلت مشكلة. جرّب تاني.",true)})}
+function run(p,ok){p.then(function(){FORM=null;if(ok){MSG=ok;BAD=false}load()}).catch(function(e){if(e.message!="auth")say("حصلت مشكلة. جرّب تاني.",true)})}
+function readP(){var n=V("pn"),pr=parseFloat(V("pp")),o=parseFloat(V("po"));if(!n||isNaN(pr)||pr<=0){ferr("اكتب اسم المنتج والسعر.");return null}if(!isNaN(o)&&o<=pr){ferr("السعر قبل الخصم لازم يكون أكبر من السعر.");return null}return{name:n,price:pr,old_price:isNaN(o)?null:o,emoji:V("pe")||null}}
+M.addEventListener("change",function(e){if(e.target.id!="pi")return;var f=e.target.files[0];if(f){var v=document.getElementById("pv");v.src=URL.createObjectURL(f);v.hidden=false;document.getElementById("ph0").hidden=true}});
 M.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a;MSG="";
 if(a=="m1"){MODE="login";draw()}else if(a=="m2"){MODE="new";draw()}else if(a=="li")login();else if(a=="su")signup();
+else if(a=="t1"){TAB="p";FORM=null;draw()}else if(a=="t2"){TAB="s";draw()}
+else if(a=="nw"){FORM="new";draw();window.scrollTo(0,0)}else if(a=="pc"){FORM=null;draw()}
 else if(a=="ns"){var s=shopOk();if(s)run(api("shops","POST",s),"تم إرسال طلب محلك. هنراجعه ونتواصل معاك.")}
 else if(a=="sv"){var s2=shopOk();if(s2){s2.description=V("sd")||null;run(api("shops?id=eq."+q(SH.id),"PATCH",s2),"تم حفظ بيانات المحل.")}}
-else if(a=="pa"){var n=V("pn"),pr=parseFloat(V("pp")),o=parseFloat(V("po"));if(!n||isNaN(pr)){say("اكتب اسم المنتج والسعر.",true);return}var fi=document.getElementById("pi").files[0],em=V("pe")||null,ob={shop_id:SH.id,name:n,price:pr,old_price:isNaN(o)?null:o,emoji:em};b.disabled=true;b.textContent="جاري الإضافة...";run(fi?upImg(fi).then(function(u){ob.image_url=u;return api("products","POST",ob)}):api("products","POST",ob),"تمت إضافة المنتج.")}
-else{var r=b.closest(".row");if(!r)return;var id=r.dataset.p;
-if(a=="pe"){OPEN[id]=!OPEN[id];draw()}
-else if(a=="pd"){if(confirm("تحذف المنتج ده؟"))run(api("products?id=eq."+q(id),"DELETE"),"تم حذف المنتج.")}
-else if(a=="ps"){var f=function(k){return r.querySelector('[name="'+k+'"]').value.trim()},pr2=parseFloat(f("p")),o2=parseFloat(f("o"));if(!f("n")||isNaN(pr2)){say("اكتب اسم المنتج والسعر.",true);return}var fi2=r.querySelector('[name="i"]').files[0],ob2={name:f("n"),price:pr2,old_price:isNaN(o2)?null:o2,emoji:f("e")||null};OPEN[id]=false;b.disabled=true;b.textContent="جاري الحفظ...";run(fi2?upImg(fi2).then(function(u){ob2.image_url=u;return api("products?id=eq."+q(id),"PATCH",ob2)}):api("products?id=eq."+q(id),"PATCH",ob2),"تم حفظ المنتج.")}}});
+else if(a=="pa"||a=="ps"){var ob=readP();if(!ob)return;var fi=document.getElementById("pi").files[0],ed=a=="ps";b.disabled=true;b.textContent="جاري الحفظ...";
+var send=function(){return ed?api("products?id=eq."+q(FORM),"PATCH",ob):(ob.shop_id=SH.id,api("products","POST",ob))};
+run(fi?upImg(fi).then(function(u){ob.image_url=u;return send()}):send(),ed?"تم حفظ المنتج.":"تمت إضافة المنتج.")}
+else if(a=="pe"){FORM=b.closest(".pcd").dataset.p;draw();window.scrollTo(0,0)}
+else if(a=="pd"){var id=b.closest(".pcd").dataset.p;if(confirm("تحذف المنتج ده؟"))run(api("products?id=eq."+q(id),"DELETE"),"تم حذف المنتج.")}});
 M.addEventListener("keydown",function(e){if(e.key==="Enter"){if(e.target.id==="lp")login()}});
-document.getElementById("out").onclick=function(){A=null;save();SH=null;PR=[];MODE="login";MSG="";draw()};
+document.getElementById("out").onclick=function(){A=null;save();SH=null;PR=[];MODE="login";MSG="";TAB="p";FORM=null;draw()};
 if(A)load();else draw();
 </script>
 </body>
