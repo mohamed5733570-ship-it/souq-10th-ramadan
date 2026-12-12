@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>حساب التاجر - سوق العاشر</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#E9E5D8;--card:#FBF9F2;--ink:#1D2A22;--mu:#667064;--line:#D8D2C2;--g:#1F6B47;--am:#E0A21B;--red:#C8452D;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121A15;--card:#1B261F;--ink:#EDF2EC;--mu:#A3B0A3;--line:#2B3A30;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,system-ui,sans-serif;line-height:1.6;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.top{background:var(--g);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top a{color:#fff;font-weight:800;text-decoration:none;font-size:1.1rem}
+main{max-width:640px;margin:0 auto;padding:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.box h3{margin:0 0 6px}
+.mu{color:var(--mu);font-size:.9rem}
+.ok{background:var(--card);border:2px solid var(--g);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+.er{background:var(--card);border:2px solid var(--red);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+.tb{display:flex;gap:6px;margin-bottom:12px}.tb button{flex:1}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;background:var(--g);color:#fff;cursor:pointer}
+button.g{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+button.on{background:var(--am);color:#1D2A22}
+button.r{background:var(--red)}
+button.w{width:100%;margin-top:4px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:4px 0 8px}
+label{font-weight:600;font-size:.9rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.bs{display:flex;gap:6px}.bs button{padding:5px 10px}
+a{color:var(--g);font-weight:600}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">🛍️ سوق العاشر</a><button class="g" id="out" hidden>خروج</button></div>
+<main id="m"></main>
+<script>
+var U="https://zqlvoarhyllsurswmjni.supabase.co",K="sb_publishable_ZclRfjwDM77XJZnQR45jnA_kjhwZf2A";
+var CATS=["ملابس وأحذية","موبايلات","أجهزة منزلية","بقالة","أدوات مكتبية","سيارات"];
+var A=null,SH=null,PR=[],OPEN={},MODE=location.hash=="#new"?"new":"login",MSG="",BAD=false,M=document.getElementById("m");
+try{A=JSON.parse(localStorage.getItem("mt")||"null")}catch(e){}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function q(x){return encodeURIComponent(x)}
+function V(i){return document.getElementById(i).value.trim()}
+function save(){try{if(A)localStorage.setItem("mt",JSON.stringify(A));else localStorage.removeItem("mt")}catch(e){}}
+function uid(){try{return JSON.parse(atob(A.t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).sub}catch(e){return ""}}
+function say(t,bad){MSG=t;BAD=!!bad;draw()}
+function authCall(p,b){return fetch(U+"/auth/v1/"+p,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function refresh(){if(!A||!A.r)return Promise.reject();return authCall("token?grant_type=refresh_token",{refresh_token:A.r}).then(function(d){if(!d.access_token)throw 0;A={t:d.access_token,r:d.refresh_token};save()})}
+function api(path,method,body,retry){return fetch(U+"/rest/v1/"+path,{method:method||"GET",headers:{apikey:K,Authorization:"Bearer "+(A?A.t:K),"Content-Type":"application/json",Prefer:"return=representation"},body:body?JSON.stringify(body):undefined}).then(function(r){if(r.status==401&&!retry){return refresh().then(function(){return api(path,method,body,true)},function(){A=null;save();SH=null;say("انتهت الجلسة. سجّل دخول تاني.",true);throw new Error("auth")})}if(!r.ok)throw new Error(r.status);return r.status==204?null:r.json()})}
+function img(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){var k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej(new Error("img"))},"image/jpeg",.8)};i.onerror=function(){rej(new Error("img"))};i.src=u})}
+function upImg(f,retry){return img(f).then(function(b){var p=uid()+"/"+Date.now()+".jpg";return fetch(U+"/storage/v1/object/product-images/"+p,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+A.t,"Content-Type":"image/jpeg"},body:b}).then(function(r){if(r.status==401&&!retry)return refresh().then(function(){return upImg(f,true)});if(!r.ok)throw new Error(r.status);return U+"/storage/v1/object/public/product-images/"+p})})}
+function fixW(w){w=w.replace(/[\s\-+]/g,"");if(w.indexOf("0")==0)w="2"+w;return w}
+function shopForm(btn){return '<label>اسم المحل</label><input id="sn" value="'+esc(SH?SH.name:"")+'"><label>النشاط</label><select id="sc">'+CATS.map(function(c){return '<option'+(SH&&c==SH.category?' selected':'')+'>'+c+'</option>'}).join("")+'</select><label>رقم الواتساب</label><input id="sw" inputmode="tel" value="'+esc(SH?SH.whatsapp:"")+'"><label>العنوان أو لينك الموقع على خرائط جوجل (اختياري)</label><input id="sa" value="'+esc(SH?SH.address:"")+'">'}
+function shopOk(){var n=V("sn"),w=fixW(V("sw"));if(n.length<2||w.length<8||w.length>15){say("اكتب اسم المحل ورقم الواتساب بشكل صحيح.",true);return null}return{name:n,category:document.getElementById("sc").value,whatsapp:w,address:V("sa")||null}}
+function signup(){var s=shopOk(),e=V("se"),p=document.getElementById("sp").value;if(!s)return;if(!e||p.length<6){say("اكتب الإيميل، والباسورد 6 حروف على الأقل.",true);return}
+say("جاري إنشاء الحساب...");
+authCall("signup",{email:e,password:p}).then(function(d){if(!d.access_token){say(/already|registered/i.test(d.msg||d.error_description||"")?"الإيميل ده مسجل قبل كده. سجّل دخول.":"افتح إيميلك واضغط على لينك التأكيد، وبعدين سجّل دخول.",true);return}
+A={t:d.access_token,r:d.refresh_token};save();return api("shops","POST",s).then(function(){MSG="تم إنشاء حسابك وإرسال طلب محلك. هنراجعه ونتواصل معاك على الواتساب.";BAD=false;load()})}).catch(function(){say("حصلت مشكلة. جرّب تاني بعد شوية.",true)})}
+function login(){var e=V("le"),p=document.getElementById("lp").value;if(!e||!p)return;say("جاري الدخول...");authCall("token?grant_type=password",{email:e,password:p}).then(function(d){if(!d.access_token)throw 0;A={t:d.access_token,r:d.refresh_token};save();MSG="";load()}).catch(function(){say("الإيميل أو الباسورد غلط.",true)})}
+function load(){M.innerHTML='<p class="mu">جاري التحميل...</p>';api("shops?select=*&owner_id=eq."+q(uid())).then(function(a){SH=a[0]||null;if(!SH||SH.status!="approved"){PR=[];return[]}return api("products?select=*&shop_id=eq."+q(SH.id)+"&order=created_at.desc")}).then(function(p){PR=p;document.getElementById("out").hidden=false;draw()}).catch(function(e){if(e.message!="auth")M.innerHTML='<div class="er">مش قادر أحمّل البيانات. جرّب تاني بعد شوية.</div>'})}
+function prow(p){var o=OPEN[p.id];return '<div class="row" data-p="'+esc(p.id)+'"><div style="flex:1"><div>'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;vertical-align:middle"> ':esc(p.emoji||"🛍️")+' ')+'<b>'+esc(p.name)+'</b> - '+esc(p.price)+' ج.م'+(p.old_price?' <span class="mu">(كان '+esc(p.old_price)+')</span>':'')+'</div>'+(o?'<input name="n" value="'+esc(p.name)+'"><input name="p" inputmode="decimal" value="'+esc(p.price)+'"><input name="o" inputmode="decimal" placeholder="السعر قبل الخصم" value="'+esc(p.old_price||"")+'"><input name="e" placeholder="رمز" value="'+esc(p.emoji||"")+'"><label>صورة جديدة (اختياري)</label><input name="i" type="file" accept="image/*"><button data-a="ps">حفظ</button>':'')+'</div><div class="bs"><button class="g" data-a="pe">'+(o?"إغلاق":"تعديل")+'</button><button class="r" data-a="pd">حذف</button></div></div>'}
+function draw(){var h=(MSG?'<div class="'+(BAD?'er':'ok')+'">'+esc(MSG)+'</div>':'');document.getElementById("out").hidden=!A;
+if(!A){h+='<div class="tb"><button class="'+(MODE=="login"?"on":"g")+'" data-a="m1">دخول</button><button class="'+(MODE=="new"?"on":"g")+'" data-a="m2">حساب جديد</button></div>';
+if(MODE=="login")h+='<div class="box"><h3>دخول التاجر</h3><label>الإيميل</label><input id="le" type="email" autocomplete="username"><label>الباسورد</label><input id="lp" type="password" autocomplete="current-password"><button class="w" data-a="li">دخول</button></div>';
+else h+='<div class="box"><h3>حساب جديد لمحلك</h3><p class="mu">التسجيل ببلاش. بعد ما نراجع طلبك ونقبله، تقدر تضيف منتجاتك بنفسك.</p>'+shopForm()+'<label>الإيميل (هتدخل بيه)</label><input id="se" type="email" autocomplete="username"><label>الباسورد (6 حروف على الأقل)</label><input id="sp" type="password" autocomplete="new-password"><button class="w" data-a="su">إنشاء الحساب</button></div>';
+M.innerHTML=h;return}
+if(!SH){M.innerHTML=h+'<div class="box"><h3>بيانات محلك</h3><p class="mu">حسابك جاهز. كمّل بيانات المحل وابعت الطلب.</p>'+shopForm()+'<button class="w" data-a="ns">إرسال طلب المحل</button></div>';return}
+var st=SH.status;h+='<div class="'+(st=="approved"?"ok":"er")+'">'+(st=="approved"?'✅ محلك ظاهر في الموقع. <a href="index.html#shop-'+esc(SH.id)+'">افتح صفحة محلك</a>':st=="pending"?'⏳ طلب محلك تحت المراجعة. هنكلمك على الواتساب.':'❌ الطلب اتّرفض. كلّمنا على الواتساب لو عايز تعرف السبب.')+'</div>';
+h+='<div class="box"><h3>'+esc(SH.name)+'</h3>'+shopForm()+'<label>وصف المحل</label><textarea id="sd" rows="2">'+esc(SH.description)+'</textarea><button class="w" data-a="sv">حفظ بيانات المحل</button></div>';
+if(st=="approved"){h+='<div class="box"><h3>إضافة منتج</h3><label>اسم المنتج</label><input id="pn"><label>السعر (ج.م)</label><input id="pp" inputmode="decimal"><label>السعر قبل الخصم (اختياري)</label><input id="po" inputmode="decimal"><label>صورة المنتج</label><input id="pi" type="file" accept="image/*"><label>رمز المنتج (إيموجي، لو مفيش صورة)</label><input id="pe"><button class="w" data-a="pa">إضافة</button></div><div class="box"><h3>منتجاتك ('+PR.length+')</h3>'+(PR.length?PR.map(prow).join(""):'<p class="mu">لسه مضفتش منتجات.</p>')+'</div>'}
+M.innerHTML=h}
+function run(p,ok){p.then(function(){if(ok){MSG=ok;BAD=false}load()}).catch(function(e){if(e.message!="auth")say("حصلت مشكلة. جرّب تاني.",true)})}
+M.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a;MSG="";
+if(a=="m1"){MODE="login";draw()}else if(a=="m2"){MODE="new";draw()}else if(a=="li")login();else if(a=="su")signup();
+else if(a=="ns"){var s=shopOk();if(s)run(api("shops","POST",s),"تم إرسال طلب محلك. هنراجعه ونتواصل معاك.")}
+else if(a=="sv"){var s2=shopOk();if(s2){s2.description=V("sd")||null;run(api("shops?id=eq."+q(SH.id),"PATCH",s2),"تم حفظ بيانات المحل.")}}
+else if(a=="pa"){var n=V("pn"),pr=parseFloat(V("pp")),o=parseFloat(V("po"));if(!n||isNaN(pr)){say("اكتب اسم المنتج والسعر.",true);return}var fi=document.getElementById("pi").files[0],em=V("pe")||null,ob={shop_id:SH.id,name:n,price:pr,old_price:isNaN(o)?null:o,emoji:em};b.disabled=true;b.textContent="جاري الإضافة...";run(fi?upImg(fi).then(function(u){ob.image_url=u;return api("products","POST",ob)}):api("products","POST",ob),"تمت إضافة المنتج.")}
+else{var r=b.closest(".row");if(!r)return;var id=r.dataset.p;
+if(a=="pe"){OPEN[id]=!OPEN[id];draw()}
+else if(a=="pd"){if(confirm("تحذف المنتج ده؟"))run(api("products?id=eq."+q(id),"DELETE"),"تم حذف المنتج.")}
+else if(a=="ps"){var f=function(k){return r.querySelector('[name="'+k+'"]').value.trim()},pr2=parseFloat(f("p")),o2=parseFloat(f("o"));if(!f("n")||isNaN(pr2)){say("اكتب اسم المنتج والسعر.",true);return}var fi2=r.querySelector('[name="i"]').files[0],ob2={name:f("n"),price:pr2,old_price:isNaN(o2)?null:o2,emoji:f("e")||null};OPEN[id]=false;b.disabled=true;b.textContent="جاري الحفظ...";run(fi2?upImg(fi2).then(function(u){ob2.image_url=u;return api("products?id=eq."+q(id),"PATCH",ob2)}):api("products?id=eq."+q(id),"PATCH",ob2),"تم حفظ المنتج.")}}});
+M.addEventListener("keydown",function(e){if(e.key==="Enter"){if(e.target.id==="lp")login()}});
+document.getElementById("out").onclick=function(){A=null;save();SH=null;PR=[];MODE="login";MSG="";draw()};
+if(A)load();else draw();
+</script>
+</body>
+</html>
