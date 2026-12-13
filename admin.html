@@ -58,6 +58,8 @@ label{font-weight:700;font-size:.88rem;display:block}
 .bn button.on{color:var(--lk)}.bn button.on::before{content:"";position:absolute;top:-7px;width:26px;height:3px;border-radius:0 0 4px 4px;background:var(--g)}
 .bg{position:absolute;top:-1px;inset-inline-end:calc(50% - 22px);min-width:17px;height:17px;border-radius:99px;background:var(--red);color:#fff;font-size:.66rem;padding:0 4px;display:flex;align-items:center;justify-content:center}
 .ord ul{margin:6px 0;padding:0;list-style:none;background:var(--bg);border-radius:10px}.ord li{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;font-size:.86rem;border-bottom:1px solid var(--line)}.ord li:last-child{border:0}
+.bars{display:flex;align-items:flex-end;gap:2px;height:90px;margin-top:6px}.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.bars i{display:block;width:100%;background:var(--g);border-radius:3px 3px 0 0;min-height:2px}.bars small{font-size:.55rem;color:var(--mu)}
+.bn button{font-size:.64rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .empty{text-align:center;color:var(--mu);padding:22px 10px}
 .login{max-width:400px;margin:40px auto 0}
@@ -74,9 +76,10 @@ label{font-weight:700;font-size:.88rem;display:block}
 "use strict";
 const U="https://zqlvoarhyllsurswmjni.supabase.co",K="sb_publishable_ZclRfjwDM77XJZnQR45jnA_kjhwZf2A",DAY=864e5;
 const SL={pending:"تحت المراجعة",approved:"مقبول",rejected:"مرفوض / موقوف"},OL={new:"جديد",contacted:"تم التواصل",done:"تم التسليم",cancelled:"ملغي"};
-let A=null,S=[],P=[],O=[],CA=[],ST={},TAB="dash",DET=null,PER=7,FS="all",FQ="",SORT="new",OS="all",OQ="",OSH="all",PQ="",PSH="all",PF="all",MSG="",BAD=false;
+let A=null,S=[],P=[],O=[],CA=[],EV=[],RV=[],MG=[],ST={},TAB="dash",DET=null,PER=7,FS="all",FQ="",SORT="new",OS="all",OQ="",OSH="all",PQ="",PSH="all",PF="all",MSG="",BAD=false;
 const M=document.getElementById("m"),bn=document.getElementById("bn");
 try{A=JSON.parse(localStorage.getItem("ad")||"null")}catch(e){}
+try{localStorage.setItem("notrack","1")}catch(e){}
 const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const q=encodeURIComponent,fx=n=>Number(n||0).toLocaleString("en-US"),dt=x=>new Date(x).toLocaleDateString("ar-EG",{day:"numeric",month:"short"});
 const V=id=>{const e=document.getElementById(id);return e?e.value.trim():""};
@@ -88,6 +91,7 @@ const er=t=>{try{const j=JSON.parse(t);return " - "+(j.message||j.msg||j.error||
 const authCall=(p,b)=>fetch(U+"/auth/v1/"+p,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(r=>r.json());
 const refresh=()=>{if(!A||!A.r)return Promise.reject();return authCall("token?grant_type=refresh_token",{refresh_token:A.r}).then(d=>{if(!d.access_token)throw 0;A={t:d.access_token,r:d.refresh_token};save()})};
 function api(path,method,body,retry,prefer){return fetch(U+"/rest/v1/"+path,{method:method||"GET",headers:{apikey:K,Authorization:"Bearer "+(A?A.t:K),"Content-Type":"application/json",Prefer:prefer||"return=representation"},body:body?JSON.stringify(body):undefined}).then(r=>{if(r.status==401&&!retry){return refresh().then(()=>api(path,method,body,true,prefer),()=>{A=null;save();say("انتهت الجلسة. سجّل دخول تاني.",true);throw new Error("auth")})}if(!r.ok)return r.text().then(t=>{throw new Error(r.status+er(t))});return r.status==204?null:r.json()})}
+async function apiAll(path,max){let out=[];for(let i=0;i<(max||10);i++){const r=await api(path+"&limit=1000&offset="+(i*1000));out=out.concat(r);if(r.length<1000)break}return out}
 function say(t,bad){MSG=t;BAD=!!bad;draw()}
 function fail(e){if(e.message=="auth")return;let t="حصلت مشكلة ("+e.message+")";if(/column|schema cache|relation|policy|permission|42501/i.test(e.message))t+=" — غالباً لازم تشغّل كود SQL الجديد في Supabase الأول.";say(t,true)}
 
@@ -98,8 +102,11 @@ function load(){
     if(ok!==true){A=null;save();say("الحساب ده مش حساب مدير.",true);return}
     const since=new Date(Date.now()-90*DAY).toISOString();
     return Promise.all([api("shops?select=*&order=created_at.desc&limit=2000"),api("products?select=*&order=created_at.desc&limit=5000"),api("orders?select=*&order=created_at.desc&limit=5000"),
-      api("cart_adds?select=*&created_at=gte."+q(since)+"&order=created_at.desc&limit=5000").catch(()=>[]),api("site_settings?select=*&key=eq.main").catch(()=>[])])
-    .then(r=>{S=r[0];P=r[1];O=r[2];CA=r[3];ST=(r[4][0]&&r[4][0].value)||{};draw()})
+      api("cart_adds?select=*&created_at=gte."+q(since)+"&order=created_at.desc&limit=5000").catch(()=>[]),api("site_settings?select=*&key=eq.main").catch(()=>[]),
+      apiAll("events?select=visitor,session,type,path,src,device,shop_id,product_id,q,created_at&created_at=gte."+q(since)+"&order=created_at.desc",12).catch(()=>[]),
+      api("reviews?select=*&order=created_at.desc&limit=500").catch(()=>[]),
+      api("messages?select=id,shop_id,sender,created_at&order=created_at.desc&limit=1000").catch(()=>[])])
+    .then(r=>{S=r[0];P=r[1];O=r[2];CA=r[3];ST=(r[4][0]&&r[4][0].value)||{};EV=r[5];RV=r[6];MG=r[7];draw()})
   }).catch(e=>{if(e.message!="auth")M.innerHTML='<div class="msg bad">مش قادر أحمّل البيانات ('+esc(e.message)+')</div>'})
 }
 function calc(){
@@ -157,7 +164,7 @@ function dash(c){
   ${pe?`<div class="box" style="border:2px solid var(--am)"><h3>⏳ ${pe} طلب محل مستني موافقتك <button class="sm am" data-a="t" data-v="appr">راجعهم</button></h3></div>`:""}
   <div class="kp"><div class="k hl"><span>💰 قيمة الطلبات</span><b>${fx(g)} ج.م</b>${dl(g,pg)}</div><div class="k"><span>🧾 الطلبات</span><b>${cur.length}</b>${dl(cur.length,prev.length)}</div>
   <div class="k"><span>✅ مسلّمة</span><b>${dn.length}</b><span>${fx(gm(dn))} ج.م</span></div><div class="k"><span>📊 متوسط الطلب</span><b>${fx(aov)} ج.م</b></div>
-  <div class="k"><span>🛒 زوار السلة</span><b>${vis}</b>${dl(cac.length,pca.length)}</div><div class="k"><span>🛍️ قطع اتضافت للسلة</span><b>${qty}</b></div>
+  <div class="k"><span>👥 زوار الموقع</span><b>${new Set(EV.filter(e=>inR(e.created_at,f)).map(e=>e.visitor)).size}</b></div><div class="k"><span>🛒 زوار السلة</span><b>${vis}</b>${dl(cac.length,pca.length)}</div><div class="k"><span>🛍️ قطع اتضافت للسلة</span><b>${qty}</b></div>
   <div class="k"><span>🏪 تجار مقبولين</span><b>${ap}</b><span>${PER?"+"+newM+" جديد":""}</span></div><div class="k"><span>❌ إلغاء</span><b>${cur.length?Math.round(cn/cur.length*100):0}%</b></div></div>
   <div class="box"><h3>📈 النشاط اليومي</h3><div class="bars">${days.map((d,i)=>`<div><div class="p"><i class="o" style="height:${Math.round(d.o/mx*100)}%"></i><i class="c" style="height:${Math.round(d.c/mx*100)}%"></i></div><small>${n<=14||i%5==0?d.l:""}</small></div>`).join("")}</div><div class="lg"><span><i style="background:var(--g)"></i>طلبات</span><span><i style="background:var(--am)"></i>إضافات للسلة</span></div></div>
   <div class="box"><h3>🔻 قمع التحويل</h3><div class="fun"><div style="width:100%"><span>زوار أضافوا للسلة</span><span>${vis}</span></div><div style="width:${Math.max(30,vis?Math.min(100,cur.length/vis*100):30)}%"><span>طلبات</span><span>${cur.length}</span></div><div style="width:${Math.max(30,cur.length?dn.length/cur.length*100:30)}%"><span>مسلّمة</span><span>${dn.length}</span></div></div></div>
@@ -254,19 +261,90 @@ function siteView(){
 function alertsView(c){const al=alerts(c);return `<div class="box"><h3>⚠️ تنبيهات ومشاكل</h3>${al.length?al.map(x=>`<div class="al${x[0]?" hi":""}">${x[1]}</div>`).join(""):'<p class="mu">✅ مفيش مشاكل حالياً.</p>'}</div>`}
 function moreView(c){
   const al=alerts(c).length;
-  return `<div class="tl">${[["products","📦","المنتجات"],["carts","🛒","السلات والزوار"],["fin","💵","المالية والعمولة"],["site","🎨","إعدادات الموقع"],["alerts","⚠️","التنبيهات"+(al?" ("+al+")":"")]].map(t=>`<button data-a="t" data-v="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("")}<button data-a="xall"><span>⬇️</span>تصدير كل البيانات</button><a href="index.html" style="display:contents"><button><span>🌐</span>افتح الموقع</button></a></div>
+  return `<div class="tl">${[["products","📦","المنتجات"],["rev","⭐","التقييمات والرسائل"],["carts","🛒","السلات والزوار"],["fin","💵","المالية والعمولة"],["site","🎨","إعدادات الموقع"],["alerts","⚠️","التنبيهات"+(al?" ("+al+")":"")]].map(t=>`<button data-a="t" data-v="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("")}<button data-a="xall"><span>⬇️</span>تصدير كل البيانات</button><a href="index.html" style="display:contents"><button><span>🌐</span>افتح الموقع</button></a></div>
   <p class="mu" style="text-align:center;margin-top:16px">مسجّل دخول كمدير</p>`;
 }
-const TITLES={dash:"نظرة عامة",appr:"الموافقات",shops:"التجار",orders:"الطلبات",products:"المنتجات",carts:"السلات والزوار",fin:"المالية",site:"إعدادات الموقع",alerts:"التنبيهات",more:"المزيد"};
+
+/* ===== visitors analytics ===== */
+function plabel(c,pth){
+  const i=String(pth||"home").indexOf("-"),k=i<0?pth:pth.slice(0,i),a=i<0?"":pth.slice(i+1);
+  const fixed={home:"🏠 الرئيسية",cats:"🗂️ الأقسام",shops:"🏪 كل المحلات",cart:"🛒 السلة",search:"🔍 بحث",join:"➕ سجّل محلك",fav:"❤️ المفضلة",track:"🔎 تتبع طلب",inbox:"💬 رسائل الزائر",about:"ℹ️ عن الموقع",privacy:"🔒 الخصوصية",share:"📤 مشاركة"};
+  if(fixed[k]&&!a)return fixed[k];
+  if(k=="shop")return "🏪 "+(c.sm[a]?c.sm[a].s.name:"محل");
+  if(k=="chat")return "💬 مراسلة "+(c.sm[a]?c.sm[a].s.name:"محل");
+  if(k=="product"){const p=c.pm[a];return "📦 "+(p?p.name:"منتج")}
+  if(k=="cat")return "🗂️ قسم";
+  return pth||"?";
+}
+const tops=(arr,n)=>{const m={};arr.forEach(x=>{if(x==null||x==="")return;m[x]=(m[x]||0)+1});return Object.keys(m).map(k=>[k,m[k]]).sort((a,b)=>b[1]-a[1]).slice(0,n||8)};
+function visView(c){
+  const now=Date.now(),f=PER?now-PER*DAY:0,E=EV.filter(e=>inR(e.created_at,f));
+  if(!EV.length)return perBar()+`<div class="box"><h3>👥 الزوار</h3><p class="mu">لسه مفيش بيانات زوار. لو لسه ما شغّلتش كود SQL رقم 3 وما رفعتش ملف الموقع الجديد (index.html)، اعمل كده الأول. بعدها أي زيارة هتظهر هنا.</p></div>`;
+  const vset=new Set(E.map(e=>e.visitor)),sset=new Set(E.map(e=>e.session)),views=E.filter(e=>e.type=="view"||e.type=="search");
+  const first={};EV.forEach(e=>{if(!first[e.visitor]||e.created_at<first[e.visitor])first[e.visitor]=e.created_at});
+  const nw=[...vset].filter(v=>inR(first[v],f)).length,live=new Set(EV.filter(e=>now-new Date(e.created_at)<5*60e3).map(e=>e.visitor)).size;
+  const today=new Set(EV.filter(e=>new Date(e.created_at).toDateString()==new Date().toDateString()).map(e=>e.visitor)).size;
+  // days chart
+  const n=PER==1?7:(PER&&PER<=30?PER:30),days=[];for(let i=n-1;i>=0;i--){const d=new Date(now-i*DAY);days.push({k:d.toDateString(),l:d.getDate(),v:new Set(),p:0})}
+  EV.forEach(e=>{const x=days.find(d=>d.k==new Date(e.created_at).toDateString());if(x){x.v.add(e.visitor);if(e.type=="view")x.p++}});
+  const mx=Math.max(1,...days.map(d=>d.v.size));
+  // hours
+  const hrs=Array(24).fill(0);views.forEach(e=>hrs[new Date(e.created_at).getHours()]++);const hm=Math.max(1,...hrs);
+  // pages
+  const pg=tops(views.map(e=>e.path),10),srch=tops(E.filter(e=>e.type=="search").map(e=>(e.q||"").trim()),8);
+  const src=tops(E.map(e=>e.src||"direct"),6),dev=tops(E.map(e=>e.device),3);
+  // sessions
+  const ss={};E.slice().reverse().forEach(e=>{(ss[e.session]=ss[e.session]||[]).push(e)});
+  const sl=Object.keys(ss).map(k=>ss[k]);
+  const entry=tops(sl.map(a=>{const v=a.find(e=>e.type=="view");return v&&v.path}),6),exit=tops(sl.map(a=>{const v=a.filter(e=>e.type=="view");return v.length&&v[v.length-1].path}),6);
+  const flows={};sl.forEach(a=>{const v=a.filter(e=>e.type=="view");for(let i=1;i<v.length;i++){if(v[i].path==v[i-1].path)continue;const k=v[i-1].path+"→"+v[i].path;flows[k]=(flows[k]||0)+1}});
+  const fl=Object.keys(flows).map(k=>[k,flows[k]]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const bounce=sl.length?Math.round(sl.filter(a=>a.filter(e=>e.type=="view").length<=1).length/sl.length*100):0;
+  // funnel
+  const vv=t=>new Set(E.filter(t).map(e=>e.visitor)).size,fa=vv(e=>e.type=="view"),fp=vv(e=>e.path&&e.path.indexOf("product-")==0),fc=vv(e=>e.type=="cart"),ft=vv(e=>e.type=="chat"||e.type=="wa"),fo=vv(e=>e.type=="order");
+  const act=t=>E.filter(e=>e.type==t).length;
+  // shops by visits
+  const shv={};E.forEach(e=>{if(e.shop_id&&(e.type=="view"))(shv[e.shop_id]=shv[e.shop_id]||new Set()).add(e.visitor)});
+  const shl=Object.keys(shv).map(k=>[k,shv[k].size]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const fr=(l,v,t)=>`<div style="width:${Math.max(28,t?Math.round(v/t*100):28)}%"><span>${l}</span><span>${v}</span></div>`;
+  const jr=sl.slice(-1).length?sl.slice().sort((a,b)=>b[b.length-1].created_at>a[a.length-1].created_at?1:-1).slice(0,15):[];
+  return perBar()+`
+  <div class="kp"><div class="k"><span>🟢 الآن على الموقع</span><b>${live}</b></div><div class="k"><span>📅 زوار النهاردة</span><b>${today}</b></div>
+  <div class="k"><span>👥 زوار مختلفين</span><b>${vset.size}</b></div><div class="k"><span>🆕 زوار جداد</span><b>${nw}</b></div>
+  <div class="k"><span>🔁 زوار راجعين</span><b>${vset.size-nw}</b></div><div class="k"><span>🪟 جلسات</span><b>${sset.size}</b></div>
+  <div class="k"><span>📄 مشاهدات صفحات</span><b>${views.length}</b></div><div class="k"><span>↩️ زوار مشوا من أول صفحة</span><b>${bounce}%</b></div></div>
+  <div class="box"><h3>📈 الزوار يوم بيوم</h3><div class="bars">${days.map(d=>`<div title="${d.v.size}"><i style="height:${Math.round(d.v.size/mx*100)}%"></i><small>${d.l}</small></div>`).join("")}</div></div>
+  <div class="box"><h3>🔻 رحلة الزائر</h3><div class="fun">${fr("دخلوا الموقع",fa,fa)}${fr("شافوا منتج",fp,fa)}${fr("ضافوا للسلة",fc,fa)}${fr("راسلوا أو ضغطوا واتساب",ft,fa)}${fr("بعتوا طلب",fo,fa)}</div></div>
+  <div class="box"><h3>⚡ تفاعلات</h3><div class="two"><div class="k"><span>💬 رسائل بدأها عملاء</span><b>${act("chat")}</b></div><div class="k"><span>📲 ضغطات واتساب</span><b>${act("wa")}</b></div><div class="k"><span>⭐ تقييمات</span><b>${act("review")}</b></div><div class="k"><span>🧾 طلبات</span><b>${act("order")}</b></div></div></div>
+  <div class="box"><h3>🔥 أكتر الصفحات زيارة</h3>${pg.length?pg.map(x=>hb(plabel(c,x[0]),x[1],pg[0][1])).join(""):'<p class="mu">—</p>'}</div>
+  <div class="box"><h3>🏪 المحلات الأكتر زوار</h3>${shl.length?shl.map(x=>hb(sname(c,x[0]),x[1],shl[0][1])).join(""):'<p class="mu">—</p>'}</div>
+  <div class="box"><h3>🚪 بيدخلوا منين (أول صفحة)</h3>${entry.length?entry.map(x=>hb(plabel(c,x[0]),x[1],entry[0][1])).join(""):'<p class="mu">—</p>'}</div>
+  <div class="box"><h3>🏃 بيخرجوا من فين (آخر صفحة)</h3>${exit.length?exit.map(x=>hb(plabel(c,x[0]),x[1],exit[0][1])).join(""):'<p class="mu">—</p>'}</div>
+  <div class="box"><h3>🔀 بيروحوا فين بعد كده</h3>${fl.length?fl.map(x=>{const p=x[0].split("→");return hb(plabel(c,p[0])+" ← "+plabel(c,p[1]),x[1],fl[0][1])}).join(""):'<p class="mu">—</p>'}</div>
+  <div class="box"><h3>🔍 بيدوروا على إيه</h3>${srch.length?srch.map(x=>hb(x[0],x[1],srch[0][1])).join(""):'<p class="mu">لسه مفيش عمليات بحث.</p>'}</div>
+  <div class="box"><h3>🌐 جايين منين</h3><p class="mu" style="margin-top:0">لو نزّلت لينك فيسبوك بالشكل ده <b>?utm_source=facebook</b> هتظهر هنا "facebook".</p>${src.map(x=>hb(x[0],x[1],src[0][1])).join("")}</div>
+  <div class="box"><h3>📱 الأجهزة</h3>${dev.map(x=>hb(x[0]=="mobile"?"موبايل":"كمبيوتر",x[1],dev[0][1])).join("")}</div>
+  <div class="box"><h3>🕒 أوقات الزيارة (الساعة)</h3><div class="bars">${hrs.map((v,i)=>`<div title="${v}"><i style="height:${Math.round(v/hm*100)}%"></i><small>${i}</small></div>`).join("")}</div></div>
+  <div class="box"><h3>🧭 آخر رحلات الزوار</h3><p class="mu" style="margin-top:0">كل سطر زائر مجهول: الجهاز ← المصدر ← الصفحات اللي زارها بالترتيب.</p>${jr.map(a=>{const v=a.filter(e=>e.type=="view"||e.type=="search"),l=a[a.length-1],ch=v.map(e=>plabel(c,e.path)).filter((x,i,r)=>i==0||x!=r[i-1]).slice(0,7);const acts=a.filter(e=>["cart","wa","chat","order","review"].includes(e.type)).map(e=>({cart:"🛒",wa:"📲",chat:"💬",order:"🧾",review:"⭐"}[e.type])).join("");return `<div class="al"><b>${a[0].device=="mobile"?"📱":"💻"} ${esc(a[0].src||"direct")}</b> · <span class="mu">${new Date(l.created_at).toLocaleString("ar-EG",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</span> ${acts}<div class="mu">${ch.map(esc).join(" ← ")}</div></div>`}).join("")||'<p class="mu">—</p>'}</div>
+  <p class="mu" style="text-align:center">الأرقام لآخر 90 يوم، وزياراتك إنت (المدير) مش بتتحسب.</p>`;
+}
+function revView(c){
+  const un=new Set(),byS={};MG.forEach(m=>{byS[m.shop_id]=(byS[m.shop_id]||0)+1});
+  const ms=Object.keys(byS).map(k=>[k,byS[k]]).sort((a,b)=>b[1]-a[1]).slice(0,8),avg=RV.length?(RV.reduce((a,r)=>a+r.rating,0)/RV.length).toFixed(1):"—";
+  return `<div class="kp"><div class="k"><span>⭐ متوسط التقييم</span><b>${avg}</b></div><div class="k"><span>📝 عدد التقييمات</span><b>${RV.length}</b></div><div class="k"><span>💬 رسائل (عملاء وتجار)</span><b>${MG.length}</b></div><div class="k"><span>👤 رسائل من عملاء</span><b>${MG.filter(m=>m.sender=="customer").length}</b></div></div>
+  <div class="box"><h3>💬 المراسلات حسب المحل</h3>${ms.length?ms.map(x=>hb(sname(c,x[0]),x[1],ms[0][1])).join(""):'<p class="mu">لسه مفيش رسائل. (محتوى الرسائل خاص بين العميل والتاجر.)</p>'}</div>
+  <div class="box"><h3>⭐ كل التقييمات</h3>${RV.length?RV.map(r=>`<div class="ord" data-r="${esc(r.id)}"><div class="hd"><div><b>${esc(r.name||"عميل")}</b> <span style="color:#E0A21B">${"★".repeat(r.rating)}</span> ${r.status!="visible"?'<span class="chip">مخفي</span>':""}<div class="mu">${esc(sname(c,r.shop_id))} · ${dt(r.created_at)}</div></div></div>${r.comment?`<div style="margin:4px 0">${esc(r.comment)}</div>`:""}<div class="ac"><button class="sm g" data-a="rvh">${r.status=="visible"?"إخفاء":"إظهار"}</button><button class="sm r" data-a="rvd">حذف</button></div></div>`).join(""):'<p class="mu">لسه مفيش تقييمات.</p>'}</div>`;
+}
+const TITLES={dash:"نظرة عامة",vis:"الزوار وحركة الموقع",rev:"التقييمات والرسائل",appr:"الموافقات",shops:"التجار",orders:"الطلبات",products:"المنتجات",carts:"السلات والزوار",fin:"المالية",site:"إعدادات الموقع",alerts:"التنبيهات",more:"المزيد"};
 function draw(){
   document.getElementById("out").hidden=!A;document.getElementById("rf").hidden=!A;
   const h=MSG?`<div class="msg${BAD?" bad":""}">${esc(MSG)}</div>`:"";MSG="";
   if(!A){bn.hidden=true;M.innerHTML=h+`<div class="box login"><h3>🛡️ دخول المدير</h3><label>الإيميل</label><input id="le" type="email" autocomplete="username"><label>الباسورد</label><input id="lp" type="password" autocomplete="current-password"><button class="w" data-a="li">دخول</button></div>`;return}
   const c=calc(),pe=S.filter(s=>s.status=="pending").length,nw=O.filter(o=>o.status=="new").length;
-  const main=["dash","appr","shops","orders","more"],cur=main.includes(TAB)?TAB:"more";
-  bn.hidden=false;bn.innerHTML=[["dash","📊","نظرة",0],["appr","✅","الموافقات",pe],["shops","🏪","التجار",0],["orders","🧾","الطلبات",nw],["more","☰","المزيد",0]].map(t=>`<button class="${cur==t[0]?"on":""}" data-a="t" data-v="${t[0]}"><span>${t[1]}</span>${t[2]}${t[3]?`<i class="bg">${t[3]}</i>`:""}</button>`).join("");
+  const main=["dash","vis","appr","shops","orders","more"],cur=main.includes(TAB)?TAB:"more";
+  bn.hidden=false;bn.innerHTML=[["dash","📊","نظرة",0],["vis","👥","الزوار",0],["appr","✅","الموافقات",pe],["shops","🏪","التجار",0],["orders","🧾","الطلبات",nw],["more","☰","المزيد",0]].map(t=>`<button class="${cur==t[0]?"on":""}" data-a="t" data-v="${t[0]}"><span>${t[1]}</span>${t[2]}${t[3]?`<i class="bg">${t[3]}</i>`:""}</button>`).join("");
   let body;
-  if(TAB=="shops"&&DET)body=detView(c);else body={dash,appr:apprView,shops:shopsView,orders:ordView,products:prodView,carts:cartsView,fin:finView,site:siteView,alerts:alertsView,more:moreView}[TAB](c);
+  if(TAB=="shops"&&DET)body=detView(c);else body={dash,vis:visView,rev:revView,appr:apprView,shops:shopsView,orders:ordView,products:prodView,carts:cartsView,fin:finView,site:siteView,alerts:alertsView,more:moreView}[TAB](c);
   const back=!main.includes(TAB)&&TAB!="more"?`<button class="g sm" data-a="t" data-v="more" style="margin-bottom:10px">→ المزيد</button>`:"";
   M.innerHTML=h+back+`<h2 style="margin:4px 2px 10px;font-size:1.15rem">${TITLES[TAB]||""}</h2>`+body;
 }
@@ -293,6 +371,9 @@ function handle(b){
     const pid=b.closest("[data-p]").dataset.p,p=P.find(x=>x.id==pid);
     if(a=="pdel"){if(!confirm("تحذف المنتج ده نهائياً؟"))return;api("products?id=eq."+q(pid),"DELETE").then(()=>{P=P.filter(x=>x.id!=pid);draw();toast("اتحذف")}).catch(fail)}
     else{const patch=a=="phid"?{is_hidden:!p.is_hidden}:{featured:!p.featured};api("products?id=eq."+q(pid),"PATCH",patch).then(()=>{Object.assign(p,patch);document.getElementById("pl").innerHTML=prodList(calc());toast("تم")}).catch(fail)}}
+  else if(a=="rvh"||a=="rvd"){const id=b.closest("[data-r]").dataset.r,r=RV.find(x=>x.id==id);
+    if(a=="rvd"){if(!confirm("تحذف التقييم ده؟"))return;api("reviews?id=eq."+q(id),"DELETE").then(()=>{RV=RV.filter(x=>x.id!=id);draw();toast("اتحذف")}).catch(fail)}
+    else{const st=r.status=="visible"?"hidden":"visible";api("reviews?id=eq."+q(id),"PATCH",{status:st}).then(()=>{r.status=st;draw();toast("تم")}).catch(fail)}}
   else if(a=="xo"){const c=calc();csv([["التاريخ","المحل","العميل","التليفون","الأصناف","القيمة","الحالة"]].concat(ordFiltered(c).map(o=>[new Date(o.created_at).toLocaleString("en-GB"),sname(c,o.shop_id),o.customer_name,o.phone,itemsTxt(o)||(c.pm[o.product_id]?c.pm[o.product_id].name:""),o._v,OL[o.status]||o.status])),"orders")}
   else if(a=="xf"){const c=calc(),f=PER?Date.now()-PER*DAY:0;csv([["المحل","واتساب","مبيعات مسلّمة","نسبة العمولة","العمولة"]].concat(c.L.filter(x=>x.s.status=="approved").map(x=>{const d=gm(O.filter(o=>o.shop_id==x.s.id&&o.status=="done"&&inR(o.created_at,f))),r=Number(x.s.commission_pct)||0;return[x.s.name,x.s.whatsapp,d,r,Math.round(d*r/100)]})),"commission")}
   else if(a=="xall"){const c=calc();csv([["الاسم","النشاط","واتساب","الحالة","منتجات","مشاهدات","طلبات","مبيعات","انضم"]].concat(c.L.map(x=>[x.s.name,x.s.category,x.s.whatsapp,SL[x.s.status],x.p,x.v,x.o,x.gmv,new Date(x.s.created_at).toLocaleDateString("en-GB")])),"merchants")}
