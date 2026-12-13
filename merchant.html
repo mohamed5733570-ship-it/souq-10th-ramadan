@@ -175,7 +175,7 @@ function authScreen(){
 }
 function headCard(){
   const cv=su(SH.cover_url),lg=su(SH.logo_url),ap=SH.status=="approved",st=SH.status;
-  return `<div class="shead"><div class="cover"${cv?` style="background-image:url('${esc(cv)}')"`:""}></div><div class="hrow">${lg?`<img class="logo" src="${esc(lg)}" alt="">`:`<div class="logo">🏪</div>`}<div style="flex:1;min-width:0;padding-bottom:2px"><h1>${esc(SH.name)}</h1><p class="mu">${esc(SH.tagline||SH.category||"")}</p></div></div>
+  return `<div class="shead"><div class="cover"${cv?` style="background-image:url('${esc(cv)}')"`:""}></div><div class="hrow">${lg?`<img class="logo" src="${esc(lg)}" alt="">`:`<div class="logo">🏪</div>`}<div style="flex:1;min-width:0;padding-top:40px"><h1>${esc(SH.name)}</h1><p class="mu">${esc(SH.tagline||SH.category||"")}</p></div></div>
   <div style="padding:0 16px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip ${ap?"ok":st=="pending"?"wt":"no"}">${ap?"✅ ظاهر في الموقع":st=="pending"?"⏳ تحت المراجعة":"❌ مرفوض"}</span>${ap?`<a href="index.html#shop-${esc(SH.id)}">👁 شوف صفحة محلك</a>`:""}</div></div>`;
 }
 function checklist(){
