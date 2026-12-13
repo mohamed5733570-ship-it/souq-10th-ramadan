@@ -117,17 +117,17 @@ label{font-weight:700;font-size:.9rem;display:block}
 <script>
 "use strict";
 const U="https://zqlvoarhyllsurswmjni.supabase.co",K="sb_publishable_ZclRfjwDM77XJZnQR45jnA_kjhwZf2A";
-const CATS=["ملابس وأحذية","موبايلات","أجهزة منزلية","بقالة","أدوات مكتبية","سيارات"];
+const CATS=["ملابس وأحذية","موبايلات","أجهزة منزلية","بقالة","أدوات مكتبية","سيارات","كتب"];
 const BT={store:"🏪 محل فعلي",online:"🌐 أونلاين فقط",both:"🏪🌐 محل وأونلاين"};
 const ST={new:"جديد",contacted:"تم التواصل",done:"تم التسليم",cancelled:"ملغي"};
 const COLORS=["#1F6B47","#1D5FA8","#B8322A","#6B3FA0","#D1661A","#0F7C86","#2B2B2B","#C2306B"];
 let A=null,SH=null,PR=[],OR=[],CA=[],MS=[],RV=[],EV=[],THR=null,SG=[],SVF=null,SVD="",PT=0,TAB="home",FORM=null,ALL=[],VD="",VF=null,PQ="",PF="all",OF="all",MSG="",BAD=false,MODE=location.hash=="#new"?"new":"login",TH="";
 const app=document.getElementById("app"),bn=document.getElementById("bn");
-try{A=JSON.parse(localStorage.getItem("mt")||"null")}catch(e){}
+let REM=false;try{REM=localStorage.getItem("mt_rem")==="1";if(!REM)localStorage.removeItem("mt");A=JSON.parse(sessionStorage.getItem("mt")||(REM?localStorage.getItem("mt"):null)||"null")}catch(e){}
 const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const q=encodeURIComponent;
 const V=id=>{const e=document.getElementById(id);return e?e.value.trim():""};
-const save=()=>{try{A?localStorage.setItem("mt",JSON.stringify(A)):localStorage.removeItem("mt")}catch(e){}};
+const save=()=>{try{sessionStorage.removeItem("mt");localStorage.removeItem("mt");if(A)(REM?localStorage:sessionStorage).setItem("mt",JSON.stringify(A))}catch(e){}};const setRem=()=>{REM=!!(document.getElementById("rem")||{}).checked;try{localStorage.setItem("mt_rem",REM?"1":"0")}catch(e){}};
 const uid=()=>{try{return JSON.parse(atob(A.t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).sub}catch(e){return ""}};
 const su=u=>u&&String(u).indexOf(U+"/storage/")==0?u:"";
 const nd=s=>String(s).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632);
@@ -188,14 +188,14 @@ function shopOk(){const n=V("sn"),w=fixW(V("sw"));if(n.length<2||w.length<8||w.l
 function authScreen(){
   return `<div class="auth"><div class="hero"><div class="lg">🏪</div><h1>لوحة التاجر</h1><p class="mu">اعرض منتجاتك لأهل العاشر من رمضان، وتابع طلباتك من مكان واحد.</p></div>
   <div class="seg"><button class="${MODE=="login"?"on":""}" data-a="m1">دخول</button><button class="${MODE=="new"?"on":""}" data-a="m2">حساب جديد</button></div>
-  ${MODE=="login"?`<div class="box"><label>الإيميل</label><input id="le" type="email" autocomplete="username"><label>الباسورد</label><input id="lp" type="password" autocomplete="current-password"><button class="w" data-a="li">دخول</button></div>`
-  :`<div class="box"><p class="mu" style="margin-top:0">التسجيل ببلاش. بعد ما نراجع طلبك ونقبله، تضيف منتجاتك بنفسك.</p>${shopFields()}<label>الإيميل (هتدخل بيه)</label><input id="se" type="email" autocomplete="username"><label>الباسورد (6 حروف على الأقل)</label><input id="sp" type="password" autocomplete="new-password"><button class="w" data-a="su">إنشاء الحساب</button></div>`}
+  ${MODE=="login"?`<div class="box"><p class="mu" style="margin-top:0">دي لوحة التجار فقط. لو أنت زائر وعايز تتصفح السوق <a href="index.html">ادخل من هنا</a>.</p><label>الإيميل</label><input id="le" type="email" autocomplete="username"><label>الباسورد</label><input id="lp" type="password" autocomplete="current-password"><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="rem" style="width:auto;margin:0"> تذكّرني على الجهاز ده</label><button class="w" data-a="li">دخول</button></div>`
+  :`<div class="box"><p class="mu" style="margin-top:0">التسجيل ببلاش. بعد ما نراجع طلبك ونقبله، تضيف منتجاتك بنفسك.</p>${shopFields()}<label>الإيميل (هتدخل بيه)</label><input id="se" type="email" autocomplete="username"><label>الباسورد (6 حروف على الأقل)</label><input id="sp" type="password" autocomplete="new-password"><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="rem" style="width:auto;margin:0"> تذكّرني على الجهاز ده</label><button class="w" data-a="su">إنشاء الحساب</button></div>`}
   <p class="mu" style="text-align:center"><a href="index.html">← رجوع للموقع</a></p></div>`;
 }
 function headCard(){
   const cv=su(SH.cover_url),lg=su(SH.logo_url),ap=SH.status=="approved",st=SH.status;
   return `<div class="shead"><div class="cover"${cv?` style="background-image:url('${esc(cv)}')"`:""}></div><div class="hrow">${lg?`<img class="logo" src="${esc(lg)}" alt="">`:`<div class="logo">🏪</div>`}<div style="flex:1;min-width:0;padding-top:40px"><h1>${esc(SH.name)}</h1><p class="mu">${esc(SH.tagline||SH.category||"")}${RV.length?" · ⭐ "+(RV.reduce((a,r)=>a+r.rating,0)/RV.length).toFixed(1)+" ("+RV.length+")":""}</p></div></div>
-  <div style="padding:0 16px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip ${ap?"ok":st=="pending"?"wt":"no"}">${ap?"✅ ظاهر في الموقع":st=="pending"?"⏳ تحت المراجعة":"❌ مرفوض"}</span>${ap?`<a href="index.html#shop-${esc(SH.id)}">👁 شوف صفحة محلك</a>`:""}</div></div>`;
+  <div style="padding:0 16px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip ${ap?"ok":st=="pending"?"wt":"no"}">${ap?"✅ ظاهر في الموقع":st=="pending"?"⏳ تحت المراجعة":"❌ مرفوض"}</span>${ap?`<a href="index.html#shop-${esc(SH.id)}" target="_blank" rel="noopener">👁 شوف صفحة محلك</a>`:""}</div></div>`;
 }
 function checklist(){
   const items=[[!!su(SH.logo_url),"ضيف شعار لمحلك","shop"],[!!su(SH.cover_url),"ضيف صورة غلاف للمحل","shop"],[!!SH.description,"اكتب وصف للمحل","shop"],[!!SH.delivery_info,"اكتب بيانات التوصيل","shop"],[!!SH.working_hours,"حدد مواعيد العمل","shop"],[PR.length>=1,"ضيف أول منتج","products"],[PR.length>=5,"ضيف 5 منتجات على الأقل","products"]];
@@ -323,11 +323,11 @@ function draw(){
 }
 
 /* ===== actions ===== */
-function signup(){const s=shopOk(),e=V("se"),p=document.getElementById("sp").value;if(!s)return;if(!e||p.length<6){say("اكتب الإيميل، والباسورد 6 حروف على الأقل.",true);return}
+function signup(){setRem();const s=shopOk(),e=V("se"),p=document.getElementById("sp").value;if(!s)return;if(!e||p.length<6){say("اكتب الإيميل، والباسورد 6 حروف على الأقل.",true);return}
   say("جاري إنشاء الحساب...");
   authCall("signup",{email:e,password:p}).then(d=>{if(!d.access_token){say(/already|registered/i.test(d.msg||d.error_description||"")?"الإيميل ده مسجل قبل كده. سجّل دخول.":"افتح إيميلك واضغط على لينك التأكيد، وبعدين سجّل دخول.",true);return}
     A={t:d.access_token,r:d.refresh_token};save();return api("shops","POST",s).then(()=>{MSG="تم إنشاء حسابك وإرسال طلب محلك. هنراجعه ونتواصل معاك على الواتساب.";BAD=false;load()})}).catch(()=>say("حصلت مشكلة. جرّب تاني بعد شوية.",true))}
-function login(){const e=V("le"),p=document.getElementById("lp").value;if(!e||!p)return;say("جاري الدخول...");authCall("token?grant_type=password",{email:e,password:p}).then(d=>{if(!d.access_token)throw 0;A={t:d.access_token,r:d.refresh_token};save();MSG="";load()}).catch(()=>say("الإيميل أو الباسورد غلط.",true))}
+function login(){setRem();const e=V("le"),p=document.getElementById("lp").value;if(!e||!p)return;say("جاري الدخول...");authCall("token?grant_type=password",{email:e,password:p}).then(d=>{if(!d.access_token)throw 0;A={t:d.access_token,r:d.refresh_token};save();MSG="";load()}).catch(()=>say("الإيميل أو الباسورد غلط.",true))}
 function ferr(t){const x=document.getElementById("fe");if(!x){say(t,true);return}x.textContent=t;x.hidden=false;x.scrollIntoView({block:"center"})}
 function run(p,ok,rs){return p.then(()=>{FORM=null;ALL=[];VD="";VF=null;if(ok){MSG=ok;BAD=false}return load()}).catch(e=>{if(e.message=="auth")return;if(rs)rs();let t="حصلت مشكلة ("+e.message+"). صوّر الرسالة وابعتهالي.";if(/column|schema cache|relation/i.test(e.message))t="لازم تشغّل كود SQL الجديد في Supabase الأول (("+e.message+"))";ferr(t)})}
 function readP(){
