@@ -59,6 +59,7 @@ label{font-weight:700;font-size:.9rem;display:block}
 .hbar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}.hbar span{flex:0 0 40%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.hbar i{display:block;height:10px;border-radius:99px;background:var(--g);min-width:4px}.hbar b{margin-inline-start:auto}
 .tools{display:flex;gap:8px;margin-bottom:12px}.tools input{margin:0;flex:1}
 .fl{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}.fl button{flex:none;white-space:nowrap}
+.zl{max-height:55vh;overflow-y:auto;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg)}.zr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.zr:last-child{border:0}.zr label{flex:1;display:flex;align-items:center;gap:8px;margin:0;font-weight:600;font-size:.9rem}.zr input.zf{width:88px;margin:0;padding:6px 8px;text-align:center}
 .pg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(min-width:620px){.pg{grid-template-columns:repeat(3,1fr)}}
 .pc{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
@@ -122,6 +123,7 @@ const BT={store:"🏪 محل فعلي",online:"🌐 أونلاين فقط",both:
 const ST={new:"جديد",pending_payment:"بانتظار تأكيد التحويل",accepted:"مقبول",contacted:"تم التواصل",preparing:"قيد التجهيز",ready:"جاهز للاستلام",shipped:"تم الشحن",out_for_delivery:"خرج للتوصيل",delivered:"تم التسليم",done:"تم التسليم (قديم)",rejected:"مرفوض",cancelled:"ملغي",returned:"مرتجع"};
 const COLORS=["#1F6B47","#1D5FA8","#B8322A","#6B3FA0","#D1661A","#0F7C86","#2B2B2B","#C2306B"];
 let A=null,SH=null,PR=[],OR=[],CA=[],MS=[],RV=[],EV=[],THR=null,BL=[],NS="off",OSI=null,SG=[],SVF=null,SVD="",PT=0,TAB="home",FORM=null,ALL=[],VD="",VF=null,PQ="",PF="all",OF="all",MSG="",BAD=false,MODE=location.hash=="#new"?"new":"login",TH="";
+let ZN=[],SZ={};
 const app=document.getElementById("app"),bn=document.getElementById("bn");
 let REM=false;try{REM=localStorage.getItem("mt_rem")==="1";if(!REM)localStorage.removeItem("mt");A=JSON.parse(sessionStorage.getItem("mt")||(REM?localStorage.getItem("mt"):null)||"null")}catch(e){}
 const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -158,7 +160,7 @@ function applyTheme(){const c=SH&&/^#[0-9a-f]{6}$/i.test(SH.theme_color||"")?SH.
 function load(){
   app.innerHTML='<p class="empty">جاري التحميل...</p>';
   return api("shops?select=*&owner_id=eq."+q(uid())).then(s=>{
-    SH=s[0]||null;PR=[];OR=[];CA=[];MS=[];BL=[];RV=[];EV=[];TH=SH&&SH.theme_color||"";SG=SH&&SH.gallery?SH.gallery.map(u=>({u,f:null,b:""})):[];SVD=SH&&SH.video_url||"";SVF=null;
+    SH=s[0]||null;PR=[];OR=[];CA=[];MS=[];BL=[];RV=[];EV=[];ZN=[];SZ={};TH=SH&&SH.theme_color||"";SG=SH&&SH.gallery?SH.gallery.map(u=>({u,f:null,b:""})):[];SVD=SH&&SH.video_url||"";SVF=null;
     if(!SH||SH.status!="approved")return;
     const since=new Date(Date.now()-30*864e5).toISOString();
     return Promise.all([
@@ -169,7 +171,9 @@ function load(){
       api("reviews?select=*&shop_id=eq."+q(SH.id)+"&order=created_at.desc&limit=100").catch(()=>[]),
       api("events?select=visitor,type,created_at&shop_id=eq."+q(SH.id)+"&created_at=gte."+q(new Date(Date.now()-7*864e5).toISOString())+"&limit=1000").catch(()=>[])
       ,api("message_blocks?select=visitor&shop_id=eq."+q(SH.id)).catch(()=>[])
-    ]).then(r=>{PR=r[0];OR=r[1];CA=r[2];MS=r[3].reverse();RV=r[4];EV=r[5];BL=(r[6]||[]).map(x=>x.visitor);nsInit();startPoll()});
+      ,api("delivery_zones?select=id,name,fee&active=eq.true&order=sort.asc&limit=500").catch(()=>[])
+      ,api("shop_zones?select=zone_id,fee&shop_id=eq."+q(SH.id)).catch(()=>[])
+    ]).then(r=>{PR=r[0];OR=r[1];CA=r[2];MS=r[3].reverse();RV=r[4];EV=r[5];BL=(r[6]||[]).map(x=>x.visitor);ZN=r[7]||[];SZ={};(r[8]||[]).forEach(x=>{SZ[x.zone_id]=Number(x.fee)});nsInit();startPoll()});
   }).then(()=>draw()).catch(e=>{if(e.message!="auth")app.innerHTML='<div class="auth"><div class="note bad">مش قادر أحمّل البيانات. جرّب تاني بعد شوية.</div><button class="w" data-a="re">إعادة المحاولة</button></div>'});
 }
 const sum=k=>PR.reduce((a,p)=>a+(Number(p[k])||0),0);
@@ -276,6 +280,18 @@ function ordersTab(){
 }
 function vidHTML(){return SVF?`<div class="chip">🎬 ${esc(SVF.name)}</div> <button class="sm r" data-a="srv">حذف</button>`:SVD?`<video src="${esc(su(SVD))}" controls playsinline preload="metadata" style="width:100%;max-height:200px;border-radius:12px;background:#000"></video><button class="sm r" data-a="srv" style="margin-top:6px">حذف الفيديو</button>`:'<p class="mu" style="margin:4px 0">لسه مفيش فيديو.</p>'}
 function galHTML(){return SG.map((x,i)=>`<div class="th"><img src="${esc(x.u||x.b)}" alt=""><button class="x" data-a="gri" data-i="${i}">×</button></div>`).join("")+(SG.length<8?`<div class="add"><span style="font-size:1.4rem">＋</span>أضف صور<input id="gi" type="file" accept="image/*" multiple></div>`:"")}
+function zoneBox(){
+  if(!ZN.length)return "";
+  return `<div class="box"><h3>🚚 مناطق وأسعار التوصيل <span class="chip" id="zn">${Object.keys(SZ).length}</span></h3>
+  <p class="mu" style="margin-top:0">اختار المناطق اللي بتوصّل لها، واكتب سعر التوصيل لكل منطقة. العميل هيشوف مناطقك وأسعارك أنت بس. لو ما اخترتش أي منطقة، بيتطبق سعر الموقع العام (30 ج.م) على كل المناطق.</p>
+  <input id="zq" type="search" placeholder="🔍 ابحث عن مجاورة أو حي (اكتب الرقم)">
+  <div class="fl"><button class="s sm" data-a="zsel">✔ اختار اللي ظاهر</button><button class="g sm" data-a="zclr">✖ إلغاء اللي ظاهر</button></div>
+  <div class="two"><input id="zb" inputmode="decimal" placeholder="سعر موحّد (مثلاً 30)"><button class="s" data-a="zap" style="margin:4px 0 10px">طبّق على المختار</button></div>
+  <div class="zl" id="zl">${ZN.map(z=>{const on=SZ[z.id]!=null,f=on?SZ[z.id]:z.fee;return `<div class="zr" data-n="${esc(nd(z.name))}"><label><input type="checkbox" class="zc" value="${esc(z.id)}"${on?" checked":""}> ${esc(z.name)}</label><input class="zf" inputmode="decimal" value="${esc(f)}" aria-label="سعر ${esc(z.name)}"></div>`}).join("")}</div>
+  <button class="w am" data-a="zsave" style="margin-top:10px">حفظ المناطق والأسعار</button></div>`;
+}
+function updZ(){const n=document.querySelectorAll(".zc:checked").length,e=document.getElementById("zn");if(e)e.textContent=n}
+function filterZ(){const k=nd(V("zq"));document.querySelectorAll(".zr").forEach(r=>{r.style.display=!k||r.dataset.n.indexOf(k)>-1?"":"none"})}
 function shopTab(){
   const s=SH,lg=su(s.logo_url),cv=su(s.cover_url);
   return `<div class="note bad" id="fe" hidden></div>${pushBox(false)}
@@ -285,6 +301,7 @@ function shopTab(){
   <div class="box"><h3>🏪 بيانات المحل</h3>${shopFields()}<label>جملة تعريفية قصيرة</label><input id="stg" value="${esc(s.tagline)}" maxlength="80" placeholder="مثلاً: أحسن الأسعار في الحي الأول"><label>وصف المحل</label><textarea id="sd" rows="3" maxlength="500">${esc(s.description)}</textarea>
   <label>نوع النشاط</label><select id="sb">${Object.keys(BT).map(k=>`<option value="${k}"${(s.business_type||"store")==k?" selected":""}>${BT[k]}</option>`).join("")}</select></div>
   <div class="box"><h3>🚚 التوصيل والمواعيد</h3><label>التوصيل والشحن</label><input id="sx" value="${esc(s.delivery_info)}" maxlength="200" placeholder="مثلاً: توصيل لكل العاشر"><label>مواعيد العمل</label><input id="sh2" value="${esc(s.working_hours)}" maxlength="120" placeholder="مثلاً: يومياً من 10 ص لـ 11 م"></div>
+  ${zoneBox()}
   <div class="box"><h3>📲 حسابات التواصل</h3><label>انستجرام (الاسم بس)</label><input id="si" value="${esc(s.instagram)}" placeholder="shop_name"><label>فيسبوك (الاسم أو اللينك)</label><input id="sf" value="${esc(s.facebook)}"><label>تيك توك (الاسم بس)</label><input id="stk" value="${esc(s.tiktok)}"></div>
   <div class="box"><h3>🎨 لون صفحة محلك</h3><div class="sw">${COLORS.map(c=>`<button style="background:${c}" class="${(TH||"#1F6B47").toLowerCase()==c.toLowerCase()?"on":""}" data-a="col" data-c="${c}" aria-label="${c}"></button>`).join("")}</div></div>
   <button class="w am" data-a="sv" style="padding:14px">حفظ كل التعديلات</button>`;
@@ -375,6 +392,12 @@ function handle(b){
   else if(a=="ri"){const x=ALL.splice(+b.dataset.i,1)[0];if(x&&x.b)URL.revokeObjectURL(x.b);thumbs()}
   else if(a=="rm"){const x=ALL.splice(+b.dataset.i,1)[0];ALL.unshift(x);thumbs()}
   else if(a=="rv"){VD="";VF=null;thumbs()}
+  else if(a=="zsel"||a=="zclr"){document.querySelectorAll(".zr").forEach(r=>{if(r.style.display!="none")r.querySelector(".zc").checked=a=="zsel"});updZ()}
+  else if(a=="zap"){const f=parseFloat(nd(V("zb")));if(isNaN(f)||f<0){toast("اكتب السعر الموحّد بالأرقام");return}let n=0;document.querySelectorAll(".zr").forEach(r=>{if(r.querySelector(".zc").checked){r.querySelector(".zf").value=f;n++}});toast(n?"تم تطبيق "+f+" ج.م على "+n+" منطقة. اضغط حفظ المناطق.":"اختار مناطق الأول")}
+  else if(a=="zsave"){const list=[];let bad=false;document.querySelectorAll(".zr").forEach(r=>{const c=r.querySelector(".zc");if(!c.checked)return;const f=parseFloat(nd(r.querySelector(".zf").value));if(isNaN(f)||f<0)bad=true;else list.push({z:c.value,f:f})});
+    if(bad){toast("في منطقة سعرها مش مكتوب صح");return}
+    if(!list.length&&!confirm("مفيش مناطق مختارة. هيتطبق سعر الموقع العام (30 ج.م) على كل المناطق. تكمل؟"))return;
+    b.disabled=true;api("rpc/save_shop_zones","POST",{p_shop:SH.id,p_zones:list}).then(()=>{SZ={};list.forEach(x=>{SZ[x.z]=x.f});b.disabled=false;updZ();toast("تم حفظ مناطق التوصيل ✅")}).catch(e=>{b.disabled=false;if(e.message!="auth")toast("مقدرتش أحفظ ("+e.message+")")})}
   else if(a=="col"){TH=b.dataset.c;document.documentElement.style.setProperty("--g",TH);b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x==b))}
   else if(a=="ns"){const s=shopOk();if(s)run(api("shops","POST",s),"تم إرسال طلب محلك. هنراجعه ونتواصل معاك.")}
   else if(a=="sv"){const s=readS();if(!s)return;const lf=document.getElementById("sl").files[0],cf=document.getElementById("sc2").files[0],t0=b.textContent;if(!cf&&!SH.cover_url){ferr("ضيف صورة الغلاف الأول.");return}if(s.business_type!="store"&&!lf&&!SH.logo_url){ferr("المحل الأونلاين لازم يضيف شعار.");return}b.disabled=true;b.textContent="جاري الحفظ...";
@@ -391,9 +414,10 @@ function handle(b){
     const files=ALL.map(x=>x.f?upImg(x.f,900):Promise.resolve(x.u));
     run(Promise.all(files).then(us=>(VF?upVid(VF,pc=>{const g=document.getElementById("pg");if(g){g.hidden=false;g.firstChild.style.width=pc+"%"}b.textContent="جاري رفع الفيديو "+pc+"%"}).then(v=>[us,v]):Promise.resolve([us,VD||null]))).then(r=>{ob.images=r[0];ob.image_url=r[0][0]||null;ob.video_url=r[1]||null;if(ed)return api("products?id=eq."+q(FORM),"PATCH",ob);ob.shop_id=SH.id;return api("products","POST",ob)}),ed?"تم حفظ المنتج ✅":"تمت إضافة المنتج ✅",()=>{b.disabled=false;b.textContent=t0})}
 }
-app.addEventListener("input",e=>{if(e.target.id=="pq"){PQ=e.target.value;document.getElementById("plist").innerHTML=pList()}});
+app.addEventListener("input",e=>{if(e.target.id=="pq"){PQ=e.target.value;document.getElementById("plist").innerHTML=pList()}else if(e.target.id=="zq")filterZ()});
 app.addEventListener("change",e=>{
   const t=e.target;
+  if(t.classList&&t.classList.contains("zc")){updZ();return}
   if(t.id=="sb"){const lb=document.getElementById("lgb");if(lb)lb.hidden=t.value=="store"}else if(t.id=="pi"){const fs=Array.from(t.files);for(const f of fs){if(ALL.length>=5)break;ALL.push({u:"",f,b:URL.createObjectURL(f)})}thumbs()}
   else if(t.id=="pv"){const f=t.files[0];if(f){if(f.size>52428800){ferr("الفيديو أكبر من 50 ميجا. اختار فيديو أقصر.");t.value="";return}VF=f;thumbs()}}
   else if(t.id=="gi"){for(const f of Array.from(t.files)){if(SG.length>=8)break;SG.push({u:"",f,b:URL.createObjectURL(f)})}const e=document.getElementById("gal");if(e)e.innerHTML=galHTML()}
