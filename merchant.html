@@ -302,6 +302,7 @@ function shopTab(){
   <div class="box"><h3>🏪 بيانات المحل</h3>${shopFields()}<label>جملة تعريفية قصيرة</label><input id="stg" value="${esc(s.tagline)}" maxlength="80" placeholder="مثلاً: أحسن الأسعار في الحي الأول"><label>وصف المحل</label><textarea id="sd" rows="3" maxlength="500">${esc(s.description)}</textarea>
   <label>نوع النشاط</label><select id="sb">${Object.keys(BT).map(k=>`<option value="${k}"${(s.business_type||"store")==k?" selected":""}>${BT[k]}</option>`).join("")}</select></div>
   <div class="box"><h3>🚚 التوصيل والمواعيد</h3><label>التوصيل والشحن</label><input id="sx" value="${esc(s.delivery_info)}" maxlength="200" placeholder="مثلاً: توصيل لكل العاشر"><label>مواعيد العمل</label><input id="sh2" value="${esc(s.working_hours)}" maxlength="120" placeholder="مثلاً: يومياً من 10 ص لـ 11 م"></div>
+  <div class="box"><h3>💳 استقبال الدفع بالتحويل</h3><label>أرقام التحويل (فودافون كاش، إنستاباي...)</label><textarea id="stf" rows="3" maxlength="300" placeholder="مثلاً: فودافون كاش 010xxxxxxxx - إنستاباي name@instapay">${esc(s.transfer_info)}</textarea><p class="mu">لو سيبتها فاضية، الزبون مش هيقدر يختار الدفع بالتحويل في محلك.</p></div>
   ${zoneBox()}
   <div class="box"><h3>📲 حسابات التواصل</h3><label>انستجرام (الاسم بس)</label><input id="si" value="${esc(s.instagram)}" placeholder="shop_name"><label>فيسبوك (الاسم أو اللينك)</label><input id="sf" value="${esc(s.facebook)}"><label>تيك توك (الاسم بس)</label><input id="stk" value="${esc(s.tiktok)}"></div>
   <div class="box"><h3>🎨 لون صفحة محلك</h3><div class="sw">${COLORS.map(c=>`<button style="background:${c}" class="${(TH||"#1F6B47").toLowerCase()==c.toLowerCase()?"on":""}" data-a="col" data-c="${c}" aria-label="${c}"></button>`).join("")}</div></div>
@@ -369,7 +370,7 @@ function readP(){
 }
 function readS(){
   const s=shopOk();if(!s)return null;
-  s.tagline=V("stg")||null;s.description=V("sd")||null;s.business_type=V("sb");s.delivery_info=V("sx")||null;s.working_hours=V("sh2")||null;
+  s.tagline=V("stg")||null;s.description=V("sd")||null;s.business_type=V("sb");s.delivery_info=V("sx")||null;s.working_hours=V("sh2")||null;s.transfer_info=V("stf")||null;
   s.instagram=V("si").replace(/[^A-Za-z0-9._]/g,"")||null;s.facebook=V("sf").replace(/[^A-Za-z0-9._\-\/:]/g,"")||null;s.tiktok=V("stk").replace(/[^A-Za-z0-9._]/g,"")||null;
   s.theme_color=/^#[0-9a-f]{6}$/i.test(TH)?TH:null;
   return s;
