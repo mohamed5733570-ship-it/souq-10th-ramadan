@@ -173,7 +173,7 @@ function load(){
       ,api("message_blocks?select=visitor&shop_id=eq."+q(SH.id)).catch(()=>[])
       ,api("delivery_zones?select=id,name,fee&active=eq.true&order=sort.asc&limit=500").catch(()=>[])
       ,api("shop_zones?select=zone_id,fee&shop_id=eq."+q(SH.id)).catch(()=>[])
-    ]).then(r=>{PR=r[0];OR=r[1];CA=r[2];MS=r[3].reverse();RV=r[4];EV=r[5];BL=(r[6]||[]).map(x=>x.visitor);ZN=r[7]||[];SZ={};(r[8]||[]).forEach(x=>{SZ[x.zone_id]=Number(x.fee)});nsInit();startPoll()});
+    ]).then(r=>{PR=r[0];OR=(r[1]||[]).filter(o=>!o.merchant_hidden);CA=r[2];MS=r[3].reverse();RV=r[4];EV=r[5];BL=(r[6]||[]).map(x=>x.visitor);ZN=r[7]||[];SZ={};(r[8]||[]).forEach(x=>{SZ[x.zone_id]=Number(x.fee)});nsInit();startPoll()});
   }).then(()=>draw()).catch(e=>{if(e.message!="auth")app.innerHTML='<div class="auth"><div class="note bad">مش قادر أحمّل البيانات. جرّب تاني بعد شوية.</div><button class="w" data-a="re">إعادة المحاولة</button></div>'});
 }
 const sum=k=>PR.reduce((a,p)=>a+(Number(p[k])||0),0);
@@ -272,7 +272,7 @@ function orderCard(o){
   ${o.message?`<div class="mu" style="margin:4px 0">"${esc(o.message)}"</div>`:""}
   ${o.order_no?`<div class="mu">رقم الطلب: <b>${esc(o.order_no)}</b></div><div class="mu">${o.fulfillment=="pickup"?"🏪 استلام من المحل"+(o.pickup_code?" · كود الاستلام: <b>"+esc(o.pickup_code)+"</b>":""):"🚚 توصيل"+(o.address?" إلى: "+esc(o.address):"")+(Number(o.delivery_fee)?" · رسوم التوصيل "+money(o.delivery_fee)+" ج.م":"")} · ${o.payment_method=="transfer"?"📲 تحويل (راجع التحويل قبل التجهيز)":"💵 الدفع عند الاستلام"}</div>`:""}
   <div class="ac"><a href="tel:${esc(o.phone)}">📞 اتصل</a><a href="https://wa.me/${esc(w)}?text=${txt}">💬 واتساب</a></div>
-  <select data-a="os">${Object.keys(ST).map(k=>`<option value="${k}"${o.status==k?" selected":""}>${ST[k]}</option>`).join("")}</select></div>`;
+  <select data-a="os">${Object.keys(ST).map(k=>`<option value="${k}"${o.status==k?" selected":""}>${ST[k]}</option>`).join("")}</select><button class="g sm" data-a="od" style="width:100%;margin-top:8px;color:var(--red)">🗑 حذف الطلب من قايمتي</button></div>`;
 }
 function ordersTab(){
   const cnt=k=>OR.filter(o=>o.status==k).length,l=OF=="all"?OR:OR.filter(o=>o.status==OF);
@@ -384,6 +384,7 @@ function handle(b){
   else if(a=="out"){try{if(window.OneSignal&&OneSignal.logout)OneSignal.logout()}catch(e){}A=null;save();SH=null;PR=[];OR=[];CA=[];MS=[];RV=[];EV=[];MODE="login";TAB="home";FORM=null;document.documentElement.style.removeProperty("--g");draw()}
   else if(a=="share"){const l=new URL("index.html#shop-"+SH.id,location.href).href;if(navigator.share)navigator.share({title:SH.name,url:l}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(l).then(()=>toast("تم نسخ رابط محلك")).catch(()=>prompt("انسخ الرابط",l));else prompt("انسخ الرابط",l)}
   else if(a=="t"){TAB=b.dataset.t;FORM=null;if(TAB=="msg")THR=null;draw();window.scrollTo(0,0)}
+  else if(a=="od"){const d=b.closest(".ord"),id=d.dataset.o,o=OR.find(x=>x.id==id);if(!o)return;const fin=["cancelled","rejected","returned","delivered","done"].includes(o.status);if(!confirm(fin?"تشيل الطلب ده من قايمتك؟":"الطلب لسه شغال. هيتلغى ويتشال من قايمتك، والكمية هترجع للمخزون. متأكد؟"))return;const patch=fin?{merchant_hidden:true}:{status:"cancelled",merchant_hidden:true};b.disabled=true;api("orders?id=eq."+q(id),"PATCH",patch).then(()=>{OR=OR.filter(x=>x.id!=id);toast("تم حذف الطلب من قايمتك");draw()}).catch(x=>{b.disabled=false;toast(/column|schema cache/i.test(x.message)?"لازم تشغّل كود SQL الجديد في Supabase الأول":"حصلت مشكلة ("+x.message+")")})}
   else if(a=="pf"){PF=b.dataset.f;draw()}
   else if(a=="of"){OF=b.dataset.f;draw()}
   else if(a=="nw"){FORM="new";ALL=[];VD="";VF=null;draw();window.scrollTo(0,0)}
