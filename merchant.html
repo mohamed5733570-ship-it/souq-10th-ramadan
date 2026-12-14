@@ -119,7 +119,7 @@ label{font-weight:700;font-size:.9rem;display:block}
 const U="https://zqlvoarhyllsurswmjni.supabase.co",K="sb_publishable_ZclRfjwDM77XJZnQR45jnA_kjhwZf2A";
 const CATS=["ملابس وأحذية","موبايلات","أجهزة منزلية","بقالة","أدوات مكتبية","سيارات","كتب"];
 const BT={store:"🏪 محل فعلي",online:"🌐 أونلاين فقط",both:"🏪🌐 محل وأونلاين"};
-const ST={new:"جديد",contacted:"تم التواصل",done:"تم التسليم",cancelled:"ملغي"};
+const ST={new:"جديد",pending_payment:"بانتظار تأكيد التحويل",accepted:"مقبول",contacted:"تم التواصل",preparing:"قيد التجهيز",ready:"جاهز للاستلام",shipped:"تم الشحن",out_for_delivery:"خرج للتوصيل",delivered:"تم التسليم",done:"تم التسليم (قديم)",rejected:"مرفوض",cancelled:"ملغي",returned:"مرتجع"};
 const COLORS=["#1F6B47","#1D5FA8","#B8322A","#6B3FA0","#D1661A","#0F7C86","#2B2B2B","#C2306B"];
 let A=null,SH=null,PR=[],OR=[],CA=[],MS=[],RV=[],EV=[],THR=null,BL=[],NS="off",OSI=null,SG=[],SVF=null,SVD="",PT=0,TAB="home",FORM=null,ALL=[],VD="",VF=null,PQ="",PF="all",OF="all",MSG="",BAD=false,MODE=location.hash=="#new"?"new":"login",TH="";
 const app=document.getElementById("app"),bn=document.getElementById("bn");
@@ -265,6 +265,7 @@ function orderCard(o){
   return `<div class="ord" data-o="${esc(o.id)}"><div class="hd"><div><b>${esc(o.customer_name||"عميل")}</b> <span class="chip">${o.kind=="order"?"طلب":"استفسار"}</span><div class="mu">${ago(o.created_at)}${p&&!items.length?" · "+esc(p.name):""}</div></div>${o.total?`<b style="color:var(--lk)">${money(o.total)} ج.م</b>`:""}</div>
   ${items.length?`<ul>${items.map(i=>`<li><span>${esc(i.n)} ×${Number(i.q)||1}</span><span>${money((Number(i.p)||0)*(Number(i.q)||1))} ج.م</span></li>`).join("")}</ul>`:""}
   ${o.message?`<div class="mu" style="margin:4px 0">"${esc(o.message)}"</div>`:""}
+  ${o.order_no?`<div class="mu">رقم الطلب: <b>${esc(o.order_no)}</b></div><div class="mu">${o.fulfillment=="pickup"?"🏪 استلام من المحل"+(o.pickup_code?" · كود الاستلام: <b>"+esc(o.pickup_code)+"</b>":""):"🚚 توصيل"+(o.address?" إلى: "+esc(o.address):"")+(Number(o.delivery_fee)?" · رسوم التوصيل "+money(o.delivery_fee)+" ج.م":"")} · ${o.payment_method=="transfer"?"📲 تحويل (راجع التحويل قبل التجهيز)":"💵 الدفع عند الاستلام"}</div>`:""}
   <div class="ac"><a href="tel:${esc(o.phone)}">📞 اتصل</a><a href="https://wa.me/${esc(w)}?text=${txt}">💬 واتساب</a></div>
   <select data-a="os">${Object.keys(ST).map(k=>`<option value="${k}"${o.status==k?" selected":""}>${ST[k]}</option>`).join("")}</select></div>`;
 }
