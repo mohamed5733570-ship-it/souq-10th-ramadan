@@ -222,7 +222,7 @@ function homeTab(){
 }
 function pCard(p){
   const d=Number(p.old_price)>Number(p.price)?Math.round((1-p.price/p.old_price)*100):0,im=su((p.images&&p.images[0])||p.image_url),adds=CA.filter(c=>c.product_id==p.id).reduce((a,c)=>a+(c.qty||1),0);
-  return `<div class="pc" data-p="${esc(p.id)}"><div class="im">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:esc(p.emoji||"🛍️")}<div class="tg">${d?`<span class="tag">-${d}%</span>`:""}${p.in_stock===false?`<span class="tag o">نفد</span>`:""}</div></div>
+  return `<div class="pc" data-p="${esc(p.id)}"><div class="im">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:esc(p.emoji||"🛍️")}<div class="tg">${d?`<span class="tag">-${d}%</span>`:""}${p.in_stock===false?`<span class="tag o">نفد</span>`:""}${p.stock_qty!=null&&p.in_stock!==false?`<span class="tag${p.stock_qty<=0?" o":""}">${p.stock_qty<=0?"نفد":"باقي "+p.stock_qty}</span>`:""}</div></div>
   <div class="bd"><b>${esc(p.name)}</b><div class="pr">${money(p.price)} ج.م${p.old_price?` <s>${money(p.old_price)}</s>`:""}</div><div class="mu">👁 ${p.views||0} · 💬 ${p.wa_clicks||0} · 🛒 ${adds}</div></div>
   <div class="ft"><button class="g" data-a="pe">تعديل</button><button class="s" data-a="pk">${p.in_stock===false?"متوفر":"نفد"}</button><button class="g" data-a="pd" style="color:var(--red)">🗑</button></div></div>`;
 }
@@ -251,6 +251,7 @@ function pForm(p){
   <label>اسم المنتج</label><input id="pn" value="${esc(p.name)}" maxlength="120">
   <label>وصف المنتج</label><textarea id="pd" rows="4" placeholder="المقاسات، الألوان، الضمان...">${esc(p.description)}</textarea>
   <div class="two"><div><label>السعر (ج.م)</label><input id="pp" inputmode="decimal" value="${esc(p.price)}"></div><div><label>قبل الخصم (اختياري)</label><input id="po" inputmode="decimal" value="${esc(p.old_price)}"></div></div>
+  <label>الكمية المتاحة (سيبها فاضية لو المنتج بلا حد)</label><input id="psq" inputmode="numeric" value="${esc(p.stock_qty)}" placeholder="مثال: 10">
   <label style="display:flex;gap:8px;align-items:center;margin:4px 0 12px"><input type="checkbox" id="pk" ${p.in_stock===false?"":"checked"}> متوفر في المخزون</label>
   <label>رمز (إيموجي، بيظهر لو مفيش صور)</label><input id="pe" value="${esc(p.emoji)}" maxlength="4">
   <button class="w am" data-a="${e?"ps":"pa"}">${e?"حفظ التعديلات":"إضافة المنتج"}</button></div>`;
@@ -363,7 +364,8 @@ function readP(){
   if(!n||isNaN(pr)||pr<=0){ferr("اكتب اسم المنتج والسعر.");return null}
   if(!isNaN(o)&&o<=pr){ferr("السعر قبل الخصم لازم يكون أكبر من السعر.");return null}
   if(VF&&VF.size>52428800){ferr("الفيديو أكبر من 50 ميجا. اختار فيديو أقصر.");return null}
-  return{name:n,description:V("pd")||null,price:pr,old_price:isNaN(o)?null:o,in_stock:document.getElementById("pk").checked,emoji:V("pe")||null};
+  const sq0=nd(V("psq")).trim(),sq=sq0===""?null:parseInt(sq0,10);if(sq0!==""&&(isNaN(sq)||sq<0||sq>100000)){ferr("اكتب الكمية أرقام بس (مثلاً 10).");return null}
+  return{name:n,stock_qty:sq,description:V("pd")||null,price:pr,old_price:isNaN(o)?null:o,in_stock:document.getElementById("pk").checked,emoji:V("pe")||null};
 }
 function readS(){
   const s=shopOk();if(!s)return null;
