@@ -123,7 +123,7 @@ const BT={store:"🏪 محل فعلي",online:"🌐 أونلاين فقط",both:
 const ST={new:"جديد",pending_payment:"بانتظار تأكيد التحويل",accepted:"مقبول",contacted:"تم التواصل",preparing:"قيد التجهيز",ready:"جاهز للاستلام",shipped:"تم الشحن",out_for_delivery:"خرج للتوصيل",delivered:"تم التسليم",done:"تم التسليم (قديم)",rejected:"مرفوض",cancelled:"ملغي",returned:"مرتجع"};
 const COLORS=["#1F6B47","#1D5FA8","#B8322A","#6B3FA0","#D1661A","#0F7C86","#2B2B2B","#C2306B"];
 let A=null,SH=null,PR=[],OR=[],CA=[],MS=[],RV=[],EV=[],THR=null,BL=[],NS="off",OSI=null,SG=[],SVF=null,SVD="",PT=0,TAB="home",FORM=null,ALL=[],VD="",VF=null,PQ="",PF="all",OF="all",MSG="",BAD=false,MODE=location.hash=="#new"?"new":"login",TH="";
-let ZN=[],SZ={};
+let ZN=[],SZ={},CP=[];
 const app=document.getElementById("app"),bn=document.getElementById("bn");
 let REM=false;try{REM=localStorage.getItem("mt_rem")==="1";if(!REM)localStorage.removeItem("mt");A=JSON.parse(sessionStorage.getItem("mt")||(REM?localStorage.getItem("mt"):null)||"null")}catch(e){}
 const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -173,7 +173,8 @@ function load(){
       ,api("message_blocks?select=visitor&shop_id=eq."+q(SH.id)).catch(()=>[])
       ,api("delivery_zones?select=id,name,fee&active=eq.true&order=sort.asc&limit=500").catch(()=>[])
       ,api("shop_zones?select=zone_id,fee&shop_id=eq."+q(SH.id)).catch(()=>[])
-    ]).then(r=>{PR=r[0];OR=(r[1]||[]).filter(o=>!o.merchant_hidden);CA=r[2];MS=r[3].reverse();RV=r[4];EV=r[5];BL=(r[6]||[]).map(x=>x.visitor);ZN=r[7]||[];SZ={};(r[8]||[]).forEach(x=>{SZ[x.zone_id]=Number(x.fee)});nsInit();startPoll()});
+      ,api("coupons?select=*&shop_id=eq."+q(SH.id)+"&order=created_at.desc").catch(()=>[])
+    ]).then(r=>{PR=r[0];OR=(r[1]||[]).filter(o=>!o.merchant_hidden);CA=r[2];MS=r[3].reverse();RV=r[4];EV=r[5];BL=(r[6]||[]).map(x=>x.visitor);ZN=r[7]||[];SZ={};(r[8]||[]).forEach(x=>{SZ[x.zone_id]=Number(x.fee)});CP=r[9]||[];nsInit();startPoll()});
   }).then(()=>draw()).catch(e=>{if(e.message!="auth")app.innerHTML='<div class="auth"><div class="note bad">مش قادر أحمّل البيانات. جرّب تاني بعد شوية.</div><button class="w" data-a="re">إعادة المحاولة</button></div>'});
 }
 const sum=k=>PR.reduce((a,p)=>a+(Number(p[k])||0),0);
@@ -282,6 +283,8 @@ function ordersTab(){
 }
 function vidHTML(){return SVF?`<div class="chip">🎬 ${esc(SVF.name)}</div> <button class="sm r" data-a="srv">حذف</button>`:SVD?`<video src="${esc(su(SVD))}" controls playsinline preload="metadata" style="width:100%;max-height:200px;border-radius:12px;background:#000"></video><button class="sm r" data-a="srv" style="margin-top:6px">حذف الفيديو</button>`:'<p class="mu" style="margin:4px 0">لسه مفيش فيديو.</p>'}
 function galHTML(){return SG.map((x,i)=>`<div class="th"><img src="${esc(x.u||x.b)}" alt=""><button class="x" data-a="gri" data-i="${i}">×</button></div>`).join("")+(SG.length<8?`<div class="add"><span style="font-size:1.4rem">＋</span>أضف صور<input id="gi" type="file" accept="image/*" multiple></div>`:"")}
+function cn(t){var v=parseFloat(nd(String(t)).replace(",","."));return isFinite(v)&&v>=0?v:0}
+function couponBox(){return `<div class="box"><h3>🎟️ كوبونات الخصم</h3>`+(CP.length?CP.map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0"><div><b>${esc(c.code)}</b> · ${c.kind=="percent"?esc(c.value)+"%":esc(c.value)+" ج.م"}${c.min_order>0?" · أقل طلب "+esc(c.min_order):""}${c.max_uses?" · "+esc(c.max_uses)+" مرة":""}<div class="mu">${c.active?"شغال":"موقوف"}</div></div><div><button class="g sm" data-a="cpt" data-id="${esc(c.id)}">${c.active?"إيقاف":"تشغيل"}</button> <button class="g sm" data-a="cpd" data-id="${esc(c.id)}">🗑</button></div></div>`).join(""):'<p class="mu">مفيش كوبونات لسه.</p>')+`<label>كود الخصم (حروف إنجليزي وأرقام)</label><input id="kc" placeholder="مثلاً RAMADAN10"><label>نوع الخصم</label><select id="kk"><option value="percent">نسبة %</option><option value="fixed">مبلغ ثابت (ج.م)</option></select><label>قيمة الخصم</label><input id="kv" inputmode="decimal"><label>أقل قيمة طلب (اختياري)</label><input id="km" inputmode="decimal" value="0"><label>أقصى خصم بالجنيه (اختياري)</label><input id="kx" inputmode="decimal"><label>عدد مرات الاستخدام الكلي (اختياري)</label><input id="ku" inputmode="numeric"><button class="w" data-a="cpa">➕ إضافة كوبون</button></div>`}
 function zoneBox(){
   if(!ZN.length)return "";
   return `<div class="box"><h3>🚚 مناطق وأسعار التوصيل <span class="chip" id="zn">${Object.keys(SZ).length}</span></h3>
@@ -305,6 +308,7 @@ function shopTab(){
   <div class="box"><h3>🚚 التوصيل والمواعيد</h3><label>التوصيل والشحن</label><input id="sx" value="${esc(s.delivery_info)}" maxlength="200" placeholder="مثلاً: توصيل لكل العاشر"><label>مواعيد العمل</label><input id="sh2" value="${esc(s.working_hours)}" maxlength="120" placeholder="مثلاً: يومياً من 10 ص لـ 11 م"></div>
   <div class="box"><h3>💳 استقبال الدفع بالتحويل</h3><label>أرقام التحويل (فودافون كاش، إنستاباي...)</label><textarea id="stf" rows="3" maxlength="300" placeholder="مثلاً: فودافون كاش 010xxxxxxxx - إنستاباي name@instapay">${esc(s.transfer_info)}</textarea><p class="mu">لو سيبتها فاضية، الزبون مش هيقدر يختار الدفع بالتحويل في محلك.</p></div>
   ${zoneBox()}
+  ${couponBox()}
   <div class="box"><h3>📲 حسابات التواصل</h3><label>انستجرام (الاسم بس)</label><input id="si" value="${esc(s.instagram)}" placeholder="shop_name"><label>فيسبوك (الاسم أو اللينك)</label><input id="sf" value="${esc(s.facebook)}"><label>تيك توك (الاسم بس)</label><input id="stk" value="${esc(s.tiktok)}"></div>
   <div class="box"><h3>🎨 لون صفحة محلك</h3><div class="sw">${COLORS.map(c=>`<button style="background:${c}" class="${(TH||"#1F6B47").toLowerCase()==c.toLowerCase()?"on":""}" data-a="col" data-c="${c}" aria-label="${c}"></button>`).join("")}</div></div>
   <button class="w am" data-a="sv" style="padding:14px">حفظ كل التعديلات</button>`;
@@ -386,6 +390,9 @@ function handle(b){
   else if(a=="out"){try{if(window.OneSignal&&OneSignal.logout)OneSignal.logout()}catch(e){}A=null;save();SH=null;PR=[];OR=[];CA=[];MS=[];RV=[];EV=[];MODE="login";TAB="home";FORM=null;document.documentElement.style.removeProperty("--g");draw()}
   else if(a=="share"){const l=new URL("index.html#shop-"+SH.id,location.href).href;if(navigator.share)navigator.share({title:SH.name,url:l}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(l).then(()=>toast("تم نسخ رابط محلك")).catch(()=>prompt("انسخ الرابط",l));else prompt("انسخ الرابط",l)}
   else if(a=="t"){TAB=b.dataset.t;FORM=null;if(TAB=="msg")THR=null;draw();window.scrollTo(0,0)}
+  else if(a=="cpa"){const code=V("kc").toUpperCase().replace(/[^A-Z0-9]/g,""),kind=V("kk"),val=cn(V("kv"));if(code.length<3){toast("اكتب كود من 3 حروف أو أرقام على الأقل");return}if(!(val>0)||(kind=="percent"&&val>100)){toast("اكتب قيمة خصم صحيحة");return}const mx=cn(V("kx")),us=parseInt(nd(V("ku")),10);api("coupons","POST",{shop_id:SH.id,code,kind,value:val,min_order:cn(V("km")),max_discount:mx>0?mx:null,max_uses:us>0?us:null}).then(r=>{CP.unshift(r[0]);toast("اتضاف الكوبون ✅");draw()}).catch(e=>toast(/duplicate|unique/i.test(e.message)?"الكود ده موجود قبل كده":"حصلت مشكلة ("+e.message+")"))}
+  else if(a=="cpt"){const c=CP.find(x=>x.id==b.dataset.id);if(!c)return;api("coupons?id=eq."+q(c.id),"PATCH",{active:!c.active}).then(()=>{c.active=!c.active;draw()}).catch(()=>toast("حصلت مشكلة"))}
+  else if(a=="cpd"){const id=b.dataset.id;if(!confirm("تمسح الكوبون ده؟"))return;api("coupons?id=eq."+q(id),"DELETE").then(()=>{CP=CP.filter(x=>x.id!=id);draw()}).catch(()=>toast("حصلت مشكلة"))}
   else if(a=="od"){const d=b.closest(".ord"),id=d.dataset.o,o=OR.find(x=>x.id==id);if(!o)return;const fin=["cancelled","rejected","returned","delivered","done"].includes(o.status);if(!confirm(fin?"تشيل الطلب ده من قايمتك؟":"الطلب لسه شغال. هيتلغى ويتشال من قايمتك، والكمية هترجع للمخزون. متأكد؟"))return;const patch=fin?{merchant_hidden:true}:{status:"cancelled",merchant_hidden:true};b.disabled=true;api("orders?id=eq."+q(id),"PATCH",patch).then(()=>{OR=OR.filter(x=>x.id!=id);toast("تم حذف الطلب من قايمتك");draw()}).catch(x=>{b.disabled=false;toast(/column|schema cache/i.test(x.message)?"لازم تشغّل كود SQL الجديد في Supabase الأول":"حصلت مشكلة ("+x.message+")")})}
   else if(a=="pf"){PF=b.dataset.f;draw()}
   else if(a=="of"){OF=b.dataset.f;draw()}
