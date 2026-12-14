@@ -59,6 +59,7 @@ label{font-weight:700;font-size:.9rem;display:block}
 .hbar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}.hbar span{flex:0 0 40%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.hbar i{display:block;height:10px;border-radius:99px;background:var(--g);min-width:4px}.hbar b{margin-inline-start:auto}
 .tools{display:flex;gap:8px;margin-bottom:12px}.tools input{margin:0;flex:1}
 .fl{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}.fl button{flex:none;white-space:nowrap}
+.zg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 12px}.zg label{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.82rem;background:var(--soft);border-radius:10px;padding:7px 8px;margin:0}
 .pg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(min-width:620px){.pg{grid-template-columns:repeat(3,1fr)}}
 .pc{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
@@ -120,6 +121,15 @@ const U="https://zqlvoarhyllsurswmjni.supabase.co",K="sb_publishable_ZclRfjwDM77
 const CATS=["ملابس وأحذية","موبايلات","أجهزة منزلية","بقالة","أدوات مكتبية","سيارات","كتب"];
 const BT={store:"🏪 محل فعلي",online:"🌐 أونلاين فقط",both:"🏪🌐 محل وأونلاين"};
 const ST={new:"جديد",pending_payment:"بانتظار تأكيد التحويل",accepted:"مقبول",contacted:"تم التواصل",preparing:"قيد التجهيز",ready:"جاهز للاستلام",shipped:"تم الشحن",out_for_delivery:"خرج للتوصيل",delivered:"تم التسليم",done:"تم التسليم (قديم)",rejected:"مرفوض",cancelled:"ملغي",returned:"مرتجع"};
+const DFEE=30;
+const ZONES_M=Array.from({length:10},(_,i)=>"المجاورة "+(i+1)),ZONES_H=Array.from({length:40},(_,i)=>"الحي "+(i+1));
+function zoneBox(sh){
+  const z=(sh&&sh.delivery_zones)||{},fee=z.fee==null?DFEE:z.fee,on=Array.isArray(z.areas)?z.areas:[];
+  const grid=l=>`<div class="zg">${l.map(n=>`<label><input type="checkbox" class="zc" value="${n}"${on.includes(n)?" checked":""}> ${n}</label>`).join("")}</div>`;
+  return `<label>رسوم التوصيل (ج.م)</label><input id="sfee" inputmode="decimal" value="${esc(fee)}" placeholder="30"><p class="mu" style="margin:-6px 0 10px">الرسوم دي بتتطبق على كل المناطق اللي تختارها تحت. اكتب 0 لو التوصيل ببلاش.</p>
+  <label>المناطق اللي بتوصّلها</label><div class="fl"><button type="button" class="s sm" data-a="zall">✔ اختار الكل</button><button type="button" class="g sm" data-a="znone">✖ إلغاء الكل</button></div>
+  <label>المجاورات</label>${grid(ZONES_M)}<label>الأحياء</label>${grid(ZONES_H)}`;
+}
 const COLORS=["#1F6B47","#1D5FA8","#B8322A","#6B3FA0","#D1661A","#0F7C86","#2B2B2B","#C2306B"];
 let A=null,SH=null,PR=[],OR=[],CA=[],MS=[],RV=[],EV=[],THR=null,BL=[],NS="off",OSI=null,SG=[],SVF=null,SVD="",PT=0,TAB="home",FORM=null,ALL=[],VD="",VF=null,PQ="",PF="all",OF="all",MSG="",BAD=false,MODE=location.hash=="#new"?"new":"login",TH="";
 const app=document.getElementById("app"),bn=document.getElementById("bn");
@@ -284,7 +294,7 @@ function shopTab(){
   <div class="box"><h3>🎬 فيديو وصور المحل</h3><label>فيديو للمحل (لحد 50 ميجا)</label><div id="svb">${vidHTML()}</div><input id="svi" type="file" accept="video/*"><label style="margin-top:6px">معرض صور المحل (لحد 8 صور)</label><div class="imgs" id="gal">${galHTML()}</div></div>
   <div class="box"><h3>🏪 بيانات المحل</h3>${shopFields()}<label>جملة تعريفية قصيرة</label><input id="stg" value="${esc(s.tagline)}" maxlength="80" placeholder="مثلاً: أحسن الأسعار في الحي الأول"><label>وصف المحل</label><textarea id="sd" rows="3" maxlength="500">${esc(s.description)}</textarea>
   <label>نوع النشاط</label><select id="sb">${Object.keys(BT).map(k=>`<option value="${k}"${(s.business_type||"store")==k?" selected":""}>${BT[k]}</option>`).join("")}</select></div>
-  <div class="box"><h3>🚚 التوصيل والمواعيد</h3><label>التوصيل والشحن</label><input id="sx" value="${esc(s.delivery_info)}" maxlength="200" placeholder="مثلاً: توصيل لكل العاشر"><label>مواعيد العمل</label><input id="sh2" value="${esc(s.working_hours)}" maxlength="120" placeholder="مثلاً: يومياً من 10 ص لـ 11 م"></div>
+  <div class="box"><h3>🚚 التوصيل والمواعيد</h3><label>التوصيل والشحن</label><input id="sx" value="${esc(s.delivery_info)}" maxlength="200" placeholder="مثلاً: توصيل لكل العاشر">${zoneBox(s)}<label>مواعيد العمل</label><input id="sh2" value="${esc(s.working_hours)}" maxlength="120" placeholder="مثلاً: يومياً من 10 ص لـ 11 م"></div>
   <div class="box"><h3>📲 حسابات التواصل</h3><label>انستجرام (الاسم بس)</label><input id="si" value="${esc(s.instagram)}" placeholder="shop_name"><label>فيسبوك (الاسم أو اللينك)</label><input id="sf" value="${esc(s.facebook)}"><label>تيك توك (الاسم بس)</label><input id="stk" value="${esc(s.tiktok)}"></div>
   <div class="box"><h3>🎨 لون صفحة محلك</h3><div class="sw">${COLORS.map(c=>`<button style="background:${c}" class="${(TH||"#1F6B47").toLowerCase()==c.toLowerCase()?"on":""}" data-a="col" data-c="${c}" aria-label="${c}"></button>`).join("")}</div></div>
   <button class="w am" data-a="sv" style="padding:14px">حفظ كل التعديلات</button>`;
@@ -352,6 +362,9 @@ function readS(){
   const s=shopOk();if(!s)return null;
   s.tagline=V("stg")||null;s.description=V("sd")||null;s.business_type=V("sb");s.delivery_info=V("sx")||null;s.working_hours=V("sh2")||null;
   s.instagram=V("si").replace(/[^A-Za-z0-9._]/g,"")||null;s.facebook=V("sf").replace(/[^A-Za-z0-9._\-\/:]/g,"")||null;s.tiktok=V("stk").replace(/[^A-Za-z0-9._]/g,"")||null;
+  const fee=parseFloat(nd(V("sfee")));
+  if(isNaN(fee)||fee<0){ferr("اكتب رسوم التوصيل بالأرقام (مثلاً 30).");return null}
+  s.delivery_zones={fee:fee,areas:Array.from(document.querySelectorAll(".zc:checked")).map(x=>x.value)};
   s.theme_color=/^#[0-9a-f]{6}$/i.test(TH)?TH:null;
   return s;
 }
@@ -375,6 +388,7 @@ function handle(b){
   else if(a=="ri"){const x=ALL.splice(+b.dataset.i,1)[0];if(x&&x.b)URL.revokeObjectURL(x.b);thumbs()}
   else if(a=="rm"){const x=ALL.splice(+b.dataset.i,1)[0];ALL.unshift(x);thumbs()}
   else if(a=="rv"){VD="";VF=null;thumbs()}
+  else if(a=="zall"||a=="znone"){document.querySelectorAll(".zc").forEach(x=>{x.checked=a=="zall"})}
   else if(a=="col"){TH=b.dataset.c;document.documentElement.style.setProperty("--g",TH);b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x==b))}
   else if(a=="ns"){const s=shopOk();if(s)run(api("shops","POST",s),"تم إرسال طلب محلك. هنراجعه ونتواصل معاك.")}
   else if(a=="sv"){const s=readS();if(!s)return;const lf=document.getElementById("sl").files[0],cf=document.getElementById("sc2").files[0],t0=b.textContent;if(!cf&&!SH.cover_url){ferr("ضيف صورة الغلاف الأول.");return}if(s.business_type!="store"&&!lf&&!SH.logo_url){ferr("المحل الأونلاين لازم يضيف شعار.");return}b.disabled=true;b.textContent="جاري الحفظ...";
