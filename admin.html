@@ -76,7 +76,7 @@ label{font-weight:700;font-size:.88rem;display:block}
 "use strict";
 const U="https://zqlvoarhyllsurswmjni.supabase.co",K="sb_publishable_ZclRfjwDM77XJZnQR45jnA_kjhwZf2A",DAY=864e5;
 const SL={pending:"تحت المراجعة",approved:"مقبول",rejected:"مرفوض / موقوف"},OL={new:"جديد",pending_payment:"بانتظار تأكيد التحويل",accepted:"مقبول",contacted:"تم التواصل",preparing:"قيد التجهيز",ready:"جاهز للاستلام",shipped:"تم الشحن",out_for_delivery:"خرج للتوصيل",delivered:"تم التسليم",done:"تم التسليم (قديم)",rejected:"مرفوض",cancelled:"ملغي",returned:"مرتجع"};
-let A=null,S=[],P=[],O=[],CA=[],EV=[],RV=[],MG=[],Z=[],LD=[],CP=[],ST={},TAB="dash",DET=null,PER=7,FS="all",FQ="",SORT="new",OS="all",OQ="",OSH="all",PQ="",PSH="all",PF="all",MSG="",BAD=false;
+let A=null,NT=[],NS="off",S=[],P=[],O=[],CA=[],EV=[],RV=[],MG=[],Z=[],LD=[],CP=[],ST={},TAB="dash",DET=null,PER=7,FS="all",FQ="",SORT="new",OS="all",OQ="",OSH="all",PQ="",PSH="all",PF="all",MSG="",BAD=false;
 const M=document.getElementById("m"),bn=document.getElementById("bn");
 try{A=JSON.parse(localStorage.getItem("ad")||"null")}catch(e){}
 try{localStorage.setItem("notrack","1")}catch(e){}
@@ -105,8 +105,8 @@ function load(){
       api("cart_adds?select=*&created_at=gte."+q(since)+"&order=created_at.desc&limit=5000").catch(()=>[]),api("site_settings?select=*&key=eq.main").catch(()=>[]),
       apiAll("events?select=visitor,session,type,path,src,device,shop_id,product_id,q,created_at&created_at=gte."+q(since)+"&order=created_at.desc",12).catch(()=>[]),
       api("reviews?select=*&order=created_at.desc&limit=500").catch(()=>[]),
-      api("messages?select=id,shop_id,sender,created_at&order=created_at.desc&limit=1000").catch(()=>[]),api("delivery_zones?select=*&order=sort.asc").catch(()=>[]),api("ledger?select=*&order=created_at.desc&limit=3000").catch(()=>[]),api("complaints?select=*&order=created_at.desc&limit=500").catch(()=>[])])
-    .then(r=>{S=r[0];P=r[1];O=r[2];CA=r[3];ST=(r[4][0]&&r[4][0].value)||{};EV=r[5];RV=r[6];MG=r[7];Z=r[8]||[];LD=r[9]||[];CP=r[10]||[];draw()})
+      api("messages?select=id,shop_id,sender,created_at&order=created_at.desc&limit=1000").catch(()=>[]),api("delivery_zones?select=*&order=sort.asc").catch(()=>[]),api("ledger?select=*&order=created_at.desc&limit=3000").catch(()=>[]),api("complaints?select=*&order=created_at.desc&limit=500").catch(()=>[]),api("notifications?select=*&target=eq.admin&order=created_at.desc&limit=100").catch(()=>[])])
+    .then(r=>{S=r[0];P=r[1];O=r[2];CA=r[3];ST=(r[4][0]&&r[4][0].value)||{};EV=r[5];RV=r[6];MG=r[7];Z=r[8]||[];LD=r[9]||[];CP=r[10]||[];NT=r[11]||[];nsInit();hashGo();draw()})
   }).catch(e=>{if(e.message!="auth")M.innerHTML='<div class="msg bad">مش قادر أحمّل البيانات ('+esc(e.message)+')</div>'})
 }
 function calc(){
@@ -261,7 +261,7 @@ function siteView(){
 function alertsView(c){const al=alerts(c);return `<div class="box"><h3>⚠️ تنبيهات ومشاكل</h3>${al.length?al.map(x=>`<div class="al${x[0]?" hi":""}">${x[1]}</div>`).join(""):'<p class="mu">✅ مفيش مشاكل حالياً.</p>'}</div>`}
 function moreView(c){
   const al=alerts(c).length;
-  return `<div class="tl">${[["products","📦","المنتجات"],["rev","⭐","التقييمات والرسائل"],["carts","🛒","السلات والزوار"],["fin","💵","المالية والعمولة"],["zones","🚚","مناطق التوصيل"],["acc","💰","الحسابات والعمولة"],["cmp","🆘","الشكاوى"],["site","🎨","إعدادات الموقع"],["alerts","⚠️","التنبيهات"+(al?" ("+al+")":"")]].map(t=>`<button data-a="t" data-v="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("")}<button data-a="xall"><span>⬇️</span>تصدير كل البيانات</button><a href="index.html" style="display:contents"><button><span>🌐</span>افتح الموقع</button></a></div>
+  return `<div class="tl">${[["products","📦","المنتجات"],["rev","⭐","التقييمات والرسائل"],["carts","🛒","السلات والزوار"],["fin","💵","المالية والعمولة"],["zones","🚚","مناطق التوصيل"],["acc","💰","الحسابات والعمولة"],["cmp","🆘","الشكاوى"],["notif","🔔","الإشعارات"+(unr()?" ("+unr()+")":"")],["site","🎨","إعدادات الموقع"],["alerts","⚠️","التنبيهات"+(al?" ("+al+")":"")]].map(t=>`<button data-a="t" data-v="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("")}<button data-a="xall"><span>⬇️</span>تصدير كل البيانات</button><a href="index.html" style="display:contents"><button><span>🌐</span>افتح الموقع</button></a></div>
   <p class="mu" style="text-align:center;margin-top:16px">مسجّل دخول كمدير</p>`;
 }
 
@@ -341,18 +341,38 @@ const zm=x=>Number(x||0).toLocaleString("ar-EG")+" ج.م";
 function accView(){const g=(id,k)=>LD.filter(x=>x.shop_id==id&&x.kind==k).reduce((a,x)=>a+Number(x.amount),0);return S.filter(s=>s.status=="approved").map(s=>{const sales=g(s.id,"sale")-g(s.id,"refund"),owed=g(s.id,"commission")+g(s.id,"adjustment"),paid=g(s.id,"payment");return `<div class="box"><h3>${esc(s.name)}</h3><div class="mu">مبيعات مسلّمة: ${zm(sales)} · عمولة مستحقة: ${zm(owed)} · مدفوع: ${zm(paid)}</div><div class="mu"><b>المتبقي على التاجر: ${zm(owed-paid)}</b></div><label>نسبة العمولة % (0 = بدون)</label><input id="cm${esc(s.id)}" inputmode="decimal" value="${esc(s.commission_pct||0)}"><button class="w" data-a="cmsave" data-id="${esc(s.id)}">حفظ النسبة</button><label>تسجيل دفعة استلمتها من التاجر (ج.م)</label><input id="pa${esc(s.id)}" inputmode="decimal"><input id="pn${esc(s.id)}" placeholder="ملاحظة (مثلاً تحويل فودافون كاش)"><button class="w" data-a="paysave" data-id="${esc(s.id)}">تسجيل الدفعة</button></div>`}).join("")||'<p class="mu">مفيش محلات معتمدة.</p>'}
 const znum=t=>{const v=parseFloat(String(t).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(",","."));return isFinite(v)&&v>=0?v:0};
 function zonesView(){return `<div class="box"><h3>➕ منطقة جديدة</h3><label>اسم المنطقة</label><input id="zn"><label>رسوم التوصيل (ج.م)</label><input id="znf" inputmode="decimal" value="0"><button class="w" data-a="zadd">إضافة (بتبقى مقفولة لحد ما تفعّلها)</button></div>`+(Z.length?Z.map(z=>`<div class="box"><h3>${esc(z.name)} ${z.active?'<span class="chip">مفتوحة</span>':'<span class="chip">مقفولة</span>'}</h3><label>رسوم التوصيل (ج.م)</label><input id="zf${esc(z.id)}" inputmode="decimal" value="${esc(z.fee)}"><label>مدة التوصيل (دقيقة)</label><input id="ze${esc(z.id)}" inputmode="numeric" value="${esc(z.eta_minutes)}"><label>أقل قيمة طلب (ج.م)</label><input id="zm${esc(z.id)}" inputmode="decimal" value="${esc(z.min_order)}"><label><input type="checkbox" id="za${esc(z.id)}"${z.active?" checked":""}> مفتوحة للتوصيل</label><button class="w" data-a="zsave" data-id="${esc(z.id)}">حفظ</button></div>`).join(""):'<p class="mu">مفيش مناطق ظاهرة. لو دي أول مرة، شغّل كود SQL بتاع المناطق في Supabase.</p>')}
-const TITLES={dash:"نظرة عامة",vis:"الزوار وحركة الموقع",rev:"التقييمات والرسائل",appr:"الموافقات",shops:"التجار",orders:"الطلبات",products:"المنتجات",carts:"السلات والزوار",fin:"المالية",site:"إعدادات الموقع",alerts:"التنبيهات",more:"المزيد",zones:"مناطق التوصيل",acc:"الحسابات والعمولة",cmp:"الشكاوى"};
+
+/* ===== notifications ===== */
+const unr=()=>NT.filter(n=>!n.read_at).length;
+function hashGo(){const h=location.hash||"";if(h.indexOf("#shop-")==0){DET=h.slice(6);TAB="shops";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}}
+function nAgo(t){const m=Math.floor((Date.now()-new Date(t))/60000);if(m<1)return"دلوقتي";if(m<60)return"من "+m+" دقيقة";const h=Math.floor(m/60);if(h<24)return"من "+h+" ساعة";return"من "+Math.floor(h/24)+" يوم"}
+let OSI=null;
+function osReady(id){if(OSI)return OSI;OSI=new Promise((res,rej)=>{const base=location.pathname.replace(/[^\/]*$/,"");window.OneSignalDeferred=window.OneSignalDeferred||[];window.OneSignalDeferred.push(async OS=>{try{await OS.init({appId:id,serviceWorkerPath:base+"OneSignalSDKWorker.js",serviceWorkerParam:{scope:base}});res(OS)}catch(e){OSI=null;rej(e)}});if(!document.getElementById("osjs")){const s=document.createElement("script");s.id="osjs";s.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";s.defer=true;s.onerror=()=>{OSI=null;rej(new Error("load"))};document.head.appendChild(s)}});return OSI}
+function osEnable(ask){return Promise.all([api("rpc/push_config","POST",{}),api("rpc/admin_push_alias","POST",{})]).then(r=>{if(!r[0]||!r[1])throw new Error("nocfg");return osReady(r[0]).then(async OS=>{if(ask)await OS.Notifications.requestPermission();if(OS.Notifications.permission){await OS.login(r[1]);return true}return false})})}
+function nsInit(){if(!("Notification" in window)||!("serviceWorker" in navigator)){NS="unsupported";return}const p=Notification.permission;if(p=="denied")NS="denied";else if(p=="granted"){NS="on";osEnable(false).catch(()=>{})}else NS="off"}
+function pushBox(){
+  const b=m=>`<div class="box"><h3>🔔 إشعارات التليفون${NS=="on"?' <span style="color:var(--g)">(مفعّلة)</span>':""}</h3><p class="mu" style="margin:0">${m}</p></div>`;
+  if(NS=="on")return b("هتوصلك إشعار على الجهاز ده مع كل تاجر جديد أو نشاط محتاج مراجعتك، حتى لو الصفحة مقفولة.");
+  if(NS=="unsupported")return b("المتصفح ده مش بيدعم الإشعارات. على الآيفون: افتح الصفحة في Safari ← مشاركة ← إضافة إلى الشاشة الرئيسية، وافتحها من الأيقونة. على الأندرويد استخدم كروم.");
+  if(NS=="denied")return b("الإشعارات متقفلة للموقع. افتح إعدادات الموقع في المتصفح، اسمح بالإشعارات، وارجع جرّب.");
+  return `<div class="box"><h3>🔔 إشعارات التليفون</h3><p class="mu" style="margin-top:0">فعّلها عشان توصلك إشعار فوراً لما تاجر جديد يسجّل أو يحصل أي نشاط محتاج مراجعتك.</p><button class="w" data-a="pn">🔔 تفعيل الإشعارات</button></div>`}
+function notifView(){
+  if(!NT.length)return '<div class="box"><p class="mu" style="margin:0">مفيش إشعارات لسه.</p></div>';
+  const rows=NT.map(n=>`<button class="w" data-a="nopen" data-id="${esc(n.id)}" style="display:block;text-align:right;margin-bottom:8px;background:${n.read_at?"var(--card)":"var(--soft)"};color:var(--ink);border:1px solid var(--line);font-weight:${n.read_at?600:800}"><div>${n.read_at?"":"🔵 "}${esc(n.title)}</div><div class="mu" style="font-weight:600;font-size:.9rem">${esc(n.body||"")}</div><div class="mu" style="font-weight:600;font-size:.8rem">${nAgo(n.created_at)}</div></button>`).join("");
+  return (unr()?'<button class="g sm" data-a="nall" style="margin-bottom:10px">✔️ علّم الكل مقروء</button>':"")+rows}
+setInterval(()=>{if(!A||document.hidden)return;api("notifications?select=*&target=eq.admin&order=created_at.desc&limit=100").then(r=>{const old=unr();NT=r;if(unr()!=old&&["dash","more","notif"].includes(TAB)&&!DET)draw();else if(unr()!=old){const e=document.querySelector('#bn [data-v="more"] .bg');}}).catch(()=>{})},45000);
+const TITLES={dash:"نظرة عامة",vis:"الزوار وحركة الموقع",rev:"التقييمات والرسائل",appr:"الموافقات",shops:"التجار",orders:"الطلبات",products:"المنتجات",carts:"السلات والزوار",fin:"المالية",site:"إعدادات الموقع",alerts:"التنبيهات",more:"المزيد",zones:"مناطق التوصيل",acc:"الحسابات والعمولة",cmp:"الشكاوى",notif:"الإشعارات"};
 function draw(){
   document.getElementById("out").hidden=!A;document.getElementById("rf").hidden=!A;
   const h=MSG?`<div class="msg${BAD?" bad":""}">${esc(MSG)}</div>`:"";MSG="";
   if(!A){bn.hidden=true;M.innerHTML=h+`<div class="box login"><h3>🛡️ دخول المدير</h3><label>الإيميل</label><input id="le" type="email" autocomplete="username"><label>الباسورد</label><input id="lp" type="password" autocomplete="current-password"><button class="w" data-a="li">دخول</button></div>`;return}
   const c=calc(),pe=S.filter(s=>s.status=="pending").length,nw=O.filter(o=>o.status=="new").length;
   const main=["dash","vis","appr","shops","orders","more"],cur=main.includes(TAB)?TAB:"more";
-  bn.hidden=false;bn.innerHTML=[["dash","📊","نظرة",0],["vis","👥","الزوار",0],["appr","✅","الموافقات",pe],["shops","🏪","التجار",0],["orders","🧾","الطلبات",nw],["more","☰","المزيد",0]].map(t=>`<button class="${cur==t[0]?"on":""}" data-a="t" data-v="${t[0]}"><span>${t[1]}</span>${t[2]}${t[3]?`<i class="bg">${t[3]}</i>`:""}</button>`).join("");
+  bn.hidden=false;bn.innerHTML=[["dash","📊","نظرة",0],["vis","👥","الزوار",0],["appr","✅","الموافقات",pe],["shops","🏪","التجار",0],["orders","🧾","الطلبات",nw],["more","☰","المزيد",unr()]].map(t=>`<button class="${cur==t[0]?"on":""}" data-a="t" data-v="${t[0]}"><span>${t[1]}</span>${t[2]}${t[3]?`<i class="bg">${t[3]}</i>`:""}</button>`).join("");
   let body;
-  if(TAB=="shops"&&DET)body=detView(c);else body={dash,vis:visView,rev:revView,appr:apprView,shops:shopsView,orders:ordView,products:prodView,carts:cartsView,fin:finView,site:siteView,alerts:alertsView,more:moreView,zones:zonesView,acc:accView,cmp:cmpView}[TAB](c);
+  if(TAB=="shops"&&DET)body=detView(c);else body={dash,vis:visView,rev:revView,appr:apprView,shops:shopsView,orders:ordView,products:prodView,carts:cartsView,fin:finView,site:siteView,alerts:alertsView,more:moreView,zones:zonesView,acc:accView,cmp:cmpView,notif:notifView}[TAB](c);
   const back=!main.includes(TAB)&&TAB!="more"?`<button class="g sm" data-a="t" data-v="more" style="margin-bottom:10px">→ المزيد</button>`:"";
-  M.innerHTML=h+back+`<h2 style="margin:4px 2px 10px;font-size:1.15rem">${TITLES[TAB]||""}</h2>`+body;
+  M.innerHTML=h+((TAB=="dash"||TAB=="notif")?pushBox():"")+back+`<h2 style="margin:4px 2px 10px;font-size:1.15rem">${TITLES[TAB]||""}</h2>`+body;
 }
 
 /* ===== actions ===== */
@@ -390,6 +410,9 @@ function handle(b){
   else if(a=="paysave"){const v=znum(V("pa"+id));if(!(v>0)){say("اكتب مبلغ صحيح.",true);return}api("ledger","POST",{shop_id:id,kind:"payment",amount:v,note:V("pn"+id)||null}).then(r=>{LD.unshift(r[0]);say("اتسجلت الدفعة ✅")}).catch(fail)}
   else if(a=="zadd"){const nm=V("zn"),fe=znum(V("znf"));if(nm.length<2){say("اكتب اسم المنطقة.",true);return}api("delivery_zones","POST",{name:nm,fee:fe,active:false,sort:Z.length+1}).then(r=>{Z.push(r[0]);say("اتضافت المنطقة ✅ فعّلها بعد ما تراجع الرسوم.")}).catch(fail)}
   else if(a=="zsave"){const z=Z.find(x=>x.id==id);if(!z)return;const patch={fee:znum(V("zf"+id)),eta_minutes:V("ze"+id)?Math.round(znum(V("ze"+id))):null,min_order:znum(V("zm"+id)),active:document.getElementById("za"+id).checked};api("delivery_zones?id=eq."+q(id),"PATCH",patch).then(()=>{Object.assign(z,patch);say("تم حفظ "+z.name+" ✅")}).catch(fail)}
+  else if(a=="pn"){osEnable(true).then(ok=>{NS=ok?"on":(("Notification" in window&&Notification.permission=="denied")?"denied":"off");say(ok?"✅ اتفعّلت الإشعارات على الجهاز ده":"الإشعارات متفعّلتش. اسمح بيها من المتصفح وجرّب تاني.",!ok)}).catch(e=>{NS="err";say("مقدرتش أفعّل الإشعارات ("+e.message+")",true)})}
+  else if(a=="nopen"){const n=NT.find(x=>x.id==id);if(!n)return;const go=()=>{const h=String(n.link||"").split("#")[1]||"";if(h.indexOf("shop-")==0){DET=h.slice(5);TAB="shops"}else{DET=null;TAB="dash"}draw();window.scrollTo(0,0)};if(n.read_at){go();return}api("notifications?id=eq."+q(id),"PATCH",{read_at:new Date().toISOString()}).then(()=>{n.read_at=new Date().toISOString();go()}).catch(fail)}
+  else if(a=="nall"){api("notifications?target=eq.admin&read_at=is.null","PATCH",{read_at:new Date().toISOString()}).then(()=>{NT.forEach(x=>{if(!x.read_at)x.read_at=new Date().toISOString()});say("كله اتعلّم مقروء ✅")}).catch(fail)}
   else if(a=="li"){const em=V("le"),pw=document.getElementById("lp").value;if(!em||!pw)return;authCall("token?grant_type=password",{email:em,password:pw}).then(d=>{if(!d.access_token)throw 0;A={t:d.access_token,r:d.refresh_token};save();load()}).catch(()=>say("الإيميل أو الباسورد غلط.",true))}
 }
 [M,bn].forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(b)handle(b)}));
