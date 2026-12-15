@@ -235,7 +235,7 @@ function setR(k){RS=k;Array.prototype.forEach.call(document.querySelectorAll("#s
 function revSend(i){var e=document.getElementById("re");if(!RS){e.innerHTML='<div class="ok">اختار عدد النجوم.</div>';return}var n=document.getElementById("rn").value.trim(),c=document.getElementById("rc").value.trim(),ph=nd(document.getElementById("rph").value).replace(/\D/g,"");if(ph.length<8){e.innerHTML='<div class="ok">اكتب رقم التليفون اللي طلبت بيه.</div>';return}
 rp("submit_review",{p_shop:i,p_phone:ph,p_name:n||null,p_rating:RS,p_comment:c||null}).then(function(){ev("review",{s:i});e.innerHTML='<div class="ok">✅ شكراً على تقييمك!</div>';setTimeout(function(){revLoad(i)},800)}).catch(function(x){var m=String(x&&x.message||x);e.innerHTML='<div class="ok">'+(m.indexOf("no_order")>-1?'التقييم متاح بعد ما تستلم طلبك من المحل ده. اكتب رقم التليفون اللي طلبت بيه.':m.indexOf("duplicate")>-1?'إنت قيّمت المحل ده قبل كده.':'التقييم ما اتبعتش. جرّب تاني.')+'</div>'})}
 window.addEventListener("hashchange",route);bdg();load();inbDot();setInterval(inbDot,45000);
-if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("OneSignalSDKWorker.js").catch(function(){})});
 </script>
 </body>
 </html>
