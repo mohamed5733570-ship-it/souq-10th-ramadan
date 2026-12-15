@@ -57,6 +57,11 @@ label{font-weight:700;font-size:.9rem;display:block}
 .chk{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.chk:last-child{border:0}.chk span.d{width:24px;height:24px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex:none}.chk.ok span.d{background:var(--g);color:#fff}.chk div{flex:1}.chk.ok div{color:var(--mu);text-decoration:line-through}
 .rowi{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.rowi:last-child{border:0}.rowi .gr{flex:1;min-width:0}.rowi b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hbar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}.hbar span{flex:0 0 40%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.hbar i{display:block;height:10px;border-radius:99px;background:var(--g);min-width:4px}.hbar b{margin-inline-start:auto}
+.cg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}@media(min-width:520px){.cg{grid-template-columns:repeat(3,1fr)}}
+button.cc{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);padding:10px 8px;font-size:.88rem;flex-direction:column;gap:2px;min-height:64px;line-height:1.3}button.cc span{font-size:1.4rem;line-height:1}
+button.cc.on,button.ch.on{background:var(--g);color:#fff;border-color:var(--g)}
+.cs{display:flex;flex-wrap:wrap;gap:8px}button.ch{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);padding:9px 14px;font-size:.88rem;min-height:44px;font-weight:600}
+.cr{display:flex;flex-direction:column;gap:6px;margin:0 0 8px}button.cr1{justify-content:flex-start;text-align:start;background:var(--soft);color:var(--ink);border:1.5px solid var(--g);padding:10px 12px;font-weight:600;min-height:46px}button.cr1 span{font-size:1.3rem}
 .tools{display:flex;gap:8px;margin-bottom:12px}.tools input{margin:0;flex:1}
 .fl{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}.fl button{flex:none;white-space:nowrap}
 .zl{max-height:55vh;overflow-y:auto;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg)}.zr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.zr:last-child{border:0}.zr label{flex:1;display:flex;align-items:center;gap:8px;margin:0;font-weight:600;font-size:.9rem}.zr input.zf{width:88px;margin:0;padding:6px 8px;text-align:center}
@@ -121,7 +126,25 @@ label{font-weight:700;font-size:.9rem;display:block}
 <script>
 "use strict";
 const U="https://zqlvoarhyllsurswmjni.supabase.co",K="sb_publishable_ZclRfjwDM77XJZnQR45jnA_kjhwZf2A";
-const CATS=["ملابس وأحذية","موبايلات","أجهزة منزلية","بقالة","أدوات مكتبية","سيارات","كتب"];
+/* ===== الأقسام الرئيسية والتصنيفات الفرعية (الاسم، الإيموجي، [التصنيف، كلمات للبحث]) ===== */
+const T=[["سيارات","🚗",[["قطع غيار وإكسسوارات","اكسسوارات سيارات اطارات بطاريه زيوت فرامل"],["ورش وصيانة ومغاسل","ميكانيكي ورشه كهربائي سمكره دوكو مغسله غسيل"],["تأجير سيارات","ايجار عربيات رنت كار ليموزين"]]],["موتوسيكلات","🏍️",[["قطع غيار وإكسسوارات","موتور اكسسوار خوذه"],["قطع غيار وصيانة","ميكانيكي ورشه تصليح"],["قطع غيار وإكسسوارات وصيانة","ورشه موتور"],["محلات موتوسيكلات (بيع)","معرض تجارة بيع موتور دراجه نارية"]]],["أثاث وأدوات منزلية","🛋️",[["غرف وصالونات ومطابخ","غرفه نوم انتريه سفره اوضه مطبخ دولاب"],["مفروشات وإضاءة","سجاد ستائر ستاير مفارش كنب نجف لمبات انارة"],["أدوات منزلية","مواعين اطباق حلل بلاستيك ادوات مطبخ"]]],["أجهزة كهربائية","🔌",[["أجهزة منزلية","غسالة ثلاجه بوتاجاز فرن ديب فريزر سخان"],["تكييفات ومراوح","تكييف مروحه تبريد"],["شاشات وتليفزيونات","تلفزيون تليفزيون شاشه ريسيفر"]]],["مواد بناء ومعدات","🧱",[["سيراميك ودهانات وسباكة وكهرباء","بلاط رخام بويه دهان ادوات صحيه مواسير كابلات"],["أخشاب وحديد","خشب حديد تسليح مصنعيه نجاره"],["ماكينات وعدد ومستلزمات مصانع","عده ادوات مصنع ماكينه معدات"]]],["موبايلات","📱",[["موبايلات وإكسسوارات","تليفون هاتف جراب كفر شاحن سماعه"],["صيانة وكروت شحن","تصليح كارت فكه رصيد خطوط"]]],["كمبيوتر وتكنولوجيا","💻",[["لاب توب وكمبيوتر وطابعات","لابتوب كمبيوتر طابعه حبر شاشه كيبورد"],["كاميرات مراقبة وألعاب","كاميرا مراقبه بلايستيشن العاب فيديو جيمز"]]],["سوبر ماركت","🛒",[["بقالة وعطارة","بقال بقاله عطار توابل مكرونه زيت سكر شاي"],["خضار وفاكهة","خضروات فاكهه فواكه سوق"],["لحوم ودواجن وأسماك وألبان","جزار لحمه فراخ سمك جبن لبن البان"]]],["مطاعم وكافيهات","🍔",[["وجبات ومأكولات","مطعم اكل فطار كشري شاورما بيتزا برجر مشويات"],["مشروبات وقهوة","كافيه كافيهات قهوه عصير شاي كوفي"],["حلويات ومخبوزات","حلواني حلوى مخبز فرن عيش كيك جاتوه بسكويت"]]],["ملابس وأحذية","👕",[["رجالي وحريمي وأطفال","هدوم ملابس ازياء بنطلون قميص فستان"],["أحذية وشنط","جزمه حذاء كوتشي حقيبه شنطه"],["ملابس رياضية","رياضه سبورت تيشيرت جيم"]]],["جمال وإكسسوارات","💄",[["تجميل وعطور","مكياج عطر برفان كريم ميك اب"],["كوافير وصالونات","كوافير حلاق حلاقه صالون كوافيره بيوتي سبا"],["ذهب وساعات ونظارات","صائغ دهب مجوهرات ساعه نظاره"]]],["صحة وصيدليات","💊",[["صيدليات","صيدليه دواء ادويه"],["مستلزمات طبية وبصريات","اجهزه طبيه نظارات بصريات عدسات"],["عيادات ومعامل","دكتور طبيب عياده معمل تحاليل اشعه اسنان"]]],["أطفال وتعليم","🧸",[["ألعاب ومستلزمات أطفال","لعب العاب بيبي حفاضات عربيه اطفال"],["مكتبات وأدوات مدرسية","مكتبه كتب كراريس ادوات مكتبيه قرطاسيه"],["دروس ودورات","مدرس تعليم كورس سنتر حضانه لغات"]]],["خدمات","🛠️",[["صيانة منزلية","سباك كهربائي نجار دهان تصليح فني"],["نقل وشحن وتوصيل","نقل اثاث شحن توصيل ديليفري مندوب"],["مطابع وتصوير ودعاية","مطبعه طباعه تصوير اعلان دعايه استوديو"],["مناسبات وحفلات","فرح افراح قاعه ديجي تنظيم حفلات تورتة"]]]];
+const LGC={"بقالة":"سوبر ماركت","أجهزة منزلية":"أجهزة كهربائية","أدوات مكتبية":"أطفال وتعليم","كتب":"أطفال وتعليم"},OT="أخرى",SEP=" › ";
+const nzr=s=>String(s==null?"":s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+let CS={m:-1,s:-1,o:"",src:null};
+function catParse(v){CS.src=v||"";CS.m=-1;CS.s=-1;CS.o="";if(!v)return;const i=v.indexOf(SEP),mn=i>-1?v.slice(0,i):(LGC[v]||v),m=T.findIndex(x=>x[0]==mn);if(m<0)return;CS.m=m;if(i<0)return;const r=v.slice(i+SEP.length),j=T[m][2].findIndex(x=>x[0]==r);if(j>-1)CS.s=j;else{CS.s=T[m][2].length;CS.o=r}}
+function catBox(){const mm=CS.m>-1?T[CS.m]:null;let h='<div class="cg">'+T.map((x,i)=>`<button type="button" class="cc${i==CS.m?" on":""}" data-a="cm" data-i="${i}"><span>${x[1]}</span>${esc(x[0])}</button>`).join("")+'</div>';
+  if(mm){const n=mm[2].length;h+=`<p class="mu" style="margin:12px 0 6px">اختار التصنيف داخل «${esc(mm[0])}»:</p><div class="cs">`+mm[2].map((x,j)=>`<button type="button" class="ch${j==CS.s?" on":""}" data-a="cs" data-i="${j}">${esc(x[0])}</button>`).join("")+`<button type="button" class="ch${CS.s==n?" on":""}" data-a="cs" data-i="${n}">${OT}</button></div>`;
+    if(CS.s==n)h+=`<label style="margin-top:10px">اكتب اسم نشاطك</label><input id="so" maxlength="60" value="${esc(CS.o)}" placeholder="مثلاً: بيع مستلزمات الخيل" autocomplete="off">`;
+    else if(CS.s>-1)h+=`<p class="mu" style="margin:8px 0 0">✅ ${esc(mm[0])} › <b>${esc(mm[2][CS.s][0])}</b></p>`}
+  return h}
+function catPicker(cur){if(CS.src!==(cur||""))catParse(cur||"");return `<div id="catpk"><input id="csq" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔍 دوّر على نشاطك (مثلاً: صيدلية، تكييف، كافيه)"><div id="csr"></div><div id="catbox">${catBox()}</div></div>`}
+function catRedraw(focusO){const b=document.getElementById("catbox");if(!b)return;b.innerHTML=catBox();if(focusO){const o=document.getElementById("so");if(o)o.focus()}else{const x=b.querySelector(".cs");if(x&&CS.s<0)x.scrollIntoView({block:"nearest",behavior:"smooth"})}}
+function catRes(q){const o=document.getElementById("csr");if(!o)return;const k=nzr(q).split(/\s+/).filter(Boolean);if(!k.length){o.innerHTML="";return}const r=[];T.forEach((m,i)=>m[2].forEach((s,j)=>{const t=nzr(m[0]+" "+s[0]+" "+s[1]);if(k.every(w=>t.indexOf(w)>-1))r.push([i,j])}));
+  o.innerHTML=r.length?'<div class="cr">'+r.slice(0,10).map(x=>`<button type="button" class="cr1" data-a="cp" data-i="${x[0]}" data-j="${x[1]}"><span>${T[x[0]][1]}</span><div>${esc(T[x[0]][0])} › <b>${esc(T[x[0]][2][x[1]][0])}</b></div></button>`).join("")+'</div>':`<p class="mu">مفيش نتيجة بالاسم ده. اختار أقرب قسم من تحت، واختار «${OT}» واكتب اسم نشاطك.</p>`}
+function catVal(){if(CS.m<0)return null;const o=document.getElementById("so");if(o)CS.o=o.value;const m=T[CS.m];
+  if(CS.s<0)return(CS.src&&CS.src.indexOf(SEP)<0)?CS.src:null;
+  if(CS.s==m[2].length){const t=CS.o.replace(/›/g," ").replace(/\s+/g," ").trim();return t.length>=2?m[0]+SEP+t.slice(0,60):null}
+  return m[0]+SEP+m[2][CS.s][0]}
 const BT={store:"🏪 محل فعلي",online:"🌐 أونلاين فقط",both:"🏪🌐 محل وأونلاين"};
 const ST={new:"جديد",pending_payment:"بانتظار تأكيد التحويل",accepted:"مقبول",contacted:"تم التواصل",preparing:"قيد التجهيز",ready:"جاهز للاستلام",shipped:"تم الشحن",out_for_delivery:"خرج للتوصيل",delivered:"تم التسليم",done:"تم التسليم (قديم)",rejected:"مرفوض",cancelled:"ملغي",returned:"مرتجع"};
 const COLORS=["#1F6B47","#1D5FA8","#B8322A","#6B3FA0","#D1661A","#0F7C86","#2B2B2B","#C2306B"];
@@ -194,8 +217,8 @@ function cartStats(){
 }
 
 /* ===== screens ===== */
-function shopFields(){const s=SH||{};return `${SH?"":`<label>نوع نشاطك</label><select id="sb">${Object.keys(BT).map(k=>`<option value="${k}">${BT[k]}</option>`).join("")}</select>`}<label>اسم المحل</label><input id="sn" value="${esc(s.name)}" maxlength="80"><label>النشاط</label><select id="sc">${CATS.map(c=>`<option${c==s.category?" selected":""}>${c}</option>`).join("")}</select><label>رقم الواتساب</label><input id="sw" inputmode="tel" value="${esc(s.whatsapp)}"><label>العنوان أو لينك الموقع على خرائط جوجل (اختياري)</label><input id="sa" value="${esc(s.address)}" maxlength="300">`}
-function shopOk(){const n=V("sn"),w=fixW(V("sw"));if(n.length<2||w.length<8||w.length>15){say("اكتب اسم المحل ورقم الواتساب بشكل صحيح.",true);return null}return{name:n,category:V("sc"),whatsapp:w,address:V("sa")||null,business_type:(document.getElementById("sb")||{value:"store"}).value}}
+function shopFields(){const s=SH||{};return `${SH?"":`<label>نوع نشاطك</label><select id="sb">${Object.keys(BT).map(k=>`<option value="${k}">${BT[k]}</option>`).join("")}</select>`}<label>اسم المحل</label><input id="sn" value="${esc(s.name)}" maxlength="80"><label>النشاط (اختار القسم ثم التصنيف)</label>${catPicker(s.category)}<label>رقم الواتساب</label><input id="sw" inputmode="tel" value="${esc(s.whatsapp)}"><label>العنوان أو لينك الموقع على خرائط جوجل (اختياري)</label><input id="sa" value="${esc(s.address)}" maxlength="300">`}
+function shopOk(){const n=V("sn"),w=fixW(V("sw"));if(n.length<2||w.length<8||w.length>15){say("اكتب اسم المحل ورقم الواتساب بشكل صحيح.",true);return null}const cv=catVal();if(!cv){ferr(CS.m>-1&&CS.s==T[CS.m][2].length?"اكتب اسم نشاطك في خانة «أخرى».":"اختار قسم نشاطك والتصنيف الفرعي.");return null}return{name:n,category:cv,whatsapp:w,address:V("sa")||null,business_type:(document.getElementById("sb")||{value:"store"}).value}}
 function authScreen(){
   return `<div class="auth"><div class="hero"><div class="lg">🏪</div><h1>لوحة التاجر</h1><p class="mu">اعرض منتجاتك لأهل العاشر من رمضان، وتابع طلباتك من مكان واحد.</p></div>
   <div class="seg"><button class="${MODE=="login"?"on":""}" data-a="m1">دخول</button><button class="${MODE=="new"?"on":""}" data-a="m2">حساب جديد</button></div>
@@ -374,11 +397,24 @@ function draw(){
 }
 
 /* ===== actions ===== */
+const CNF="الحساب اتعمل بس Supabase لسه بيطلب تأكيد الإيميل. لازم تقفل خيار Confirm email من لوحة Supabase (Authentication ← Sign In / Providers ← Email) وبعدين سجّل دخول.";
+function afterSignup(d,s){A={t:d.access_token,r:d.refresh_token};save();return api("shops","POST",s).then(()=>{MSG="تم إنشاء حسابك وإرسال طلب محلك. هنراجعه ونتواصل معاك على الواتساب.";BAD=false;load()})}
 function signup(){setRem();const s=shopOk(),e=V("se"),p=document.getElementById("sp").value;if(!s)return;if(!e||p.length<6){say("اكتب الإيميل، والباسورد 6 حروف على الأقل.",true);return}
   say("جاري إنشاء الحساب...");
-  authCall("signup",{email:e,password:p}).then(d=>{if(!d.access_token){say(/already|registered/i.test(d.msg||d.error_description||"")?"الإيميل ده مسجل قبل كده. سجّل دخول.":"افتح إيميلك واضغط على لينك التأكيد، وبعدين سجّل دخول.",true);return}
-    A={t:d.access_token,r:d.refresh_token};save();return api("shops","POST",s).then(()=>{MSG="تم إنشاء حسابك وإرسال طلب محلك. هنراجعه ونتواصل معاك على الواتساب.";BAD=false;load()})}).catch(()=>say("حصلت مشكلة. جرّب تاني بعد شوية.",true))}
-function login(){setRem();const e=V("le"),p=document.getElementById("lp").value;if(!e||!p)return;say("جاري الدخول...");authCall("token?grant_type=password",{email:e,password:p}).then(d=>{if(!d.access_token)throw 0;A={t:d.access_token,r:d.refresh_token};save();MSG="";load()}).catch(()=>say("الإيميل أو الباسورد غلط.",true))}
+  authCall("signup",{email:e,password:p}).then(d=>{
+    if(d.access_token)return afterSignup(d,s);
+    const em=[d.error_code,d.msg,d.error_description,d.message].join(" ");
+    if(/already|registered/i.test(em)){say("الإيميل ده مسجل قبل كده. سجّل دخول.",true);return}
+    if(/weak|password/i.test(em)&&(d.error_code||d.code)){say("الباسورد ضعيف. اكتب باسورد أقوى (6 حروف على الأقل).",true);return}
+    if(/email_address_invalid|invalid/i.test(em)&&(d.error_code||d.code)){say("الإيميل مش صحيح. راجعه وجرّب تاني.",true);return}
+    if(d.error_code||d.code||d.error){say("مقدرناش ننشئ الحساب ("+(d.msg||d.error_description||d.error_code||d.error)+"). جرّب تاني.",true);return}
+    /* لو Supabase لسه مش مفعّل الدخول المباشر: نجرّب ندخّل التاجر بنفس البيانات */
+    return authCall("token?grant_type=password",{email:e,password:p}).then(t=>{
+      if(t.access_token)return afterSignup(t,s);
+      if(/not_confirmed|not confirmed/i.test([t.error_code,t.msg,t.error_description].join(" ")))say(CNF,true);
+      else say("الإيميل ده مسجل قبل كده. سجّل دخول.",true)})
+  }).catch(()=>say("حصلت مشكلة. جرّب تاني بعد شوية.",true))}
+function login(){setRem();const e=V("le"),p=document.getElementById("lp").value;if(!e||!p)return;say("جاري الدخول...");authCall("token?grant_type=password",{email:e,password:p}).then(d=>{if(!d.access_token){if(/not_confirmed|not confirmed/i.test([d.error_code,d.msg,d.error_description].join(" "))){say(CNF,true);return}throw 0}A={t:d.access_token,r:d.refresh_token};save();MSG="";load()}).catch(()=>say("الإيميل أو الباسورد غلط.",true))}
 function ferr(t){const x=document.getElementById("fe");if(!x){say(t,true);return}x.textContent=t;x.hidden=false;x.scrollIntoView({block:"center"})}
 function run(p,ok,rs){return p.then(()=>{FORM=null;ALL=[];VD="";VF=null;if(ok){MSG=ok;BAD=false}return load()}).catch(e=>{if(e.message=="auth")return;if(rs)rs();let t="حصلت مشكلة ("+e.message+"). صوّر الرسالة وابعتهالي.";if(/column|schema cache|relation/i.test(e.message))t="لازم تشغّل كود SQL الجديد في Supabase الأول (("+e.message+"))";ferr(t)})}
 function readP(){
@@ -396,6 +432,7 @@ function readS(){
   s.theme_color=/^#[0-9a-f]{6}$/i.test(TH)?TH:null;
   return s;
 }
+app.addEventListener("input",e=>{const t=e.target;if(t.id=="csq")catRes(t.value);else if(t.id=="so")CS.o=t.value});
 app.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;handle(b)});
 [document.querySelector(".top"),bn].forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)handle(b)}));
@@ -403,6 +440,9 @@ function handle(b){
   const a=b.dataset.a;MSG="";
   if(a=="m1"){MODE="login";draw()}else if(a=="m2"){MODE="new";draw()}else if(a=="li")login();else if(a=="su")signup();
   else if(a=="re")load();
+  else if(a=="cm"){CS.m=+b.dataset.i;CS.s=-1;CS.o="";catRedraw()}
+  else if(a=="cs"){CS.s=+b.dataset.i;catRedraw(CS.s==T[CS.m][2].length)}
+  else if(a=="cp"){CS.m=+b.dataset.i;CS.s=+b.dataset.j;CS.o="";const q=document.getElementById("csq");if(q)q.value="";catRes("");catRedraw()}
   else if(a=="out"){try{if(window.OneSignal&&OneSignal.logout)OneSignal.logout()}catch(e){}A=null;save();SH=null;PR=[];OR=[];CA=[];MS=[];RV=[];EV=[];MODE="login";TAB="home";FORM=null;document.documentElement.style.removeProperty("--g");draw()}
   else if(a=="share"){const l=new URL("index.html#shop-"+SH.id,location.href).href;if(navigator.share)navigator.share({title:SH.name,url:l}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(l).then(()=>toast("تم نسخ رابط محلك")).catch(()=>prompt("انسخ الرابط",l));else prompt("انسخ الرابط",l)}
   else if(a=="t"){TAB=b.dataset.t;FORM=null;if(TAB=="msg")THR=null;draw();window.scrollTo(0,0)}
