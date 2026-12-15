@@ -109,6 +109,9 @@ label{font-weight:700;font-size:.9rem;display:block}
 #toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#17231B;color:#fff;border-radius:99px;padding:10px 20px;font-weight:700;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
 #toast.on{opacity:1}
 </style>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body>
 <header class="top"><span class="brand">🛍️ سوق العاشر</span><span class="acts"><button class="g sm" id="shr" data-a="share" hidden>🔗 شارك محلك</button><button class="g sm" id="out" data-a="out" hidden>خروج</button></span></header>
@@ -291,6 +294,10 @@ function ledgerBox(){const sm=k=>LG.filter(x=>x.kind==k).reduce((a,x)=>a+Number(
   return `<div class="box"><h3>💰 كشف الحساب</h3><div class="mu">عمولة المنصة الحالية: ${pct}%</div><div style="line-height:2"><div>إجمالي المبيعات المسلّمة: <b>${money(sales)} ج.م</b></div><div>عمولة المنصة المستحقة: <b>${money(owed)} ج.م</b></div><div>اللي دفعته للمنصة: <b>${money(paid)} ج.م</b></div><div>المتبقي عليك: <b>${money(owed-paid)} ج.م</b></div></div>`+(LG.length?`<h4 style="margin:12px 0 4px">آخر الحركات</h4>`+LG.slice(0,10).map(x=>`<div class="mu">${lb[x.kind]||esc(x.kind)}: ${money(x.amount)} ج.م${x.note?" - "+esc(x.note):""} · ${new Date(x.created_at).toLocaleDateString("ar-EG")}</div>`).join(""):'<p class="mu">مفيش حركات لسه. بتظهر بعد تسليم الطلبات.</p>')+`</div>`}
 function setRt(id,st,note){api("returns?id=eq."+q(id),"PATCH",note?{status:st,merchant_note:note}:{status:st}).then(()=>{const r=RT.find(x=>x.id==id);r.status=st;if(note)r.merchant_note=note;const o=OR.find(x=>x.id==r.order_id);if(o&&st=="received")o.status="returned";toast("تم ✅");draw()}).catch(()=>toast("حصلت مشكلة"))}
 function returnsBox(){const L=RT.filter(r=>r.status=="requested"||r.status=="approved");if(!L.length)return"";return `<div class="box"><h3>↩️ طلبات الإرجاع (${L.length})</h3>`+L.map(r=>`<div style="margin:10px 0;padding-top:8px;border-top:1px solid var(--line)"><b>${esc(r.order_no)}</b> <span class="chip">${r.status=="requested"?"طلب جديد":"وافقت - مستني المنتج"}</span><div class="mu">السبب: ${esc(r.reason)}</div>`+(r.status=="requested"?`<button class="sm" data-a="rta" data-id="${esc(r.id)}">قبول</button> <button class="g sm" data-a="rtr" data-id="${esc(r.id)}">رفض</button>`:`<button class="sm" data-a="rtd" data-id="${esc(r.id)}">تم استلام المنتج</button>`)+`</div>`).join("")+`</div>`}
+let MAP=null,MK=null,PICK=null;
+function mapBox(){const has=SH.lat!=null&&SH.lng!=null;return `<div class="box"><h3>📍 موقع المحل على الخريطة</h3><p class="mu">${has?"موقعك محفوظ. اضغط على الخريطة لتغييره.":"اضغط على الخريطة عشان تحدد مكان محلك، أو دوس على موقعي الحالي."}</p><div id="mapx" style="height:260px;border-radius:12px;overflow:hidden"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="g sm" data-a="mapgps" style="flex:1">📍 موقعي الحالي</button><button class="sm" data-a="mapsave" style="flex:1">حفظ الموقع</button></div></div>`}
+function mapPut(ll){PICK=ll;if(MK)MK.setLatLng(ll);else MK=L.marker(ll).addTo(MAP)}
+function mapInit(){const el=document.getElementById("mapx");if(!el)return;if(typeof L=="undefined"){el.innerHTML='<p class="mu" style="padding:12px">الخريطة ما اتحمّلتش. اتأكد من الإنترنت وحدّث الصفحة.</p>';return}if(MAP){MAP.remove();MAP=null;MK=null}const has=SH.lat!=null&&SH.lng!=null,c=has?[Number(SH.lat),Number(SH.lng)]:[30.2966,31.7400];MAP=L.map(el).setView(c,has?16:13);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',referrerPolicy:"strict-origin-when-cross-origin"}).addTo(MAP);PICK=has?c:null;if(has)MK=L.marker(c).addTo(MAP);MAP.on("click",e=>mapPut([e.latlng.lat,e.latlng.lng]))}
 function zoneBox(){
   if(!ZN.length)return "";
   return `<div class="box"><h3>🚚 مناطق وأسعار التوصيل <span class="chip" id="zn">${Object.keys(SZ).length}</span></h3>
@@ -313,6 +320,7 @@ function shopTab(){
   <label>نوع النشاط</label><select id="sb">${Object.keys(BT).map(k=>`<option value="${k}"${(s.business_type||"store")==k?" selected":""}>${BT[k]}</option>`).join("")}</select></div>
   <div class="box"><h3>🚚 التوصيل والمواعيد</h3><label>التوصيل والشحن</label><input id="sx" value="${esc(s.delivery_info)}" maxlength="200" placeholder="مثلاً: توصيل لكل العاشر"><label>مواعيد العمل</label><input id="sh2" value="${esc(s.working_hours)}" maxlength="120" placeholder="مثلاً: يومياً من 10 ص لـ 11 م"></div>
   <div class="box"><h3>💳 استقبال الدفع بالتحويل</h3><label>أرقام التحويل (فودافون كاش، إنستاباي...)</label><textarea id="stf" rows="3" maxlength="300" placeholder="مثلاً: فودافون كاش 010xxxxxxxx - إنستاباي name@instapay">${esc(s.transfer_info)}</textarea><p class="mu">لو سيبتها فاضية، الزبون مش هيقدر يختار الدفع بالتحويل في محلك.</p></div>
+  ${mapBox()}
   ${zoneBox()}
   ${couponBox()}
   ${ledgerBox()}
@@ -362,6 +370,7 @@ function draw(){
   else body={home:homeTab,products:productsTab,cart:cartTab,orders:ordersTab,msg:msgTab,shop:shopTab}[TAB]();
   app.innerHTML=m+headCard()+`<main>${body}</main>`;
   if(TAB=="products"&&FORM!==null)thumbs();
+  if(TAB=="shop")mapInit();
 }
 
 /* ===== actions ===== */
@@ -397,6 +406,8 @@ function handle(b){
   else if(a=="out"){try{if(window.OneSignal&&OneSignal.logout)OneSignal.logout()}catch(e){}A=null;save();SH=null;PR=[];OR=[];CA=[];MS=[];RV=[];EV=[];MODE="login";TAB="home";FORM=null;document.documentElement.style.removeProperty("--g");draw()}
   else if(a=="share"){const l=new URL("index.html#shop-"+SH.id,location.href).href;if(navigator.share)navigator.share({title:SH.name,url:l}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(l).then(()=>toast("تم نسخ رابط محلك")).catch(()=>prompt("انسخ الرابط",l));else prompt("انسخ الرابط",l)}
   else if(a=="t"){TAB=b.dataset.t;FORM=null;if(TAB=="msg")THR=null;draw();window.scrollTo(0,0)}
+  else if(a=="mapgps"){if(!navigator.geolocation||!MAP){toast("تحديد الموقع مش متاح.");return}navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];MAP.setView(ll,17);mapPut(ll)},()=>toast("مقدرناش نحدد موقعك. فعّل الموقع واسمح للمتصفح."),{enableHighAccuracy:true,timeout:15000})}
+  else if(a=="mapsave"){if(!PICK){toast("اضغط على الخريطة الأول عشان تحدد المكان.");return}const lat=Math.round(PICK[0]*1e6)/1e6,lng=Math.round(PICK[1]*1e6)/1e6;api("shops?id=eq."+q(SH.id),"PATCH",{lat,lng}).then(()=>{SH.lat=lat;SH.lng=lng;toast("اتحفظ موقع المحل ✅")}).catch(e=>toast(/column|schema cache/i.test(e.message)?"لازم تشغّل كود SQL الجديد في Supabase الأول":"حصلت مشكلة ("+e.message+")"))}
   else if(a=="rta"){setRt(b.dataset.id,"approved")}
   else if(a=="rtr"){const n=prompt("سبب الرفض (هيظهر عندك بس):")||"";setRt(b.dataset.id,"rejected",n)}
   else if(a=="rtd"){const r=RT.find(x=>x.id==b.dataset.id);if(!r||!confirm("تأكد إنك استلمت المنتج. هيتسجل الطلب كمرتجع والمبلغ بيتخصم من حسابك. (رجّع الكمية للمخزون بنفسك لو المنتج سليم)"))return;api("orders?id=eq."+q(r.order_id),"PATCH",{status:"returned"}).then(()=>setRt(r.id,"received")).catch(()=>toast("حصلت مشكلة"))}
