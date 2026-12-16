@@ -236,7 +236,7 @@ function load(){
       ,api("returns?select=*&shop_id=eq."+q(SH.id)+"&order=created_at.desc").catch(()=>[])
       ,api("couriers?select=*&shop_id=eq."+q(SH.id)+"&order=created_at.asc").catch(()=>[])
     ]).then(r=>{PR=r[0];OR=(r[1]||[]).filter(o=>!o.merchant_hidden);CA=r[2];MS=r[3].reverse();RV=r[4];EV=r[5];BL=(r[6]||[]).map(x=>x.visitor);ZN=r[7]||[];SZ={};(r[8]||[]).forEach(x=>{SZ[x.zone_id]=Number(x.fee)});CP=r[9]||[];LG=r[10]||[];RT=r[11]||[];CR=r[12]||[];nsInit();startPoll()});
-  }).then(()=>draw()).catch(e=>{if(e.message!="auth")app.innerHTML='<div class="auth"><div class="note bad">مش قادر أحمّل البيانات. جرّب تاني بعد شوية.</div><button class="w" data-a="re">إعادة المحاولة</button></div>'});
+  }).then(()=>{mHash();draw();mScroll()}).catch(e=>{if(e.message!="auth")app.innerHTML='<div class="auth"><div class="note bad">مش قادر أحمّل البيانات. جرّب تاني بعد شوية.</div><button class="w" data-a="re">إعادة المحاولة</button></div>'});
 }
 const sum=k=>PR.reduce((a,p)=>a+(Number(p[k])||0),0);
 const pname=id=>{const p=PR.find(x=>x.id==id);return p?p.name:"منتج محذوف"};
@@ -326,6 +326,9 @@ function cartTab(){
   <div class="box"><h3>📈 الأكثر إضافة للسلة (آخر 30 يوم)</h3>${cs.prods.slice(0,8).map(p=>`<div class="hbar"><span>${esc(pname(p.id))}</span><i style="width:${Math.round(p.q/mx*45)}%"></i><b>${p.q}</b></div>`).join("")}</div>
   <div class="box"><h3>👥 سلات الزوار</h3><p class="mu" style="margin-top:0">كل زائر بيظهر برقم مجهول. لما يكمّل الطلب، اسمه ورقمه بيظهروا في الطلبات.</p>${cs.vis.slice(0,25).map(v=>`<div class="rowi"><div class="chip">#${esc(String(v.id).slice(-4))}</div><div class="gr"><b style="white-space:normal">${Object.keys(v.items).map(i=>esc(pname(i))+" ×"+v.items[i]).join("، ")}</b><span class="mu">${ago(v.last)}</span></div></div>`).join("")}</div>`;
 }
+function mHash(){const h=location.hash||"";if(h=="#orders"||h.indexOf("#order-")==0){TAB="orders";OF="all"}else if(h.indexOf("#msg")==0){TAB="msg"}}
+function mScroll(){const h=location.hash||"";if(h.indexOf("#order-")!=0)return;const id=h.slice(7).replace(/[^a-zA-Z0-9-]/g,"");setTimeout(()=>{const e=document.querySelector('[data-o="'+id+'"]');if(e){e.scrollIntoView({block:"center"});e.style.outline="3px solid #E0A21B"}},150)}
+addEventListener("hashchange",()=>{if(A&&SH){mHash();draw();mScroll()}});
 function orderCard(o){
   const w=fixW(o.phone||""),items=Array.isArray(o.items)?o.items:[],p=PR.find(x=>x.id==o.product_id);
   const txt=encodeURIComponent("أهلاً "+(o.customer_name||"")+"، معاك "+(SH?SH.name:"")+". بخصوص طلبك"+(p?" على "+p.name:"")+"...");
