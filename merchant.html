@@ -187,7 +187,7 @@ function load(){
   app.innerHTML='<p class="empty">جاري التحميل...</p>';
   return api("shops?select=*&owner_id=eq."+q(uid())).then(s=>{
     SH=s[0]||null;PR=[];OR=[];CA=[];MS=[];BL=[];RV=[];EV=[];ZN=[];SZ={};TH=SH&&SH.theme_color||"";SG=SH&&SH.gallery?SH.gallery.map(u=>({u,f:null,b:""})):[];SVD=SH&&SH.video_url||"";SVF=null;
-    if(!SH||SH.status!="approved")return;
+    if(!SH||SH.status!="approved"){if(SH&&SH.status=="pending")nsInit();return}
     const since=new Date(Date.now()-30*864e5).toISOString();
     return Promise.all([
       api("products?select=*&shop_id=eq."+q(SH.id)+"&order=created_at.desc"),
@@ -353,7 +353,7 @@ function shopTab(){
 }
 function statusScreen(){
   const st=SH.status;
-  return headCard()+`<main><div class="box"><h3>${st=="pending"?"⏳ طلبك تحت المراجعة":"❌ طلب المحل اتر فض"}</h3><p class="mu">${st=="pending"?"هنراجع بيانات محلك ونكلمك على الواتساب. تقدر تجهّز بيانات المحل والصور من تحت لحد ما يتقبل.":"كلّمنا على الواتساب لو عايز تعرف السبب."}</p></div>${shopTab()}</main>`;
+  return headCard()+`<main><div class="box"><h3>${st=="pending"?"⏳ طلبك تحت المراجعة":"❌ طلب المحل اتر فض"}</h3><p class="mu">${st=="pending"?"هنراجع بيانات محلك ونكلمك على الواتساب. فعّل الإشعارات من الصندوق اللي تحت عشان توصلك رسالة على التليفون أول ما نقبل محلك. وتقدر تجهّز بيانات المحل والصور لحد ما يتقبل.":"كلّمنا على الواتساب لو عايز تعرف السبب."}</p></div>${shopTab()}</main>`;
 }
 const unreadMsgs=()=>MS.filter(x=>x.sender=="customer"&&!x.read_by_shop).length;
 function threads(){const m={};MS.forEach(x=>{const t=m[x.visitor]||(m[x.visitor]={v:x.visitor,name:"",phone:"",msgs:[],unread:0});t.msgs.push(x);if(x.sender=="customer"){if(x.customer_name)t.name=x.customer_name;if(x.customer_phone)t.phone=x.customer_phone;if(!x.read_by_shop)t.unread++}});return Object.keys(m).map(k=>m[k]).sort((a,b)=>a.msgs[a.msgs.length-1].created_at<b.msgs[b.msgs.length-1].created_at?1:-1)}
