@@ -124,6 +124,38 @@ button.cc.on,button.ch.on{background:var(--g);color:#fff;border-color:var(--g)}
 <nav class="bn" id="bn" hidden></nav>
 <div id="toast"></div>
 <script>
+/* ===== تنسيق عنوان الحي: رقم الحي (اسمه) + المدينة ===== */
+function fixAddr(t){
+try{
+if(!t||typeof t!=="string"||/https?:/i.test(t))return t;
+if(/حدائق العاشر|\(\s*(?:ال)?ح[يى]/.test(t))return t;
+var D={10:"حي النور",11:"حي الفيروز",12:"حي الزمرد",13:"الحي اليوناني",14:"حي الرواد",15:"حي الماسة",16:"حي اللوتس",17:"حي الواحة",18:"حي الشمس",19:"حي المروج",20:"حي الشرق",21:"حي السنابل",22:"حي البستان",23:"حي الماسة",24:"حي الفردوس",25:"حي الأشجار",26:"حي الربيع",27:"حي اللوتس",28:"حي الفيروز",29:"حي الزهور",30:"حي القرنفل",31:"حي الياسمين",32:"حي الزيتون",33:"حي الريحان",34:"حي الظلال",35:"حي المسك",36:"حي الغدير",37:"حي الندى",38:"حي الروضة",39:"",40:"حي الصفوة",41:"حي النسيم"};
+var W="حي النخيل";
+function city(n){return n>=17?"حدائق العاشر من رمضان":"مدينة العاشر من رمضان"}
+function ar(s){return s.replace(/[يى]/g,"[يى]").replace(/[أا]/g,"[أا]").replace(/ /g,"\\s+")}
+function lab(n,w){var nm=w?W:D[n];return "الحي "+n+(w?" غرب":"")+(nm?" ("+nm+")":"")}
+var n=0,w=false,m=/(^|[\s،,])(?:ال)?ح[يى]\s*(?:رقم\s*)?([0-9٠-٩]{1,2})(?:\s*(غرب))?(?![0-9٠-٩])/.exec(t);
+if(m){
+n=parseInt(m[2].replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}),10);w=!!m[3];
+if(n<10||n>41)return t;
+}else{
+var L=[],cnt={},k,nm,base;
+for(k=10;k<=41;k++){nm=D[k];if(nm)cnt[nm]=(cnt[nm]||0)+1}
+for(k=10;k<=41;k++){nm=D[k];if(nm&&cnt[nm]===1)L.push([nm.replace(/^(?:ال)?حي\s+/,""),k,false])}
+L.push(["النخيل",28,true],["الورد",14,false],["الحادي عشر",11,false],["الثاني عشر",12,false],["الثالث عشر",13,false],["الرابع عشر",14,false],["الخامس عشر",15,false],["السادس عشر",16,false]);
+for(k=0;k<L.length;k++){
+m=new RegExp("(^|[\\s،,])(?:ال)?ح[يى]\\s+"+ar(L[k][0])+"(?![\\u0621-\\u064A])").exec(t);
+if(m){n=L[k][1];w=L[k][2];break}
+}
+if(!m)return t;
+}
+t=t.replace(m[0],m[1]+lab(n,w));
+var rc=/(?:مدينة\s+)?العاشر\s+من\s+رمضان/;
+t=rc.test(t)?t.replace(rc,city(n)):t+"، "+city(n);
+return t;
+}catch(e){return t}
+}
+
 "use strict";
 const U="https://zqlvoarhyllsurswmjni.supabase.co",K="sb_publishable_ZclRfjwDM77XJZnQR45jnA_kjhwZf2A";
 /* ===== الأقسام الرئيسية والتصنيفات الفرعية (الاسم، الإيموجي، [التصنيف، كلمات للبحث]) ===== */
@@ -322,10 +354,10 @@ function setRt(id,st,note){api("returns?id=eq."+q(id),"PATCH",note?{status:st,me
 function returnsBox(){const L=RT.filter(r=>r.status=="requested"||r.status=="approved");if(!L.length)return"";return `<div class="box"><h3>↩️ طلبات الإرجاع (${L.length})</h3>`+L.map(r=>`<div style="margin:10px 0;padding-top:8px;border-top:1px solid var(--line)"><b>${esc(r.order_no)}</b> <span class="chip">${r.status=="requested"?"طلب جديد":"وافقت - مستني المنتج"}</span><div class="mu">السبب: ${esc(r.reason)}</div>`+(r.status=="requested"?`<button class="sm" data-a="rta" data-id="${esc(r.id)}">قبول</button> <button class="g sm" data-a="rtr" data-id="${esc(r.id)}">رفض</button>`:`<button class="sm" data-a="rtd" data-id="${esc(r.id)}">تم استلام المنتج</button>`)+`</div>`).join("")+`</div>`}
 let MAP=null,MK=null,PICK=null;
 function mapLinkHtml(){if(SH.lat==null||SH.lng==null)return "";return `<a class="g sm" href="https://www.google.com/maps/search/?api=1&query=${SH.lat},${SH.lng}" target="_blank" rel="noopener">🗺️ افتح موقع محلك على Google Maps</a> <button class="g sm" data-a="mapcopy">📋 انسخ الرابط</button>`}
-function mapBox(){const has=SH.lat!=null&&SH.lng!=null,ad=SH.address&&!/^https?:/i.test(SH.address)?SH.address:"";return `<div class="box"><h3>📍 موقع المحل على الخريطة</h3>${has?"":`<div class="note bad">⚠️ لسه ما حددتش موقع محلك. من غيره الزباين مش هيعرفوا يوصلولك.</div>`}<p class="mu">${has?"موقعك محفوظ. غيّره بالضغط على الخريطة أو بسحب العلامة.":"ابحث عن شارعك أو دوس موقعي الحالي، وبعدين ظبّط العلامة على مكان محلك بالظبط."}</p><div style="display:flex;gap:8px;margin-bottom:8px"><input id="mapq" placeholder="🔍 ابحث عن شارع أو معلم قريب" style="flex:1"><button class="g sm" data-a="mapsrch">بحث</button></div><div id="mapres"></div><div id="mapx" style="height:280px;border-radius:12px;overflow:hidden"></div><label>العنوان (بيتكتب تلقائي من الخريطة، وتقدر تعدّله)</label><input id="mapaddr" maxlength="300" value="${esc(ad)}" placeholder="مثال: الحي الثاني، شارع اللوادر"><div style="display:flex;gap:8px;margin-top:8px"><button class="g sm" data-a="mapgps" style="flex:1">📍 موقعي الحالي</button><button class="sm" data-a="mapsave" style="flex:1">حفظ الموقع</button></div><div id="maplink" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${mapLinkHtml()}</div></div>`}
+function mapBox(){const has=SH.lat!=null&&SH.lng!=null,ad=SH.address&&!/^https?:/i.test(SH.address)?SH.address:"";return `<div class="box"><h3>📍 موقع المحل على الخريطة</h3>${has?"":`<div class="note bad">⚠️ لسه ما حددتش موقع محلك. من غيره الزباين مش هيعرفوا يوصلولك.</div>`}<p class="mu">${has?"موقعك محفوظ. غيّره بالضغط على الخريطة أو بسحب العلامة.":"ابحث عن شارعك أو دوس موقعي الحالي، وبعدين ظبّط العلامة على مكان محلك بالظبط."}</p><div style="display:flex;gap:8px;margin-bottom:8px"><input id="mapq" placeholder="🔍 ابحث عن شارع أو معلم قريب" style="flex:1"><button class="g sm" data-a="mapsrch">بحث</button></div><div id="mapres"></div><div id="mapx" style="height:280px;border-radius:12px;overflow:hidden"></div><label>العنوان (بيتكتب تلقائي من الخريطة، وتقدر تعدّله)</label><input id="mapaddr" maxlength="300" value="${esc(fixAddr(ad))}" placeholder="مثال: الحي الثاني، شارع اللوادر"><div style="display:flex;gap:8px;margin-top:8px"><button class="g sm" data-a="mapgps" style="flex:1">📍 موقعي الحالي</button><button class="sm" data-a="mapsave" style="flex:1">حفظ الموقع</button></div><div id="maplink" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${mapLinkHtml()}</div></div>`}
 let REVQ=0;
 function mapPut(ll,skip){PICK=ll;if(MK)MK.setLatLng(ll);else{MK=L.marker(ll,{draggable:true}).addTo(MAP);MK.on("dragend",()=>{const p=MK.getLatLng();mapPut([p.lat,p.lng])})}if(!skip)mapRev(ll)}
-function mapRev(ll){const i=document.getElementById("mapaddr");if(!i)return;const n=++REVQ;i.placeholder="جاري تحديد العنوان...";fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=ar&lat="+ll[0]+"&lon="+ll[1]).then(r=>r.json()).then(d=>{if(n!=REVQ||!d)return;const a=d.address||{},ps=[a.road||a.pedestrian||a.footway||a.path,a.neighbourhood||a.quarter||a.suburb,a.city_district||a.district,a.city||a.town||a.village];const u=[];ps.forEach(x=>{if(x&&u.indexOf(x)<0)u.push(x)});let t=u.join("، ");if(!t&&d.display_name)t=String(d.display_name).split(",").slice(0,3).join("،").trim();i.value=t;i.placeholder=t?"":"مقدرناش نحدد اسم الشارع، اكتب عنوانك بإيدك"}).catch(()=>{i.placeholder="اكتب عنوانك بإيدك"})}
+function mapRev(ll){const i=document.getElementById("mapaddr");if(!i)return;const n=++REVQ;i.placeholder="جاري تحديد العنوان...";fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=ar&lat="+ll[0]+"&lon="+ll[1]).then(r=>r.json()).then(d=>{if(n!=REVQ||!d)return;const a=d.address||{},ps=[a.road||a.pedestrian||a.footway||a.path,a.neighbourhood||a.quarter||a.suburb,a.city_district||a.district,a.city||a.town||a.village];const u=[];ps.forEach(x=>{if(x&&u.indexOf(x)<0)u.push(x)});let t=u.join("، ");if(!t&&d.display_name)t=String(d.display_name).split(",").slice(0,3).join("،").trim();t=fixAddr(t);i.value=t;i.placeholder=t?"":"مقدرناش نحدد اسم الشارع، اكتب عنوانك بإيدك"}).catch(()=>{i.placeholder="اكتب عنوانك بإيدك"})}
 function mapSearch(){const qq=V("mapq"),box=document.getElementById("mapres");if(qq.length<2||!box)return;box.innerHTML='<p class="mu">جاري البحث...</p>';fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=ar&countrycodes=eg&viewbox=31.55,30.45,31.95,30.15&q="+encodeURIComponent(qq+" العاشر من رمضان")).then(r=>r.json()).then(r=>{box.innerHTML=r&&r.length?r.map(x=>`<button class="g sm" style="display:block;width:100%;text-align:right;margin-bottom:6px" data-a="mappick" data-la="${esc(x.lat)}" data-ln="${esc(x.lon)}">${esc(String(x.display_name).split(",").slice(0,3).join("،"))}</button>`).join(""):'<p class="mu">مفيش نتايج. جرّب اسم تاني أو دوس على الخريطة.</p>'}).catch(()=>{box.innerHTML='<p class="mu">البحث مش شغال دلوقتي. دوس على الخريطة.</p>'})}
 function mapInit(){const el=document.getElementById("mapx");if(!el)return;if(typeof L=="undefined"){el.innerHTML='<p class="mu" style="padding:12px">الخريطة ما اتحمّلتش. اتأكد من الإنترنت وحدّث الصفحة.</p>';return}if(MAP){MAP.remove();MAP=null;MK=null}const has=SH.lat!=null&&SH.lng!=null,c=has?[Number(SH.lat),Number(SH.lng)]:[30.2966,31.7400];MAP=L.map(el).setView(c,has?16:13);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',referrerPolicy:"strict-origin-when-cross-origin"}).addTo(MAP);PICK=has?c:null;if(has)mapPut(c,true);MAP.on("click",e=>mapPut([e.latlng.lat,e.latlng.lng]))}
 function courBox(){return `<div class="box"><h3>🛵 مناديب التوصيل <span class="chip">${CR.length}</span></h3><p class="mu" style="margin-top:0">سجّل مناديبك مرة واحدة، وبعدها ابعت لأي مندوب بيانات الطلب ولوكيشن العميل على واتساب بضغطة.</p>${CR.map(c=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)"><b style="flex:1">🛵 ${esc(c.name)}</b><span class="mu">${esc(String(c.phone).replace(/^20/,"0"))}</span><button class="g sm" data-a="crd" data-id="${esc(c.id)}" style="color:var(--red)">🗑</button></div>`).join("")}<div class="two" style="margin-top:8px"><div><label>اسم المندوب</label><input id="crn" maxlength="60"></div><div><label>رقم الواتساب</label><input id="crp" inputmode="tel" maxlength="20" placeholder="010xxxxxxxx"></div></div><button class="w am" data-a="cra" style="margin-top:8px">＋ إضافة مندوب</button></div>`}

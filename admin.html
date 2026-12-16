@@ -73,6 +73,38 @@ label{font-weight:700;font-size:.88rem;display:block}
 <nav class="bn" id="bn" hidden></nav>
 <div id="toast"></div>
 <script>
+/* ===== تنسيق عنوان الحي: رقم الحي (اسمه) + المدينة ===== */
+function fixAddr(t){
+try{
+if(!t||typeof t!=="string"||/https?:/i.test(t))return t;
+if(/حدائق العاشر|\(\s*(?:ال)?ح[يى]/.test(t))return t;
+var D={10:"حي النور",11:"حي الفيروز",12:"حي الزمرد",13:"الحي اليوناني",14:"حي الرواد",15:"حي الماسة",16:"حي اللوتس",17:"حي الواحة",18:"حي الشمس",19:"حي المروج",20:"حي الشرق",21:"حي السنابل",22:"حي البستان",23:"حي الماسة",24:"حي الفردوس",25:"حي الأشجار",26:"حي الربيع",27:"حي اللوتس",28:"حي الفيروز",29:"حي الزهور",30:"حي القرنفل",31:"حي الياسمين",32:"حي الزيتون",33:"حي الريحان",34:"حي الظلال",35:"حي المسك",36:"حي الغدير",37:"حي الندى",38:"حي الروضة",39:"",40:"حي الصفوة",41:"حي النسيم"};
+var W="حي النخيل";
+function city(n){return n>=17?"حدائق العاشر من رمضان":"مدينة العاشر من رمضان"}
+function ar(s){return s.replace(/[يى]/g,"[يى]").replace(/[أا]/g,"[أا]").replace(/ /g,"\\s+")}
+function lab(n,w){var nm=w?W:D[n];return "الحي "+n+(w?" غرب":"")+(nm?" ("+nm+")":"")}
+var n=0,w=false,m=/(^|[\s،,])(?:ال)?ح[يى]\s*(?:رقم\s*)?([0-9٠-٩]{1,2})(?:\s*(غرب))?(?![0-9٠-٩])/.exec(t);
+if(m){
+n=parseInt(m[2].replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}),10);w=!!m[3];
+if(n<10||n>41)return t;
+}else{
+var L=[],cnt={},k,nm,base;
+for(k=10;k<=41;k++){nm=D[k];if(nm)cnt[nm]=(cnt[nm]||0)+1}
+for(k=10;k<=41;k++){nm=D[k];if(nm&&cnt[nm]===1)L.push([nm.replace(/^(?:ال)?حي\s+/,""),k,false])}
+L.push(["النخيل",28,true],["الورد",14,false],["الحادي عشر",11,false],["الثاني عشر",12,false],["الثالث عشر",13,false],["الرابع عشر",14,false],["الخامس عشر",15,false],["السادس عشر",16,false]);
+for(k=0;k<L.length;k++){
+m=new RegExp("(^|[\\s،,])(?:ال)?ح[يى]\\s+"+ar(L[k][0])+"(?![\\u0621-\\u064A])").exec(t);
+if(m){n=L[k][1];w=L[k][2];break}
+}
+if(!m)return t;
+}
+t=t.replace(m[0],m[1]+lab(n,w));
+var rc=/(?:مدينة\s+)?العاشر\s+من\s+رمضان/;
+t=rc.test(t)?t.replace(rc,city(n)):t+"، "+city(n);
+return t;
+}catch(e){return t}
+}
+
 "use strict";
 const U="https://zqlvoarhyllsurswmjni.supabase.co",K="sb_publishable_ZclRfjwDM77XJZnQR45jnA_kjhwZf2A",DAY=864e5;
 const SL={pending:"تحت المراجعة",approved:"مقبول",rejected:"مرفوض / موقوف"},OL={new:"جديد",pending_payment:"بانتظار تأكيد التحويل",accepted:"مقبول",contacted:"تم التواصل",preparing:"قيد التجهيز",ready:"جاهز للاستلام",shipped:"تم الشحن",out_for_delivery:"خرج للتوصيل",delivered:"تم التسليم",done:"تم التسليم (قديم)",rejected:"مرفوض",cancelled:"ملغي",returned:"مرتجع"};
@@ -184,7 +216,7 @@ function apprView(c){
   const pe=S.filter(s=>s.status=="pending");
   if(!pe.length)return '<div class="empty"><span style="font-size:3rem;display:block">✅</span><b>مفيش طلبات مستنية</b><p>كل طلبات المحلات اتراجعت.</p></div>';
   return pe.map(s=>`<div class="box"><div class="row" style="border:0;padding-top:0"><div class="av">🏪</div><div class="gr"><b>${esc(s.name)}</b><span class="mu">${esc(s.category)} · ${dt(s.created_at)}</span></div></div>
-  <div class="mu">📞 ${esc(s.whatsapp)}${s.address?" · 📍 "+esc(s.address):""}</div>${s.description?`<p>${esc(s.description)}</p>`:""}
+  <div class="mu">📞 ${esc(s.whatsapp)}${s.address?" · 📍 "+esc(fixAddr(s.address)):""}</div>${s.description?`<p>${esc(s.description)}</p>`:""}
   <div class="bs"><button data-a="st" data-id="${esc(s.id)}" data-v="approved">✅ قبول</button><button class="r" data-a="st" data-id="${esc(s.id)}" data-v="rejected">❌ رفض</button><a class="s" style="padding:9px 15px;border-radius:11px" href="https://wa.me/${fixW(s.whatsapp)}">💬 كلّمه</a></div></div>`).join("");
 }
 function shopsView(c){
@@ -203,7 +235,7 @@ function detView(c){
   const rate=Number(s.commission_pct)||0;
   return `<button class="g sm" data-a="back" style="margin-bottom:10px">→ رجوع للتجار</button>
   <div class="box"><div class="cv"${cv?` style="background-image:url('${esc(cv)}')"`:""}></div>${shopCard(x,true).replace('<div class="box">',"<div>")}
-  <div class="mu">📞 ${esc(s.whatsapp)}${s.address?"<br>📍 "+esc(s.address):""}${s.instagram?"<br>📸 @"+esc(s.instagram):""}${s.delivery_info?"<br>🚚 "+esc(s.delivery_info):""}${s.working_hours?"<br>🕒 "+esc(s.working_hours):""}</div>
+  <div class="mu">📞 ${esc(s.whatsapp)}${s.address?"<br>📍 "+esc(fixAddr(s.address)):""}${s.instagram?"<br>📸 @"+esc(s.instagram):""}${s.delivery_info?"<br>🚚 "+esc(s.delivery_info):""}${s.working_hours?"<br>🕒 "+esc(s.working_hours):""}</div>
   ${s.description?`<p>${esc(s.description)}</p>`:""}${s.reject_reason?`<div class="al hi">سبب الرفض: ${esc(s.reject_reason)}</div>`:""}
   <div class="bs"><a class="s" style="padding:9px 15px;border-radius:11px" href="https://wa.me/${fixW(s.whatsapp)}">💬 واتساب</a><a class="s" style="padding:9px 15px;border-radius:11px" href="tel:${esc(s.whatsapp)}">📞 اتصال</a>${s.status=="approved"?`<a class="s" style="padding:9px 15px;border-radius:11px" href="index.html#shop-${esc(s.id)}">👁 في الموقع</a>`:""}</div></div>
   <div class="box"><h3>⚙️ إجراءات</h3><div class="bs" style="margin:0">${s.status!="approved"?`<button data-a="st" data-id="${esc(s.id)}" data-v="approved">✅ ${s.status=="rejected"?"إعادة تفعيل":"قبول"}</button>`:`<button class="r" data-a="st" data-id="${esc(s.id)}" data-v="rejected">⛔ إيقاف المحل</button>`}${s.status=="pending"?`<button class="r" data-a="st" data-id="${esc(s.id)}" data-v="rejected">❌ رفض</button>`:""}<button class="am" data-a="star" data-id="${esc(s.id)}">${s.featured?"إلغاء التمييز":"⭐ تمييز المحل"}</button></div></div>
