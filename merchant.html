@@ -181,7 +181,7 @@ const BT={store:"🏪 محل فعلي",online:"🌐 أونلاين فقط",both:
 const ST={new:"جديد",pending_payment:"بانتظار تأكيد التحويل",accepted:"مقبول",contacted:"تم التواصل",preparing:"قيد التجهيز",ready:"جاهز للاستلام",shipped:"تم الشحن",out_for_delivery:"خرج للتوصيل",delivered:"تم التسليم",done:"تم التسليم (قديم)",rejected:"مرفوض",cancelled:"ملغي",returned:"مرتجع"};
 const COLORS=["#1F6B47","#1D5FA8","#B8322A","#6B3FA0","#D1661A","#0F7C86","#2B2B2B","#C2306B"];
 let A=null,SH=null,PR=[],OR=[],CA=[],MS=[],RV=[],EV=[],THR=null,BL=[],NS="off",OSI=null,SG=[],SVF=null,SVD="",PT=0,TAB="home",FORM=null,ALL=[],VD="",VF=null,PQ="",PF="all",OF="all",MSG="",BAD=false,MODE=location.hash=="#new"?"new":"login",TH="";
-let ZN=[],SZ={},CP=[],LG=[],RT=[],CR=[];
+let ZN=[],SZ={},CP=[],LG=[],RT=[],CR=[],TR={};
 const app=document.getElementById("app"),bn=document.getElementById("bn");
 let REM=false;try{REM=localStorage.getItem("mt_rem")==="1";if(!REM)localStorage.removeItem("mt");A=JSON.parse(sessionStorage.getItem("mt")||(REM?localStorage.getItem("mt"):null)||"null")}catch(e){}
 const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -235,7 +235,8 @@ function load(){
       ,api("ledger?select=*&shop_id=eq."+q(SH.id)+"&order=created_at.desc&limit=300").catch(()=>[])
       ,api("returns?select=*&shop_id=eq."+q(SH.id)+"&order=created_at.desc").catch(()=>[])
       ,api("couriers?select=*&shop_id=eq."+q(SH.id)+"&order=created_at.asc").catch(()=>[])
-    ]).then(r=>{PR=r[0];OR=(r[1]||[]).filter(o=>!o.merchant_hidden);CA=r[2];MS=r[3].reverse();RV=r[4];EV=r[5];BL=(r[6]||[]).map(x=>x.visitor);ZN=r[7]||[];SZ={};(r[8]||[]).forEach(x=>{SZ[x.zone_id]=Number(x.fee)});CP=r[9]||[];LG=r[10]||[];RT=r[11]||[];CR=r[12]||[];nsInit();startPoll()});
+      ,api("rpc/orders_trust","POST",{p_shop:SH.id}).catch(()=>[])
+    ]).then(r=>{PR=r[0];OR=(r[1]||[]).filter(o=>!o.merchant_hidden);CA=r[2];MS=r[3].reverse();RV=r[4];EV=r[5];BL=(r[6]||[]).map(x=>x.visitor);ZN=r[7]||[];SZ={};(r[8]||[]).forEach(x=>{SZ[x.zone_id]=Number(x.fee)});CP=r[9]||[];LG=r[10]||[];RT=r[11]||[];CR=r[12]||[];TR={};(Array.isArray(r[13])?r[13]:[]).forEach(x=>{TR[x.id]=x});nsInit();startPoll()});
   }).then(()=>{mHash();draw();mScroll()}).catch(e=>{if(e.message!="auth")app.innerHTML='<div class="auth"><div class="note bad">مش قادر أحمّل البيانات. جرّب تاني بعد شوية.</div><button class="w" data-a="re">إعادة المحاولة</button></div>'});
 }
 const sum=k=>PR.reduce((a,p)=>a+(Number(p[k])||0),0);
@@ -329,6 +330,14 @@ function cartTab(){
 function mHash(){const h=location.hash||"";if(h=="#orders"||h.indexOf("#order-")==0){TAB="orders";OF="all"}else if(h.indexOf("#msg")==0){TAB="msg"}}
 function mScroll(){const h=location.hash||"";if(h.indexOf("#order-")!=0)return;const id=h.slice(7).replace(/[^a-zA-Z0-9-]/g,"");setTimeout(()=>{const e=document.querySelector('[data-o="'+id+'"]');if(e){e.scrollIntoView({block:"center"});e.style.outline="3px solid #E0A21B"}},150)}
 addEventListener("hashchange",()=>{if(A&&SH){mHash();draw();mScroll()}});
+function trustHtml(o){if(o.kind!="order"||!o.order_no)return"";const t=TR[o.id]||{};
+  let h='<div style="margin:6px 0">'+(o.phone_confirmed_at?'<span class="chip" style="background:#DFF3E7;color:#14532D">✅ رقم مؤكد</span>':'<span class="chip" style="background:#FFF1D6;color:#7A4B00">⚠️ رقم غير مؤكد</span>');
+  if(t.elsewhere>0)h+=' <span class="chip">✔️ مؤكد قبل كده عند محلات تانية</span>';
+  if(t.delivered>0)h+=' <span class="chip">📦 '+t.delivered+' طلب اتسلّم</span>';
+  if(t.cancelled>0)h+=' <span class="chip">❌ '+t.cancelled+' ملغي/مرفوض</span>';
+  h+='</div>';
+  if(!o.phone_confirmed_at)h+='<div class="mu" style="margin:0 0 6px">لو العميل بعتلك رسالة تأكيد على واتساب من نفس الرقم، دوس «أكّدت الرقم».</div><button class="g sm" data-a="opc" style="width:100%;margin-bottom:6px">✅ أكّدت الرقم (وصلتني رسالة من نفس الرقم)</button>';
+  return h}
 function orderCard(o){
   const w=fixW(o.phone||""),items=Array.isArray(o.items)?o.items:[],p=PR.find(x=>x.id==o.product_id);
   const txt=encodeURIComponent("أهلاً "+(o.customer_name||"")+"، معاك "+(SH?SH.name:"")+". بخصوص طلبك"+(p?" على "+p.name:"")+"...");
@@ -336,6 +345,7 @@ function orderCard(o){
   ${items.length?`<ul>${items.map(i=>`<li><span>${esc(i.n)} ×${Number(i.q)||1}</span><span>${money((Number(i.p)||0)*(Number(i.q)||1))} ج.م</span></li>`).join("")}</ul>`:""}
   ${o.message?`<div class="mu" style="margin:4px 0">"${esc(o.message)}"</div>`:""}
   ${o.order_no?`<div class="mu">رقم الطلب: <b>${esc(o.order_no)}</b></div><div class="mu">${o.fulfillment=="pickup"?"🏪 استلام من المحل"+(o.pickup_code?" · كود الاستلام: <b>"+esc(o.pickup_code)+"</b>":""):"🚚 توصيل"+(o.address?" إلى: "+esc(o.address):"")+(Number(o.delivery_fee)?" · رسوم التوصيل "+money(o.delivery_fee)+" ج.م":"")} · ${o.payment_method=="transfer"?"📲 تحويل (راجع التحويل قبل التجهيز)":"💵 الدفع عند الاستلام"}</div>`:""}
+  ${trustHtml(o)}
   ${o.receipt_path?`<a class="chip" target="_blank" rel="noopener" href="https://zqlvoarhyllsurswmjni.supabase.co/storage/v1/object/public/receipts/${esc(o.receipt_path)}">🧾 شوف صورة التحويل</a>`:""}
   ${o.cust_lat!=null&&o.cust_lng!=null?`<div class="mu" style="margin:6px 0">📍 موقع العميل محدد بدقة:</div><a class="chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${o.cust_lat},${o.cust_lng}">📍 افتح موقع العميل</a> <a class="chip" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${o.cust_lat},${o.cust_lng}">🧭 اتجاهات للعميل</a>`:""}
   ${o.order_no&&o.fulfillment!="pickup"?`<button class="g sm" data-a="ods" style="width:100%;margin-top:8px">📤 ابعت الطلب للمندوب على واتساب</button>`:""}
@@ -509,6 +519,7 @@ function handle(b){
   else if(a=="cpa"){const code=V("kc").toUpperCase().replace(/[^A-Z0-9]/g,""),kind=V("kk"),val=cn(V("kv"));if(code.length<3){toast("اكتب كود من 3 حروف أو أرقام على الأقل");return}if(!(val>0)||(kind=="percent"&&val>100)){toast("اكتب قيمة خصم صحيحة");return}const mx=cn(V("kx")),us=parseInt(nd(V("ku")),10);api("coupons","POST",{shop_id:SH.id,code,kind,value:val,min_order:cn(V("km")),max_discount:mx>0?mx:null,max_uses:us>0?us:null}).then(r=>{CP.unshift(r[0]);toast("اتضاف الكوبون ✅");draw()}).catch(e=>toast(/duplicate|unique/i.test(e.message)?"الكود ده موجود قبل كده":"حصلت مشكلة ("+e.message+")"))}
   else if(a=="cpt"){const c=CP.find(x=>x.id==b.dataset.id);if(!c)return;api("coupons?id=eq."+q(c.id),"PATCH",{active:!c.active}).then(()=>{c.active=!c.active;draw()}).catch(()=>toast("حصلت مشكلة"))}
   else if(a=="cpd"){const id=b.dataset.id;if(!confirm("تمسح الكوبون ده؟"))return;api("coupons?id=eq."+q(id),"DELETE").then(()=>{CP=CP.filter(x=>x.id!=id);draw()}).catch(()=>toast("حصلت مشكلة"))}
+  else if(a=="opc"){const d=b.closest(".ord"),id=d.dataset.o,o=OR.find(x=>x.id==id);if(!o)return;b.disabled=true;api("rpc/confirm_order_phone","POST",{p_order:id,p_confirm:true}).then(r=>{if(r&&r.ok){o.phone_confirmed_at=new Date().toISOString();d.outerHTML=orderCard(o);toast("تم تأكيد الرقم ✅")}else{b.disabled=false;toast("حصلت مشكلة. جرّب تاني.")}}).catch(()=>{b.disabled=false;toast("حصلت مشكلة. جرّب تاني.")})}
   else if(a=="od"){const d=b.closest(".ord"),id=d.dataset.o,o=OR.find(x=>x.id==id);if(!o)return;const fin=["cancelled","rejected","returned","delivered","done"].includes(o.status);if(!confirm(fin?"تشيل الطلب ده من قايمتك؟":"الطلب لسه شغال. هيتلغى ويتشال من قايمتك، والكمية هترجع للمخزون. متأكد؟"))return;const patch=fin?{merchant_hidden:true}:{status:"cancelled",merchant_hidden:true};b.disabled=true;api("orders?id=eq."+q(id),"PATCH",patch).then(()=>{OR=OR.filter(x=>x.id!=id);toast("تم حذف الطلب من قايمتك");draw()}).catch(x=>{b.disabled=false;toast(/column|schema cache/i.test(x.message)?"لازم تشغّل كود SQL الجديد في Supabase الأول":"حصلت مشكلة ("+x.message+")")})}
   else if(a=="pf"){PF=b.dataset.f;draw()}
   else if(a=="of"){OF=b.dataset.f;draw()}
