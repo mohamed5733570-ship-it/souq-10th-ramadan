@@ -131,6 +131,33 @@ button.ch.on{background:#fff;color:#0C5B2E;border-color:#0C5B2E}
 #bk{display:none;color:#fff;font-weight:700}#out[hidden]~#bk{display:inline}
 input,select,textarea{background:#fff}
 .auth button.w{background:#F5C518;color:#1D2A22;font-size:1.05rem;padding:13px}
+html{font-size:clamp(7px,calc(var(--fs,2.75)*1vw),13px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.auth .hero{padding:26px 18px 40px}.auth .hero h1{line-height:1.5;font-size:1.5rem}
+.top{padding:8px 12px}.top .brand b{font-size:1.15rem}
+button.pill{padding:8px 14px}
+button.pill,button.ch{font-size:1rem}
+button.pill{padding:7px 14px}button.ch{padding:6px 12px;min-height:34px}
+input,select,textarea{padding:9px 11px;border-radius:10px}
+.box{padding:12px}.box h3{font-size:1.1rem}
+.seg button{padding:9px 12px}
+.auth button.w{padding:12px;font-size:1.1rem}
+.auth .hero{padding:1.1rem 1rem 2.3rem;margin-bottom:.8rem}.auth .hero h1{font-size:1.9rem;line-height:1.4}.auth .hero .mu{font-size:1rem}
+.auth{padding-bottom:1rem}
+.auth .box,.auth .box{padding:.8rem 1rem;margin-bottom:.7rem;border-radius:1rem}
+.auth .box h3{font-size:1.05rem;margin:0 0 .5rem}
+.auth label{font-size:1rem;margin-top:.2rem}
+.auth input,.auth select{padding:.6rem .8rem;margin:.3rem 0 .6rem;border-radius:.7rem;font-size:1rem}
+.auth input[type=checkbox]{padding:0;margin:0}
+.auth button.pill{padding:.5rem 1rem;font-size:1rem}.auth button.ch{padding:.4rem .9rem;min-height:0;font-size:1rem}
+.auth .cs{gap:.5rem}.auth .fl{gap:.5rem;margin-bottom:0}
+.auth .seg{margin-top:-1.6rem;margin-bottom:.8rem}.auth .seg button{padding:.6rem .8rem;font-size:1.05rem}
+.auth button.w{padding:.8rem;font-size:1.15rem;border-radius:.9rem}
+.top{padding:.5rem .8rem}.top .brand b{font-size:1.5rem}.top .brand small{font-size:.8rem}.top .brand svg{width:3.2rem;height:3.2rem}
+.top button.sm{padding:.3rem .6rem;font-size:.9rem}
+#csh{position:fixed;inset:0;background:#FAF5E4;z-index:60;display:none;flex-direction:column}#csh.on{display:flex}
+.shh{display:flex;justify-content:space-between;align-items:center;background:#0C5B2E;color:#fff;padding:.8rem 1rem;font-size:1.1rem}
+.shs{padding:.6rem 1rem 0}.shb{flex:1;overflow:auto;padding:0 1rem 2rem}
+.sh4{margin:.9rem 0 .4rem;color:#0C5B2E;font-size:1.05rem}
 </style>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -184,10 +211,11 @@ let CS={m:-1,s:-1,o:"",src:null};
 function catParse(v){CS.src=v||"";CS.m=-1;CS.s=-1;CS.o="";if(!v)return;const i=v.indexOf(SEP),mn=i>-1?v.slice(0,i):(LGC[v]||v),m=T.findIndex(x=>x[0]==mn);if(m<0)return;CS.m=m;if(i<0)return;const r=v.slice(i+SEP.length),j=T[m][2].findIndex(x=>x[0]==r);if(j>-1)CS.s=j;else{CS.s=T[m][2].length;CS.o=r}}
 const DM={cart:"🛒 منتجات بالسلة",services:"🗓️ خدمات ومواعيد",materials:"📏 خامات ومقاسات",vehicles:"🏍️ جديد ومستعمل",wholesale:"🏭 مصنع أو مورد جملة"};
 let CATS=null,MC=new Set(),CQ="",CLD=0;
-function loadCats(){if(CLD)return;CLD=1;fetch(U+"/rest/v1/categories?select=id,name,icon,sort&active=eq.true&order=sort",{headers:{apikey:K,Authorization:"Bearer "+K}}).then(r=>r.json()).then(d=>{CATS=Array.isArray(d)?d:[];catRedraw()}).catch(()=>{CLD=0;CATS=[];catRedraw()})}
-let CALL=0;
+function loadCats(){if(CLD)return;CLD=1;const hd={apikey:K,Authorization:"Bearer "+K},g=t=>fetch(U+"/rest/v1/"+t,{headers:hd}).then(r=>r.json());Promise.all([g("categories?select=id,name,icon,sort,sector_id&active=eq.true&order=sort"),g("sectors?select=id,name,sort&active=eq.true&order=sort").catch(()=>[])]).then(r=>{CATS=Array.isArray(r[0])?r[0]:[];SECS=Array.isArray(r[1])?r[1]:[];catRedraw()}).catch(()=>{CLD=0;CATS=[];catRedraw()})}
+let CALL=0,FS=2.75;try{const z=parseFloat(localStorage.getItem("fs"));if(z>=1.4&&z<=3.8){FS=z;document.documentElement.style.setProperty("--fs",z)}}catch(e){}
+
 function catBox(){if(!CATS){loadCats();return '<p class="mu">جاري تحميل الأقسام...</p>'}
-  const k=nzr(CQ).split(/\s+/).filter(Boolean),L=CATS.filter(c=>!MC.has(c.id)&&k.every(w=>nzr(c.name).indexOf(w)>-1)),sel=CATS.filter(c=>MC.has(c.id)),sh=(k.length||CALL)?L:L.slice(0,8);
+  const k=nzr(CQ).split(/\s+/).filter(Boolean),L=CATS.filter(c=>!MC.has(c.id)&&k.every(w=>nzr(c.name).indexOf(w)>-1)),sel=CATS.filter(c=>MC.has(c.id)),sh=(k.length||CALL)?L:L.slice(0,4);
   let h='<div class="cs">'+sel.map(c=>`<button type="button" class="ch on" data-a="ct" data-i="${c.id}">${esc(c.name)} ✓</button>`).join("")+sh.map(c=>`<button type="button" class="ch" data-a="ct" data-i="${c.id}">${esc(c.name)}</button>`).join("")+'</div>';
   if(!L.length&&k.length)h+='<p class="mu">مفيش نتيجة بالاسم ده.</p>';
   if(sh.length<L.length)h+=`<button type="button" class="pill" style="margin-top:8px" data-a="cmore">عرض كل الأقسام (${CATS.length}) ⌄</button>`;return h}
@@ -197,9 +225,13 @@ function regForm(){
 <div class="box"><h3>اختر طريقة عرض صفحتك</h3><input type="hidden" id="sdm" value="cart"><div class="fl">${mk(DM,"dm",1)}</div></div>
 <div class="box"><label>اسم المحل أو النشاط</label><input id="sn" maxlength="80" placeholder="ادخل الاسم التجاري لمحلك (مثال: عالم الإلكترونيات)"><label style="margin-top:6px">الأقسام والأنشطة <span class="mu">(يمكنك اختيار أكتر من نشاط)</span></label>${catPicker()}</div>
 <div class="box"><label>رقم الواتساب</label><input id="sw" inputmode="tel" placeholder="01xxxxxxxxx (رقم للتواصل والطلبات)"><label>الإيميل وكلمة المرور</label><div class="two"><input id="se" type="email" autocomplete="username" placeholder="البريد الإلكتروني"><input id="sp" type="password" autocomplete="new-password" placeholder="كلمة المرور (6 حروف)"></div><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="rem" style="width:auto;margin:0"> تذكّرني على الجهاز ده</label></div>
-<button class="w" data-a="su">إنشاء حساب التاجر مجاناً ←</button><p class="mu" style="text-align:center;font-size:.78rem">بالتسجيل، أنت توافق على شروط الاستخدام وسياسة الخصوصية</p>`}
+<button class="w" data-a="su">إنشاء حساب التاجر مجاناً ←</button><p class="mu" style="text-align:center;font-size:.78rem">بالتسجيل، أنت توافق على شروط الاستخدام وسياسة الخصوصية</p><p class="mu" style="text-align:center;font-size:.65rem;opacity:.6">نسخة I</p>`}
 function catPicker(){return `<div id="catpk"><input id="csq" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔍 ابحث ضمن 36 قسماً ونشاطاً..." value="${esc(CQ)}"><div id="catbox">${catBox()}</div></div>`}
-function catRedraw(){const b=document.getElementById("catbox");if(b)b.innerHTML=catBox()}
+let SECS=[],SQ="";
+function sheetBody(){const k=nzr(SQ).split(/\s+/).filter(Boolean),S=SECS.length?SECS:[{id:null,name:"كل الأقسام"}];return S.map(sc=>{const L=CATS.filter(c=>(sc.id===null||c.sector_id==sc.id)&&k.every(w=>nzr(c.name).indexOf(w)>-1));return L.length?`<h4 class="sh4">${esc(sc.name)} <span class="mu">(${L.length})</span></h4><div class="cs">${L.map(c=>`<button type="button" class="ch${MC.has(c.id)?" on":""}" data-a="ct" data-i="${c.id}">${esc(c.name)}${MC.has(c.id)?" ✓":""}</button>`).join("")}</div>`:""}).join("")||'<p class="mu">مفيش نتيجة بالاسم ده.</p>'}
+function openSheet(){if(!CATS)return;SQ="";csh.innerHTML=`<div class="shh"><b>كل الأقسام والأنشطة</b><button type="button" class="g sm" data-a="cdone">تم (<span id="csn">${MC.size}</span>)</button></div><div class="shs"><input id="csq2" type="search" autocomplete="off" placeholder="🔍 ابحث ضمن 36 قسماً ونشاطاً..."></div><div id="csb" class="shb">${sheetBody()}</div>`;csh.className="on";document.body.style.overflow="hidden"}
+function closeSheet(){csh.className="";csh.innerHTML="";document.body.style.overflow="";catRedraw()}
+function catRedraw(){const b=document.getElementById("catbox");if(b)b.innerHTML=catBox();const sb=document.getElementById("csb");if(sb){sb.innerHTML=sheetBody();const n=document.getElementById("csn");if(n)n.textContent=MC.size}}
 function saveCats(id){const ids=Array.from(MC);return api("shop_categories?shop_id=eq."+q(id),"DELETE").then(()=>ids.length?api("shop_categories","POST",ids.map(c=>({shop_id:id,category_id:c}))):null)}
 const BT={store:"🏪 محل فعلي",online:"🌐 أونلاين فقط",both:"🏪🌐 محل وأونلاين"};
 const ST={new:"جديد",pending_payment:"بانتظار تأكيد التحويل",accepted:"مقبول",contacted:"تم التواصل",preparing:"قيد التجهيز",ready:"جاهز للاستلام",shipped:"تم الشحن",out_for_delivery:"خرج للتوصيل",delivered:"تم التسليم",done:"تم التسليم (قديم)",rejected:"مرفوض",cancelled:"ملغي",returned:"مرتجع"};
@@ -520,13 +552,16 @@ function readS(){
 app.addEventListener("input",e=>{const t=e.target;if(t.id=="csq"){CQ=t.value;catRedraw()}});
 app.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;handle(b)});
-[document.querySelector(".top"),bn].forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)handle(b)}));
+const csh=document.createElement("div");csh.id="csh";document.body.appendChild(csh);csh.addEventListener("input",e=>{if(e.target.id=="csq2"){SQ=e.target.value;const sb=document.getElementById("csb");if(sb)sb.innerHTML=sheetBody()}});
+[document.querySelector(".top"),bn,csh].forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)handle(b)}));
 function handle(b){
   const a=b.dataset.a;MSG="";
   if(a=="m1"){MODE="login";draw()}else if(a=="m2"){MODE="new";draw()}else if(a=="li")login();else if(a=="su")signup();
   else if(a=="re")load();
   else if(a=="ct"){const i=+b.dataset.i;if(MC.has(i))MC.delete(i);else MC.add(i);catRedraw()}
-  else if(a=="cmore"){CALL=1;catRedraw()}
+  else if(a=="fsm"||a=="fsp"){FS=Math.max(1.4,Math.min(3.8,Math.round((FS+(a=="fsp"?.15:-.15))*100)/100));document.documentElement.style.setProperty("--fs",FS);try{localStorage.setItem("fs",FS)}catch(e){}toast("حجم الخط: "+Math.round(FS/2.75*100)+"%")}
+  else if(a=="cmore"){openSheet()}
+  else if(a=="cdone"){closeSheet()}
   else if(a=="bt"||a=="dm"){document.querySelectorAll('[data-a="'+a+'"]').forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.textContent=(on?"✓ ":"")+x.dataset.t});document.getElementById(a=="bt"?"sb":"sdm").value=b.dataset.v}
   else if(a=="cm"){CS.m=+b.dataset.i;CS.s=-1;CS.o="";catRedraw()}
   else if(a=="cs"){CS.s=+b.dataset.i;catRedraw(CS.s==T[CS.m][2].length)}
