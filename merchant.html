@@ -164,19 +164,16 @@ const LGC={"بقالة":"سوبر ماركت","أجهزة منزلية":"أجه�
 const nzr=s=>String(s==null?"":s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
 let CS={m:-1,s:-1,o:"",src:null};
 function catParse(v){CS.src=v||"";CS.m=-1;CS.s=-1;CS.o="";if(!v)return;const i=v.indexOf(SEP),mn=i>-1?v.slice(0,i):(LGC[v]||v),m=T.findIndex(x=>x[0]==mn);if(m<0)return;CS.m=m;if(i<0)return;const r=v.slice(i+SEP.length),j=T[m][2].findIndex(x=>x[0]==r);if(j>-1)CS.s=j;else{CS.s=T[m][2].length;CS.o=r}}
-function catBox(){const mm=CS.m>-1?T[CS.m]:null;let h='<div class="cg">'+T.map((x,i)=>`<button type="button" class="cc${i==CS.m?" on":""}" data-a="cm" data-i="${i}"><span>${x[1]}</span>${esc(x[0])}</button>`).join("")+'</div>';
-  if(mm){const n=mm[2].length;h+=`<p class="mu" style="margin:12px 0 6px">اختار التصنيف داخل «${esc(mm[0])}»:</p><div class="cs">`+mm[2].map((x,j)=>`<button type="button" class="ch${j==CS.s?" on":""}" data-a="cs" data-i="${j}">${esc(x[0])}</button>`).join("")+`<button type="button" class="ch${CS.s==n?" on":""}" data-a="cs" data-i="${n}">${OT}</button></div>`;
-    if(CS.s==n)h+=`<label style="margin-top:10px">اكتب اسم نشاطك</label><input id="so" maxlength="60" value="${esc(CS.o)}" placeholder="مثلاً: بيع مستلزمات الخيل" autocomplete="off">`;
-    else if(CS.s>-1)h+=`<p class="mu" style="margin:8px 0 0">✅ ${esc(mm[0])} › <b>${esc(mm[2][CS.s][0])}</b></p>`}
-  return h}
-function catPicker(cur){if(CS.src!==(cur||""))catParse(cur||"");return `<div id="catpk"><input id="csq" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔍 دوّر على نشاطك (مثلاً: صيدلية، تكييف، كافيه)"><div id="csr"></div><div id="catbox">${catBox()}</div></div>`}
-function catRedraw(focusO){const b=document.getElementById("catbox");if(!b)return;b.innerHTML=catBox();if(focusO){const o=document.getElementById("so");if(o)o.focus()}else{const x=b.querySelector(".cs");if(x&&CS.s<0)x.scrollIntoView({block:"nearest",behavior:"smooth"})}}
-function catRes(q){const o=document.getElementById("csr");if(!o)return;const k=nzr(q).split(/\s+/).filter(Boolean);if(!k.length){o.innerHTML="";return}const r=[];T.forEach((m,i)=>m[2].forEach((s,j)=>{const t=nzr(m[0]+" "+s[0]+" "+s[1]);if(k.every(w=>t.indexOf(w)>-1))r.push([i,j])}));
-  o.innerHTML=r.length?'<div class="cr">'+r.slice(0,10).map(x=>`<button type="button" class="cr1" data-a="cp" data-i="${x[0]}" data-j="${x[1]}"><span>${T[x[0]][1]}</span><div>${esc(T[x[0]][0])} › <b>${esc(T[x[0]][2][x[1]][0])}</b></div></button>`).join("")+'</div>':`<p class="mu">مفيش نتيجة بالاسم ده. اختار أقرب قسم من تحت، واختار «${OT}» واكتب اسم نشاطك.</p>`}
-function catVal(){if(CS.m<0)return null;const o=document.getElementById("so");if(o)CS.o=o.value;const m=T[CS.m];
-  if(CS.s<0)return(CS.src&&CS.src.indexOf(SEP)<0)?CS.src:null;
-  if(CS.s==m[2].length){const t=CS.o.replace(/›/g," ").replace(/\s+/g," ").trim();return t.length>=2?m[0]+SEP+t.slice(0,60):null}
-  return m[0]+SEP+m[2][CS.s][0]}
+const DM={cart:"🛒 منتجات بالسلة",services:"🗓️ خدمات ومواعيد",materials:"📏 خامات ومقاسات",vehicles:"🏍️ جديد ومستعمل",wholesale:"🏭 مصنع أو مورد جملة"};
+let CATS=null,MC=new Set(),CQ="",CLD=0;
+function loadCats(){if(CLD)return;CLD=1;fetch(U+"/rest/v1/categories?select=id,name,icon,sort&active=eq.true&order=sort",{headers:{apikey:K,Authorization:"Bearer "+K}}).then(r=>r.json()).then(d=>{CATS=Array.isArray(d)?d:[];catRedraw()}).catch(()=>{CLD=0;CATS=[];catRedraw()})}
+function catBox(){if(!CATS){loadCats();return '<p class="mu">جاري تحميل الأقسام...</p>'}
+  const k=nzr(CQ).split(/\s+/).filter(Boolean),L=CATS.filter(c=>!MC.has(c.id)&&k.every(w=>nzr(c.name).indexOf(w)>-1)),sel=CATS.filter(c=>MC.has(c.id));
+  let h=sel.length?'<p class="mu" style="margin:8px 0 4px">اخترت ('+sel.length+'):</p><div class="cs">'+sel.map(c=>`<button type="button" class="ch on" data-a="ct" data-i="${c.id}">${esc(c.icon||"")} ${esc(c.name)} ✕</button>`).join("")+'</div>':'<p class="mu" style="margin:8px 0 4px">اختار نشاط واحد أو أكتر:</p>';
+  h+='<div class="cs" style="margin-top:8px">'+(L.length?L.map(c=>`<button type="button" class="ch" data-a="ct" data-i="${c.id}">${esc(c.icon||"")} ${esc(c.name)}</button>`).join(""):'<p class="mu">مفيش نتيجة بالاسم ده.</p>')+'</div>';return h}
+function catPicker(){return `<div id="catpk"><input id="csq" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔍 ابحث ضمن 36 قسماً ونشاطاً..." value="${esc(CQ)}"><div id="catbox">${catBox()}</div></div>`}
+function catRedraw(){const b=document.getElementById("catbox");if(b)b.innerHTML=catBox()}
+function saveCats(id){const ids=Array.from(MC);return api("shop_categories?shop_id=eq."+q(id),"DELETE").then(()=>ids.length?api("shop_categories","POST",ids.map(c=>({shop_id:id,category_id:c}))):null)}
 const BT={store:"🏪 محل فعلي",online:"🌐 أونلاين فقط",both:"🏪🌐 محل وأونلاين"};
 const ST={new:"جديد",pending_payment:"بانتظار تأكيد التحويل",accepted:"مقبول",contacted:"تم التواصل",preparing:"قيد التجهيز",ready:"جاهز للاستلام",shipped:"تم الشحن",out_for_delivery:"خرج للتوصيل",delivered:"تم التسليم",done:"تم التسليم (قديم)",rejected:"مرفوض",cancelled:"ملغي",returned:"مرتجع"};
 const COLORS=["#1F6B47","#1D5FA8","#B8322A","#6B3FA0","#D1661A","#0F7C86","#2B2B2B","#C2306B"];
@@ -219,7 +216,8 @@ function load(){
   app.innerHTML='<p class="empty">جاري التحميل...</p>';
   return api("shops?select=*&owner_id=eq."+q(uid())).then(s=>{
     SH=s[0]||null;PR=[];OR=[];CA=[];MS=[];BL=[];RV=[];EV=[];ZN=[];SZ={};TH=SH&&SH.theme_color||"";SG=SH&&SH.gallery?SH.gallery.map(u=>({u,f:null,b:""})):[];SVD=SH&&SH.video_url||"";SVF=null;
-    if(!SH||SH.status!="approved"){if(SH&&SH.status=="pending")nsInit();return}
+    const mcp=SH?api("shop_categories?select=category_id&shop_id=eq."+q(SH.id)).then(r=>{MC=new Set((r||[]).map(x=>x.category_id))}).catch(()=>{}):Promise.resolve();
+    if(!SH||SH.status!="approved"){if(SH&&SH.status=="pending")nsInit();return mcp}
     const since=new Date(Date.now()-30*864e5).toISOString();
     return Promise.all([
       api("products?select=*&shop_id=eq."+q(SH.id)+"&order=created_at.desc"),
@@ -236,6 +234,7 @@ function load(){
       ,api("returns?select=*&shop_id=eq."+q(SH.id)+"&order=created_at.desc").catch(()=>[])
       ,api("couriers?select=*&shop_id=eq."+q(SH.id)+"&order=created_at.asc").catch(()=>[])
       ,api("rpc/orders_trust","POST",{p_shop:SH.id}).catch(()=>[])
+      ,mcp
     ]).then(r=>{PR=r[0];OR=(r[1]||[]).filter(o=>!o.merchant_hidden);CA=r[2];MS=r[3].reverse();RV=r[4];EV=r[5];BL=(r[6]||[]).map(x=>x.visitor);ZN=r[7]||[];SZ={};(r[8]||[]).forEach(x=>{SZ[x.zone_id]=Number(x.fee)});CP=r[9]||[];LG=r[10]||[];RT=r[11]||[];CR=r[12]||[];TR={};(Array.isArray(r[13])?r[13]:[]).forEach(x=>{TR[x.id]=x});nsInit();startPoll()});
   }).then(()=>{mHash();draw();mScroll()}).catch(e=>{if(e.message!="auth")app.innerHTML='<div class="auth"><div class="note bad">مش قادر أحمّل البيانات. جرّب تاني بعد شوية.</div><button class="w" data-a="re">إعادة المحاولة</button></div>'});
 }
@@ -251,10 +250,10 @@ function cartStats(){
 }
 
 /* ===== screens ===== */
-function shopFields(){const s=SH||{};return `${SH?"":`<label>نوع نشاطك</label><select id="sb">${Object.keys(BT).map(k=>`<option value="${k}">${BT[k]}</option>`).join("")}</select>`}<label>اسم المحل</label><input id="sn" value="${esc(s.name)}" maxlength="80"><label>النشاط (اختار القسم ثم التصنيف)</label>${catPicker(s.category)}<label>رقم الواتساب</label><input id="sw" inputmode="tel" value="${esc(s.whatsapp)}">`}
-function shopOk(){const n=V("sn"),w=fixW(V("sw"));if(n.length<2||w.length<8||w.length>15){say("اكتب اسم المحل ورقم الواتساب بشكل صحيح.",true);return null}const cv=catVal();if(!cv){ferr(CS.m>-1&&CS.s==T[CS.m][2].length?"اكتب اسم نشاطك في خانة «أخرى».":"اختار قسم نشاطك والتصنيف الفرعي.");return null}return{name:n,category:cv,whatsapp:w,business_type:(document.getElementById("sb")||{value:"store"}).value}}
+function shopFields(){const s=SH||{};return `${SH?"":`<label>نوع نشاطك</label><select id="sb">${Object.keys(BT).map(k=>`<option value="${k}">${BT[k]}</option>`).join("")}</select>`}<label>اسم المحل</label><input id="sn" value="${esc(s.name)}" maxlength="80"><label>الأنشطة والأقسام (تقدر تختار أكتر من نشاط)</label>${catPicker()}<label>اختر طريقة عرض صفحتك</label><select id="sdm">${Object.keys(DM).map(k=>`<option value="${k}"${(s.display_mode||"cart")==k?" selected":""}>${DM[k]}</option>`).join("")}</select><label>رقم الواتساب</label><input id="sw" inputmode="tel" value="${esc(s.whatsapp)}">`}
+function shopOk(){const n=V("sn"),w=fixW(V("sw"));if(n.length<2||w.length<8||w.length>15){say("اكتب اسم المحل ورقم الواتساب بشكل صحيح.",true);return null}if(!CATS||!MC.size){ferr("اختار نشاط واحد على الأقل من الأقسام.");return null}const cv=CATS.filter(c=>MC.has(c.id))[0].name;return{name:n,category:cv,whatsapp:w,display_mode:V("sdm")||"cart",business_type:(document.getElementById("sb")||{value:"store"}).value}}
 function authScreen(){
-  return `<div class="auth"><div class="hero"><div class="lg">🏪</div><h1>لوحة التاجر</h1><p class="mu">اعرض منتجاتك لأهل العاشر من رمضان، وتابع طلباتك من مكان واحد.</p></div>
+  return `<div class="auth"><div class="hero"><div class="lg">🏪</div><h1>لوحة التاجر</h1><p class="mu">اعرض منتجاتك أو خدماتك لأهل العاشر من رمضان، وتابع طلباتك من مكان واحد.</p></div>
   <div class="seg"><button class="${MODE=="login"?"on":""}" data-a="m1">دخول</button><button class="${MODE=="new"?"on":""}" data-a="m2">حساب جديد</button></div>
   ${MODE=="login"?`<div class="box"><p class="mu" style="margin-top:0">دي لوحة التجار فقط. لو أنت زائر وعايز تتصفح السوق <a href="index.html">ادخل من هنا</a>.</p><label>الإيميل</label><input id="le" type="email" autocomplete="username"><label>الباسورد</label><input id="lp" type="password" autocomplete="current-password"><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="rem" style="width:auto;margin:0"> تذكّرني على الجهاز ده</label><button class="w" data-a="li">دخول</button></div>`
   :`<div class="box"><p class="mu" style="margin-top:0">التسجيل ببلاش. بعد ما نراجع طلبك ونقبله، تضيف منتجاتك بنفسك.</p>${shopFields()}<label>الإيميل (هتدخل بيه)</label><input id="se" type="email" autocomplete="username"><label>الباسورد (6 حروف على الأقل)</label><input id="sp" type="password" autocomplete="new-password"><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="rem" style="width:auto;margin:0"> تذكّرني على الجهاز ده</label><button class="w" data-a="su">إنشاء الحساب</button></div>`}
@@ -457,7 +456,7 @@ function draw(){
 
 /* ===== actions ===== */
 const CNF="الحساب اتعمل بس Supabase لسه بيطلب تأكيد الإيميل. لازم تقفل خيار Confirm email من لوحة Supabase (Authentication ← Sign In / Providers ← Email) وبعدين سجّل دخول.";
-function afterSignup(d,s){A={t:d.access_token,r:d.refresh_token};save();return api("shops","POST",s).then(()=>{MSG="تم إنشاء حسابك وإرسال طلب محلك. هنراجعه ونتواصل معاك على الواتساب.";BAD=false;load()})}
+function afterSignup(d,s){A={t:d.access_token,r:d.refresh_token};save();return api("shops","POST",s).then(r=>saveCats(r[0].id)).then(()=>{MSG="تم إنشاء حسابك وإرسال طلب محلك. هنراجعه ونتواصل معاك على الواتساب.";BAD=false;load()})}
 function signup(){setRem();const s=shopOk(),e=V("se"),p=document.getElementById("sp").value;if(!s)return;if(!e||p.length<6){say("اكتب الإيميل، والباسورد 6 حروف على الأقل.",true);return}
   say("جاري إنشاء الحساب...");
   authCall("signup",{email:e,password:p}).then(d=>{
@@ -491,7 +490,7 @@ function readS(){
   s.theme_color=/^#[0-9a-f]{6}$/i.test(TH)?TH:null;
   return s;
 }
-app.addEventListener("input",e=>{const t=e.target;if(t.id=="csq")catRes(t.value);else if(t.id=="so")CS.o=t.value});
+app.addEventListener("input",e=>{const t=e.target;if(t.id=="csq"){CQ=t.value;catRedraw()}});
 app.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;handle(b)});
 [document.querySelector(".top"),bn].forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)handle(b)}));
@@ -499,6 +498,7 @@ function handle(b){
   const a=b.dataset.a;MSG="";
   if(a=="m1"){MODE="login";draw()}else if(a=="m2"){MODE="new";draw()}else if(a=="li")login();else if(a=="su")signup();
   else if(a=="re")load();
+  else if(a=="ct"){const i=+b.dataset.i;if(MC.has(i))MC.delete(i);else MC.add(i);catRedraw()}
   else if(a=="cm"){CS.m=+b.dataset.i;CS.s=-1;CS.o="";catRedraw()}
   else if(a=="cs"){CS.s=+b.dataset.i;catRedraw(CS.s==T[CS.m][2].length)}
   else if(a=="cp"){CS.m=+b.dataset.i;CS.s=+b.dataset.j;CS.o="";const q=document.getElementById("csq");if(q)q.value="";catRes("");catRedraw()}
@@ -538,9 +538,9 @@ function handle(b){
     if(!list.length&&!confirm("مفيش مناطق مختارة. هيتطبق سعر الموقع العام (30 ج.م) على كل المناطق. تكمل؟"))return;
     b.disabled=true;api("rpc/save_shop_zones","POST",{p_shop:SH.id,p_zones:list}).then(()=>{SZ={};list.forEach(x=>{SZ[x.z]=x.f});b.disabled=false;updZ();toast("تم حفظ مناطق التوصيل ✅")}).catch(e=>{b.disabled=false;if(e.message!="auth")toast("مقدرتش أحفظ ("+e.message+")")})}
   else if(a=="col"){TH=b.dataset.c;document.documentElement.style.setProperty("--g",TH);b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x==b))}
-  else if(a=="ns"){const s=shopOk();if(s)run(api("shops","POST",s),"تم إرسال طلب محلك. هنراجعه ونتواصل معاك.")}
+  else if(a=="ns"){const s=shopOk();if(s)run(api("shops","POST",s).then(r=>saveCats(r[0].id)),"تم إرسال طلب محلك. هنراجعه ونتواصل معاك.")}
   else if(a=="sv"){const s=readS();if(!s)return;const lf=document.getElementById("sl").files[0],cf=document.getElementById("sc2").files[0],t0=b.textContent;if(!cf&&!SH.cover_url){ferr("ضيف صورة الغلاف الأول.");return}if(s.business_type!="store"&&!lf&&!SH.logo_url){ferr("المحل الأونلاين لازم يضيف شعار.");return}b.disabled=true;b.textContent="جاري الحفظ...";
-    run(Promise.all([lf?upImg(lf,500).then(u=>{s.logo_url=u}):0,cf?upImg(cf,1400).then(u=>{s.cover_url=u}):0,Promise.all(SG.map(x=>x.f?upImg(x.f,1000):Promise.resolve(x.u))).then(us=>{s.gallery=us}),SVF?upVid(SVF,pc=>{b.textContent="جاري رفع الفيديو "+pc+"%"}).then(u=>{s.video_url=u}):Promise.resolve(s.video_url=SVD||null)]).then(()=>api("shops?id=eq."+q(SH.id),"PATCH",s)),"تم حفظ بيانات المحل ✅",()=>{b.disabled=false;b.textContent=t0})}
+    run(Promise.all([lf?upImg(lf,500).then(u=>{s.logo_url=u}):0,cf?upImg(cf,1400).then(u=>{s.cover_url=u}):0,Promise.all(SG.map(x=>x.f?upImg(x.f,1000):Promise.resolve(x.u))).then(us=>{s.gallery=us}),SVF?upVid(SVF,pc=>{b.textContent="جاري رفع الفيديو "+pc+"%"}).then(u=>{s.video_url=u}):Promise.resolve(s.video_url=SVD||null)]).then(()=>api("shops?id=eq."+q(SH.id),"PATCH",s)).then(()=>saveCats(SH.id)),"تم حفظ بيانات المحل ✅",()=>{b.disabled=false;b.textContent=t0})}
   else if(a=="srv"){SVD="";SVF=null;const e=document.getElementById("svb");if(e)e.innerHTML=vidHTML()}
   else if(a=="gri"){const x=SG.splice(+b.dataset.i,1)[0];if(x&&x.b)URL.revokeObjectURL(x.b);const e=document.getElementById("gal");if(e)e.innerHTML=galHTML()}
   else if(a=="ot"){THR=b.dataset.v;const t=threads().find(x=>x.v==THR);if(t&&t.unread){MS.forEach(m=>{if(m.visitor==THR&&m.sender=="customer")m.read_by_shop=true});api("messages?shop_id=eq."+q(SH.id)+"&visitor=eq."+q(THR)+"&sender=eq.customer&read_by_shop=eq.false","PATCH",{read_by_shop:true}).catch(()=>{});bn.innerHTML=navHTML()}refreshMsg();const th=document.getElementById("th");if(th)th.scrollTop=th.scrollHeight}
