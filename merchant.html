@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1F6B47">
+<meta name="theme-color" content="#0C5B2E">
 <title>لوحة التاجر - سوق العاشر</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <style>
-:root{--bg:#E9E5D8;--card:#FBF9F2;--ink:#1D2A22;--mu:#667064;--line:#D8D2C2;--soft:#EFEADC;--g:#1F6B47;--lk:#1F6B47;--am:#E0A21B;--red:#C8452D;--bl:#2D6CB5;--r:16px;--sh:0 1px 3px rgba(20,40,28,.08),0 6px 16px rgba(20,40,28,.05);color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#121A15;--card:#1B261F;--ink:#EDF2EC;--mu:#A3B0A3;--line:#2B3A30;--soft:#223027;--g:#1F6B47;--lk:#7BD0A0;--sh:0 1px 3px rgba(0,0,0,.4);color-scheme:dark}}
+:root{--bg:#FAF5E4;--card:#FFFFFF;--ink:#1D2A22;--mu:#667064;--line:#E6DFC8;--soft:#F3EDD6;--g:#0C5B2E;--lk:#0C5B2E;--am:#F5C518;--red:#C8452D;--bl:#2D6CB5;--r:16px;--sh:0 1px 3px rgba(20,40,28,.08),0 6px 16px rgba(20,40,28,.05);color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,system-ui,sans-serif;line-height:1.6;padding-top:env(safe-area-inset-top,0px)}
 a{color:var(--lk);font-weight:700;text-decoration:none}
@@ -113,13 +112,23 @@ button.cc.on,button.ch.on{background:var(--g);color:#fff;border-color:var(--g)}
 .bn button{font-size:.66rem}
 #toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#17231B;color:#fff;border-radius:99px;padding:10px 20px;font-weight:700;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
 #toast.on{opacity:1}
+.top{background:#0C5B2E;border-bottom:0;color:#fff}
+.top .brand{display:flex;align-items:center;gap:10px;color:#F5C518;line-height:1.15}.top .brand b{font-size:1.2rem;display:block}.top .brand small{display:block;color:#F5C518;font-size:.62rem;font-weight:600;opacity:.9}
+.top button.g{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+.auth{padding-top:0}
+.auth .hero{background:#0C5B2E;color:#fff;border-radius:0 0 26px 26px;margin:0 -14px 14px;padding:20px 18px 40px;text-align:right}
+.auth .hero .lg{display:none}.auth .hero h1{color:#fff;font-size:1.6rem;margin:0}.auth .hero .mu{color:#E8F1EA;margin:4px 0 0}
+.seg{margin-top:-26px;border-radius:99px;background:#F3EDD6;border:1px solid #E2D9B8;box-shadow:var(--sh)}.seg button{border-radius:99px}.seg button.on{background:#0C5B2E;color:#fff}
+.auth .box button.w{background:#F5C518;color:#1D2A22;font-size:1.05rem;padding:13px}
+.bn{background:#0C5B2E;border-top:0}.bn button{color:#CFE3D6}.bn button.on{color:#F5C518}.bn button.on::before{background:#F5C518}
+.fab{background:#F5C518}
 </style>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body>
-<header class="top"><span class="brand">🛍️ سوق العاشر</span><span class="acts"><button class="g sm" id="shr" data-a="share" hidden>🔗 شارك محلك</button><button class="g sm" id="out" data-a="out" hidden>خروج</button></span></header>
+<header class="top"><span class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E0A21B"/><path d="M13 16C13 5.5 27 5.5 27 16" fill="none" stroke="#1F6B47" stroke-width="2.2" stroke-linecap="round"/><path d="M10 16h20l2 18H8z" fill="#1F6B47" stroke="#1F6B47" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="#E0A21B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 23.4l1.9-1.4v8"/><ellipse cx="23" cy="26" rx="2.9" ry="4.1"/></g></svg><span><b>سوق العاشر</b><small>كل ما تحتاجه في مكان واحد</small></span></span><span class="acts"><button class="g sm" id="shr" data-a="share" hidden>🔗 شارك محلك</button><button class="g sm" id="out" data-a="out" hidden>خروج</button></span></header>
 <div class="wrap"><div id="app"></div></div>
 <nav class="bn" id="bn" hidden></nav>
 <div id="toast"></div>
