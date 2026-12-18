@@ -122,13 +122,22 @@ button.cc.on,button.ch.on{background:var(--g);color:#fff;border-color:var(--g)}
 .auth .box button.w{background:#F5C518;color:#1D2A22;font-size:1.05rem;padding:13px}
 .bn{background:#0C5B2E;border-top:0}.bn button{color:#CFE3D6}.bn button.on{color:#F5C518}.bn button.on::before{background:#F5C518}
 .fab{background:#F5C518}
+[hidden]{display:none!important}
+button.pill{background:#fff;color:#1D2A22;border:1.5px solid #D9D1B6;border-radius:99px;padding:9px 16px;font-size:.9rem;white-space:nowrap;flex:none}
+button.pill.on{background:#0C5B2E;color:#fff;border-color:#0C5B2E}
+button.pill.y.on{background:#FFF4C2;color:#1D2A22;border-color:#F5C518}
+button.ch{background:#FBF6E6;border-radius:99px;border:1.5px solid #E6DFC8;padding:7px 14px;min-height:40px;font-weight:600;font-size:.88rem}
+button.ch.on{background:#fff;color:#0C5B2E;border-color:#0C5B2E}
+#bk{display:none;color:#fff;font-weight:700}#out[hidden]~#bk{display:inline}
+input,select,textarea{background:#fff}
+.auth button.w{background:#F5C518;color:#1D2A22;font-size:1.05rem;padding:13px}
 </style>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body>
-<header class="top"><span class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E0A21B"/><path d="M13 16C13 5.5 27 5.5 27 16" fill="none" stroke="#1F6B47" stroke-width="2.2" stroke-linecap="round"/><path d="M10 16h20l2 18H8z" fill="#1F6B47" stroke="#1F6B47" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="#E0A21B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 23.4l1.9-1.4v8"/><ellipse cx="23" cy="26" rx="2.9" ry="4.1"/></g></svg><span><b>سوق العاشر</b><small>كل ما تحتاجه في مكان واحد</small></span></span><span class="acts"><button class="g sm" id="shr" data-a="share" hidden>🔗 شارك محلك</button><button class="g sm" id="out" data-a="out" hidden>خروج</button></span></header>
+<header class="top"><span class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E0A21B"/><path d="M13 16C13 5.5 27 5.5 27 16" fill="none" stroke="#1F6B47" stroke-width="2.2" stroke-linecap="round"/><path d="M10 16h20l2 18H8z" fill="#1F6B47" stroke="#1F6B47" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="#E0A21B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 23.4l1.9-1.4v8"/><ellipse cx="23" cy="26" rx="2.9" ry="4.1"/></g></svg><span><b>سوق العاشر</b><small>كل ما تحتاجه في مكان واحد</small></span></span><span class="acts"><button class="g sm" id="shr" data-a="share" hidden>🔗 شارك محلك</button><button class="g sm" id="out" data-a="out" hidden>خروج</button><a id="bk" href="index.html">رجوع للموقع</a></span></header>
 <div class="wrap"><div id="app"></div></div>
 <nav class="bn" id="bn" hidden></nav>
 <div id="toast"></div>
@@ -176,10 +185,19 @@ function catParse(v){CS.src=v||"";CS.m=-1;CS.s=-1;CS.o="";if(!v)return;const i=v
 const DM={cart:"🛒 منتجات بالسلة",services:"🗓️ خدمات ومواعيد",materials:"📏 خامات ومقاسات",vehicles:"🏍️ جديد ومستعمل",wholesale:"🏭 مصنع أو مورد جملة"};
 let CATS=null,MC=new Set(),CQ="",CLD=0;
 function loadCats(){if(CLD)return;CLD=1;fetch(U+"/rest/v1/categories?select=id,name,icon,sort&active=eq.true&order=sort",{headers:{apikey:K,Authorization:"Bearer "+K}}).then(r=>r.json()).then(d=>{CATS=Array.isArray(d)?d:[];catRedraw()}).catch(()=>{CLD=0;CATS=[];catRedraw()})}
+let CALL=0;
 function catBox(){if(!CATS){loadCats();return '<p class="mu">جاري تحميل الأقسام...</p>'}
-  const k=nzr(CQ).split(/\s+/).filter(Boolean),L=CATS.filter(c=>!MC.has(c.id)&&k.every(w=>nzr(c.name).indexOf(w)>-1)),sel=CATS.filter(c=>MC.has(c.id));
-  let h=sel.length?'<p class="mu" style="margin:8px 0 4px">اخترت ('+sel.length+'):</p><div class="cs">'+sel.map(c=>`<button type="button" class="ch on" data-a="ct" data-i="${c.id}">${esc(c.icon||"")} ${esc(c.name)} ✕</button>`).join("")+'</div>':'<p class="mu" style="margin:8px 0 4px">اختار نشاط واحد أو أكتر:</p>';
-  h+='<div class="cs" style="margin-top:8px">'+(L.length?L.map(c=>`<button type="button" class="ch" data-a="ct" data-i="${c.id}">${esc(c.icon||"")} ${esc(c.name)}</button>`).join(""):'<p class="mu">مفيش نتيجة بالاسم ده.</p>')+'</div>';return h}
+  const k=nzr(CQ).split(/\s+/).filter(Boolean),L=CATS.filter(c=>!MC.has(c.id)&&k.every(w=>nzr(c.name).indexOf(w)>-1)),sel=CATS.filter(c=>MC.has(c.id)),sh=(k.length||CALL)?L:L.slice(0,8);
+  let h='<div class="cs">'+sel.map(c=>`<button type="button" class="ch on" data-a="ct" data-i="${c.id}">${esc(c.name)} ✓</button>`).join("")+sh.map(c=>`<button type="button" class="ch" data-a="ct" data-i="${c.id}">${esc(c.name)}</button>`).join("")+'</div>';
+  if(!L.length&&k.length)h+='<p class="mu">مفيش نتيجة بالاسم ده.</p>';
+  if(sh.length<L.length)h+=`<button type="button" class="pill" style="margin-top:8px" data-a="cmore">عرض كل الأقسام (${CATS.length}) ⌄</button>`;return h}
+function regForm(){
+  const mk=(O,act,y)=>Object.keys(O).map((k,i)=>{const t=O[k].replace(/^\S+\s/,"");return `<button type="button" class="pill${y?" y":""}${i?"":" on"}" data-a="${act}" data-v="${k}" data-t="${t}">${i?"":"✓ "}${t}</button>`}).join("");
+  return `<div class="box"><h3>🏪 نوع نشاطك</h3><input type="hidden" id="sb" value="store"><div class="fl">${mk(BT,"bt",0)}</div></div>
+<div class="box"><h3>اختر طريقة عرض صفحتك</h3><input type="hidden" id="sdm" value="cart"><div class="fl">${mk(DM,"dm",1)}</div></div>
+<div class="box"><label>اسم المحل أو النشاط</label><input id="sn" maxlength="80" placeholder="ادخل الاسم التجاري لمحلك (مثال: عالم الإلكترونيات)"><label style="margin-top:6px">الأقسام والأنشطة <span class="mu">(يمكنك اختيار أكتر من نشاط)</span></label>${catPicker()}</div>
+<div class="box"><label>رقم الواتساب</label><input id="sw" inputmode="tel" placeholder="01xxxxxxxxx (رقم للتواصل والطلبات)"><label>الإيميل وكلمة المرور</label><div class="two"><input id="se" type="email" autocomplete="username" placeholder="البريد الإلكتروني"><input id="sp" type="password" autocomplete="new-password" placeholder="كلمة المرور (6 حروف)"></div><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="rem" style="width:auto;margin:0"> تذكّرني على الجهاز ده</label></div>
+<button class="w" data-a="su">إنشاء حساب التاجر مجاناً ←</button><p class="mu" style="text-align:center;font-size:.78rem">بالتسجيل، أنت توافق على شروط الاستخدام وسياسة الخصوصية</p>`}
 function catPicker(){return `<div id="catpk"><input id="csq" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔍 ابحث ضمن 36 قسماً ونشاطاً..." value="${esc(CQ)}"><div id="catbox">${catBox()}</div></div>`}
 function catRedraw(){const b=document.getElementById("catbox");if(b)b.innerHTML=catBox()}
 function saveCats(id){const ids=Array.from(MC);return api("shop_categories?shop_id=eq."+q(id),"DELETE").then(()=>ids.length?api("shop_categories","POST",ids.map(c=>({shop_id:id,category_id:c}))):null)}
@@ -262,10 +280,10 @@ function cartStats(){
 function shopFields(){const s=SH||{};return `${SH?"":`<label>نوع نشاطك</label><select id="sb">${Object.keys(BT).map(k=>`<option value="${k}">${BT[k]}</option>`).join("")}</select>`}<label>اسم المحل</label><input id="sn" value="${esc(s.name)}" maxlength="80"><label>الأنشطة والأقسام (تقدر تختار أكتر من نشاط)</label>${catPicker()}<label>اختر طريقة عرض صفحتك</label><select id="sdm">${Object.keys(DM).map(k=>`<option value="${k}"${(s.display_mode||"cart")==k?" selected":""}>${DM[k]}</option>`).join("")}</select><label>رقم الواتساب</label><input id="sw" inputmode="tel" value="${esc(s.whatsapp)}">`}
 function shopOk(){const n=V("sn"),w=fixW(V("sw"));if(n.length<2||w.length<8||w.length>15){say("اكتب اسم المحل ورقم الواتساب بشكل صحيح.",true);return null}if(!CATS||!MC.size){ferr("اختار نشاط واحد على الأقل من الأقسام.");return null}const cv=CATS.filter(c=>MC.has(c.id))[0].name;return{name:n,category:cv,whatsapp:w,display_mode:V("sdm")||"cart",business_type:(document.getElementById("sb")||{value:"store"}).value}}
 function authScreen(){
-  return `<div class="auth"><div class="hero"><div class="lg">🏪</div><h1>لوحة التاجر</h1><p class="mu">اعرض منتجاتك أو خدماتك لأهل العاشر من رمضان، وتابع طلباتك من مكان واحد.</p></div>
+  return `<div class="auth"><div class="hero"><div class="lg">🏪</div><h1>لوحة التاجر</h1><p class="mu">اعرض منتجاتك أو خدماتك لأهل العاشر من رمضان</p></div>
   <div class="seg"><button class="${MODE=="login"?"on":""}" data-a="m1">دخول</button><button class="${MODE=="new"?"on":""}" data-a="m2">حساب جديد</button></div>
   ${MODE=="login"?`<div class="box"><p class="mu" style="margin-top:0">دي لوحة التجار فقط. لو أنت زائر وعايز تتصفح السوق <a href="index.html">ادخل من هنا</a>.</p><label>الإيميل</label><input id="le" type="email" autocomplete="username"><label>الباسورد</label><input id="lp" type="password" autocomplete="current-password"><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="rem" style="width:auto;margin:0"> تذكّرني على الجهاز ده</label><button class="w" data-a="li">دخول</button></div>`
-  :`<div class="box"><p class="mu" style="margin-top:0">التسجيل ببلاش. بعد ما نراجع طلبك ونقبله، تضيف منتجاتك بنفسك.</p>${shopFields()}<label>الإيميل (هتدخل بيه)</label><input id="se" type="email" autocomplete="username"><label>الباسورد (6 حروف على الأقل)</label><input id="sp" type="password" autocomplete="new-password"><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="rem" style="width:auto;margin:0"> تذكّرني على الجهاز ده</label><button class="w" data-a="su">إنشاء الحساب</button></div>`}
+  :`${regForm()}`}
   <p class="mu" style="text-align:center"><a href="index.html">← رجوع للموقع</a></p></div>`;
 }
 function headCard(){
@@ -508,6 +526,8 @@ function handle(b){
   if(a=="m1"){MODE="login";draw()}else if(a=="m2"){MODE="new";draw()}else if(a=="li")login();else if(a=="su")signup();
   else if(a=="re")load();
   else if(a=="ct"){const i=+b.dataset.i;if(MC.has(i))MC.delete(i);else MC.add(i);catRedraw()}
+  else if(a=="cmore"){CALL=1;catRedraw()}
+  else if(a=="bt"||a=="dm"){document.querySelectorAll('[data-a="'+a+'"]').forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.textContent=(on?"✓ ":"")+x.dataset.t});document.getElementById(a=="bt"?"sb":"sdm").value=b.dataset.v}
   else if(a=="cm"){CS.m=+b.dataset.i;CS.s=-1;CS.o="";catRedraw()}
   else if(a=="cs"){CS.s=+b.dataset.i;catRedraw(CS.s==T[CS.m][2].length)}
   else if(a=="cp"){CS.m=+b.dataset.i;CS.s=+b.dataset.j;CS.o="";const q=document.getElementById("csq");if(q)q.value="";catRes("");catRedraw()}
