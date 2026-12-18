@@ -158,6 +158,13 @@ input,select,textarea{padding:9px 11px;border-radius:10px}
 .shh{display:flex;justify-content:space-between;align-items:center;background:#0C5B2E;color:#fff;padding:.8rem 1rem;font-size:1.1rem}
 .shs{padding:.6rem 1rem 0}.shb{flex:1;overflow:auto;padding:0 1rem 2rem}
 .sh4{margin:.9rem 0 .4rem;color:#0C5B2E;font-size:1.05rem}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;background:#fff;color:#1D2A22;border:1.5px solid #D9D1B6;border-radius:.9rem;padding:.75rem;font-size:1.05rem;font-weight:700;margin:.6rem 0 0}
+.sb2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0 0}.sb2 .gbtn{margin:0;padding:.7rem .4rem;font-size:.95rem}
+.gbtn.fbb{background:#1877F2;color:#fff;border-color:#1877F2}
+.promo{background:linear-gradient(135deg,#0C5B2E,#157a47);color:#fff;border-radius:1rem;padding:1rem;margin:.7rem 0}
+.promo .pt{color:#F5C518;font-weight:800;font-size:1.25rem;margin-bottom:.3rem}.promo p{margin:.2rem 0 .5rem;line-height:1.7;color:#E8F1EA}
+.promo ul{list-style:none;padding:0;margin:0 0 .8rem}.promo li{padding:.2rem 0}
+.pbtn{width:100%;background:#F5C518;color:#1D2A22;border:0;border-radius:.8rem;padding:.7rem;font-weight:800;font-size:1.05rem}
 </style>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -225,7 +232,7 @@ function regForm(){
 <div class="box"><h3>اختر طريقة عرض صفحتك</h3><input type="hidden" id="sdm" value="cart"><div class="fl">${mk(DM,"dm",1)}</div></div>
 <div class="box"><label>اسم المحل أو النشاط</label><input id="sn" maxlength="80" placeholder="ادخل الاسم التجاري لمحلك (مثال: عالم الإلكترونيات)"><label style="margin-top:6px">الأقسام والأنشطة <span class="mu">(يمكنك اختيار أكتر من نشاط)</span></label>${catPicker()}</div>
 <div class="box"><label>رقم الواتساب</label><input id="sw" inputmode="tel" placeholder="01xxxxxxxxx (رقم للتواصل والطلبات)"><label>الإيميل وكلمة المرور</label><div class="two"><input id="se" type="email" autocomplete="username" placeholder="البريد الإلكتروني"><input id="sp" type="password" autocomplete="new-password" placeholder="كلمة المرور (6 حروف)"></div><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="rem" style="width:auto;margin:0"> تذكّرني على الجهاز ده</label></div>
-<button class="w" data-a="su">إنشاء حساب التاجر مجاناً ←</button><p class="mu" style="text-align:center;font-size:.78rem">بالتسجيل، أنت توافق على شروط الاستخدام وسياسة الخصوصية</p><p class="mu" style="text-align:center;font-size:.65rem;opacity:.6">نسخة I</p>`}
+<button class="w" data-a="su">إنشاء حساب التاجر مجاناً ←</button><p class="mu" style="text-align:center;font-size:.78rem">بالتسجيل، أنت توافق على شروط الاستخدام وسياسة الخصوصية</p><p class="mu" style="text-align:center;font-size:.65rem;opacity:.6">نسخة K</p>`}
 function catPicker(){return `<div id="catpk"><input id="csq" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔍 ابحث ضمن 36 قسماً ونشاطاً..." value="${esc(CQ)}"><div id="catbox">${catBox()}</div></div>`}
 let SECS=[],SQ="";
 function sheetBody(){const k=nzr(SQ).split(/\s+/).filter(Boolean),S=SECS.length?SECS:[{id:null,name:"كل الأقسام"}];return S.map(sc=>{const L=CATS.filter(c=>(sc.id===null||c.sector_id==sc.id)&&k.every(w=>nzr(c.name).indexOf(w)>-1));return L.length?`<h4 class="sh4">${esc(sc.name)} <span class="mu">(${L.length})</span></h4><div class="cs">${L.map(c=>`<button type="button" class="ch${MC.has(c.id)?" on":""}" data-a="ct" data-i="${c.id}">${esc(c.name)}${MC.has(c.id)?" ✓":""}</button>`).join("")}</div>`:""}).join("")||'<p class="mu">مفيش نتيجة بالاسم ده.</p>'}
@@ -311,10 +318,12 @@ function cartStats(){
 /* ===== screens ===== */
 function shopFields(){const s=SH||{};return `${SH?"":`<label>نوع نشاطك</label><select id="sb">${Object.keys(BT).map(k=>`<option value="${k}">${BT[k]}</option>`).join("")}</select>`}<label>اسم المحل</label><input id="sn" value="${esc(s.name)}" maxlength="80"><label>الأنشطة والأقسام (تقدر تختار أكتر من نشاط)</label>${catPicker()}<label>اختر طريقة عرض صفحتك</label><select id="sdm">${Object.keys(DM).map(k=>`<option value="${k}"${(s.display_mode||"cart")==k?" selected":""}>${DM[k]}</option>`).join("")}</select><label>رقم الواتساب</label><input id="sw" inputmode="tel" value="${esc(s.whatsapp)}">`}
 function shopOk(){const n=V("sn"),w=fixW(V("sw"));if(n.length<2||w.length<8||w.length>15){say("اكتب اسم المحل ورقم الواتساب بشكل صحيح.",true);return null}if(!CATS||!MC.size){ferr("اختار نشاط واحد على الأقل من الأقسام.");return null}const cv=CATS.filter(c=>MC.has(c.id))[0].name;return{name:n,category:cv,whatsapp:w,display_mode:V("sdm")||"cart",business_type:(document.getElementById("sb")||{value:"store"}).value}}
+const FB_ON=false;
 function authScreen(){
   return `<div class="auth"><div class="hero"><div class="lg">🏪</div><h1>لوحة التاجر</h1><p class="mu">اعرض منتجاتك أو خدماتك لأهل العاشر من رمضان</p></div>
   <div class="seg"><button class="${MODE=="login"?"on":""}" data-a="m1">دخول</button><button class="${MODE=="new"?"on":""}" data-a="m2">حساب جديد</button></div>
-  ${MODE=="login"?`<div class="box"><p class="mu" style="margin-top:0">دي لوحة التجار فقط. لو أنت زائر وعايز تتصفح السوق <a href="index.html">ادخل من هنا</a>.</p><label>الإيميل</label><input id="le" type="email" autocomplete="username"><label>الباسورد</label><input id="lp" type="password" autocomplete="current-password"><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="rem" style="width:auto;margin:0"> تذكّرني على الجهاز ده</label><button class="w" data-a="li">دخول</button></div>`
+  <div class="sb2"><button type="button" class="gbtn" data-a="gg"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 010-9.4l-7.9-6.1a24 24 0 000 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> دخول بجوجل</button><button type="button" class="gbtn fbb" data-a="fb"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg> دخول بفيسبوك</button></div><p class="mu" style="text-align:center;margin:.3rem 0 .6rem">أو بالإيميل</p>
+  ${MODE=="login"?`<div class="box"><p class="mu" style="margin-top:0">دي لوحة التجار فقط. لو أنت زائر وعايز تتصفح السوق <a href="index.html">ادخل من هنا</a>.</p><label>الإيميل</label><input id="le" type="email" autocomplete="username"><label>الباسورد</label><input id="lp" type="password" autocomplete="current-password"><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="rem" style="width:auto;margin:0"> تذكّرني على الجهاز ده</label><button class="w" data-a="li">دخول</button></div><div class="promo"><div class="pt">🚀 ابدأ بدري واظهر قبل غيرك</div><p>سوق العاشر لسه في أول طريقه، والأماكن الأولى في الأقسام لسه فاضية. اظبط محلك دلوقتي وخلّي زباين العاشر يلاقوك الأول.</p><ul><li>✅ التسجيل مجاني</li><li>✅ ضيف منتجاتك وخدماتك في دقايق</li><li>✅ استقبل الطلبات وتواصل مع الزبون على الواتساب</li></ul><button type="button" class="pbtn" data-a="m2">سجّل محلك مجاناً ←</button></div>`
   :`${regForm()}`}
   <p class="mu" style="text-align:center"><a href="index.html">← رجوع للموقع</a></p></div>`;
 }
@@ -560,6 +569,8 @@ function handle(b){
   else if(a=="re")load();
   else if(a=="ct"){const i=+b.dataset.i;if(MC.has(i))MC.delete(i);else MC.add(i);catRedraw()}
   else if(a=="fsm"||a=="fsp"){FS=Math.max(1.4,Math.min(3.8,Math.round((FS+(a=="fsp"?.15:-.15))*100)/100));document.documentElement.style.setProperty("--fs",FS);try{localStorage.setItem("fs",FS)}catch(e){}toast("حجم الخط: "+Math.round(FS/2.75*100)+"%")}
+  else if(a=="fb"){if(!FB_ON){toast("الدخول بفيسبوك هيتفعّل قريباً 🔜");return}location.href=U+"/auth/v1/authorize?provider=facebook&redirect_to="+encodeURIComponent(location.origin+location.pathname)}
+  else if(a=="gg"){location.href=U+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.origin+location.pathname)}
   else if(a=="cmore"){openSheet()}
   else if(a=="cdone"){closeSheet()}
   else if(a=="bt"||a=="dm"){document.querySelectorAll('[data-a="'+a+'"]').forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.textContent=(on?"✓ ":"")+x.dataset.t});document.getElementById(a=="bt"?"sb":"sdm").value=b.dataset.v}
@@ -629,6 +640,7 @@ app.addEventListener("change",e=>{
   else if(t.dataset.a=="os"){const d=t.closest(".ord"),o=OR.find(x=>x.id==d.dataset.o);api("orders?id=eq."+q(d.dataset.o),"PATCH",{status:t.value}).then(()=>{if(o)o.status=t.value;toast("تم تغيير حالة الطلب")}).catch(x=>{if(x.message!="auth")toast("حصلت مشكلة ("+x.message+")")})}
 });
 app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="lp")login()});
+(function(){const h=location.hash||"";const ok=h.indexOf("#access_token=")===0,er=h.indexOf("#error")===0;if(ok){const p=new URLSearchParams(h.slice(1));if(p.get("access_token")){A={t:p.get("access_token"),r:p.get("refresh_token")};REM=true;try{localStorage.setItem("mt_rem","1")}catch(e){}save();MSG=""}}else if(er){MSG="تعذّر الدخول بجوجل. جرّب تاني.";BAD=true}if(ok||er){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}})();
 if(A)load();else draw();
 </script>
 </body>
