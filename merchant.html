@@ -201,6 +201,24 @@ button.ch.sm2,.auth button.ch.sm2{font-size:.9rem;padding:.35rem .7rem;min-heigh
 .bkl{display:flex;align-items:center;gap:.7rem;color:#0C5B2E;font-weight:700;margin:.5rem 0}.bkl:before,.bkl:after{content:"";flex:1;height:1px;background:#D5DCCB}
 #bk{border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:.35rem .9rem;background:rgba(255,255,255,.12)}
 .pv .lg svg{width:100%;height:100%}.pv:not(.f1) .lg svg{width:2.4rem;height:2.4rem}
+.sc2{display:flex;gap:.8rem;align-items:center;background:#fff;border-radius:1rem;padding:.8rem;box-shadow:var(--sh);margin:.6rem 0}
+.sc2 .sl{width:4.6rem;height:4.6rem;border-radius:1rem;background:#0C5B2E;color:#F5C518;display:flex;align-items:center;justify-content:center;font-size:2rem;overflow:hidden;flex:none}.sc2 .sl img{width:100%;height:100%;object-fit:cover}
+.sc2 h2,.pnm h2{margin:0;font-size:1.3rem}.chs{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.3rem}
+.sal{display:flex;align-items:center;gap:.8rem;background:#fff;border-radius:1rem;padding:.8rem 1rem;box-shadow:var(--sh);margin:.6rem 0}.sal .sv{flex:1}.sal small{display:block;color:var(--mu)}.sal b{font-size:1.6rem}.sal .spk{width:6rem;height:2.6rem}
+.gr{background:#D7EEDD;color:#14502F;border-radius:99px;padding:.15rem .6rem;font-weight:800}.gr.neg{background:#F3C9C0;color:#7A2210}
+.kp2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.6rem 0}.kp2>div{background:#fff;border-radius:1rem;padding:.7rem .9rem;box-shadow:var(--sh);position:relative}.kp2 small{display:block;color:var(--mu)}.kp2 b{font-size:1.5rem}.kp2 .ti{position:absolute;left:.7rem;top:.6rem}.kp2 .hot{outline:2px solid #F5C518}
+.chr{width:100%;height:auto}.seg2{float:left;display:inline-flex;gap:.3rem}.seg2 button{padding:.15rem .6rem}
+.orw{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:center;border-top:1px solid var(--line);padding:.5rem 0}.orw a{color:#0C5B2E;font-weight:700;text-decoration:none;border:1px solid #BFD9C4;border-radius:99px;padding:.1rem .6rem;font-size:.85rem}
+.ph{background:#fff;position:relative;box-shadow:var(--sh)}.pcov{height:7.5rem;background:linear-gradient(135deg,#0C5B2E,#1b7b43);background-size:cover;background-position:center}
+.plg{position:absolute;top:3.6rem;right:.9rem;width:5.2rem;height:5.2rem;border-radius:1.2rem;background:#0C5B2E;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:2.2rem;overflow:hidden;color:#F5C518}.plg img{width:100%;height:100%;object-fit:cover}
+.pnm{text-align:center;padding:.4rem 1rem .8rem}
+.ptt{display:flex;align-items:center;gap:.5rem}.ptt h2{margin:.2rem 0;font-size:1.3rem}
+.pst{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:.5rem;margin:.5rem 0}.pst>div,.padd{background:#fff;border-radius:1rem;box-shadow:var(--sh);text-align:center;padding:.5rem .2rem}.pst b{display:block;font-size:1.3rem}.pst small{color:var(--mu);font-size:.8rem}.padd{background:#E6F2E1;color:#0C5B2E;border:1px solid #BFD9C4;font-weight:700}
+.pg{grid-template-columns:repeat(3,1fr);gap:.5rem}
+.pc .bd{padding:.4rem .4rem 0;font-size:.85rem}.pc .pr{color:#0C5B2E;font-weight:800}.pc .pr s{color:var(--mu);font-weight:400;font-size:.75rem}
+.pc .ft{display:flex;gap:.25rem;padding:.4rem}.pc .ft button{padding:.3rem .2rem;font-size:.8rem;flex:1}.pc .ft .fv{color:#E5A800}
+.tag.r{background:#E24B3B;color:#fff}.lnk2{background:none;border:0;color:#0C5B2E;padding:0;font-size:.75rem}
+.mlist{display:grid;gap:.6rem;margin-top:.8rem}.mrow{display:flex;align-items:center;gap:.8rem;background:#fff;border-radius:1rem;padding:.9rem;box-shadow:var(--sh);text-align:right;color:var(--ink);width:100%}.mrow b{display:block}.mrow small{color:var(--mu)}.mi{font-size:1.6rem}.mc{margin-inline-start:auto;font-size:1.6rem;color:var(--mu)}
 </style>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -552,8 +570,8 @@ function draw(){
   bn.hidden=false;bn.innerHTML=navHTML();
   let body;
   if(TAB=="products"&&FORM!==null)body=pForm(FORM=="new"?null:PR.find(x=>x.id==FORM));
-  else body={home:homeTab,products:productsTab,cart:cartTab,orders:ordersTab,msg:msgTab,shop:shopTab}[TAB]();
-  app.innerHTML=m+headCard()+`<main>${body}</main>`;
+  else body={home:homeTab,products:productsTab,cart:cartTab,orders:ordersTab,msg:msgTab,shop:shopTab,more:moreTab}[TAB]();
+  app.innerHTML=m+(TAB=="home"||TAB=="more"?"":TAB=="products"&&FORM===null?prodHead():headCard())+`<main>${body}</main>`;
   if(TAB=="products"&&FORM!==null)thumbs();
   if(TAB=="shop")mapInit();
 }
@@ -640,6 +658,9 @@ function handle(b){
   else if(a=="opc"){const d=b.closest(".ord"),id=d.dataset.o,o=OR.find(x=>x.id==id);if(!o)return;b.disabled=true;api("rpc/confirm_order_phone","POST",{p_order:id,p_confirm:true}).then(r=>{if(r&&r.ok){o.phone_confirmed_at=new Date().toISOString();d.outerHTML=orderCard(o);toast("تم تأكيد الرقم ✅")}else{b.disabled=false;toast("حصلت مشكلة. جرّب تاني.")}}).catch(()=>{b.disabled=false;toast("حصلت مشكلة. جرّب تاني.")})}
   else if(a=="od"){const d=b.closest(".ord"),id=d.dataset.o,o=OR.find(x=>x.id==id);if(!o)return;const fin=["cancelled","rejected","returned","delivered","done"].includes(o.status);if(!confirm(fin?"تشيل الطلب ده من قايمتك؟":"الطلب لسه شغال. هيتلغى ويتشال من قايمتك، والكمية هترجع للمخزون. متأكد؟"))return;const patch=fin?{merchant_hidden:true}:{status:"cancelled",merchant_hidden:true};b.disabled=true;api("orders?id=eq."+q(id),"PATCH",patch).then(()=>{OR=OR.filter(x=>x.id!=id);toast("تم حذف الطلب من قايمتك");draw()}).catch(x=>{b.disabled=false;toast(/column|schema cache/i.test(x.message)?"لازم تشغّل كود SQL الجديد في Supabase الأول":"حصلت مشكلة ("+x.message+")")})}
   else if(a=="pf"){PF=b.dataset.f;draw()}
+  else if(a=="os"){OS7=+b.dataset.n;draw()}
+  else if(a=="sup"){toast("الدعم الفني هيتفعّل قريباً")}
+  else if(a=="pfv"){const p=PR.find(x=>x.id==b.closest(".pc").dataset.p);b.disabled=true;run(api("products?id=eq."+q(p.id),"PATCH",{featured:!p.featured}),p.featured?"اتشال التمييز عن المنتج.":"المنتج بقى مميز ⭐")}
   else if(a=="of"){OF=b.dataset.f;draw()}
   else if(a=="nw"){FORM="new";ALL=[];VD="";VF=null;draw();window.scrollTo(0,0)}
   else if(a=="pc"){FORM=null;ALL=[];VF=null;draw()}
@@ -710,11 +731,11 @@ function startScreen(){return `<div class="st"><svg viewBox="0 0 190 130" width=
   <div class="cardx"><div class="hd"><span class="ic">📝</span><div><h3>تسجيل نشاط تجاري جديد</h3><p>لإضافة نشاطك لأول مرة</p></div></div><button type="button" class="go" data-a="m2">ابدأ الآن ←</button></div>
   <div class="cardx"><div class="hd"><span class="ic">👤</span><div><h3>دخول إلى حساب نشاطك</h3><p>لديك حساب بالفعل؟ ادخل إلى نشاطك</p></div></div><button type="button" class="go" data-a="m1">متابعة ←</button></div>
   <div class="inf"><span class="ii">i</span><span>بعد المتابعة سيتم التحقق من حسابك ثم الانتقال لإدارة نشاطك التجاري</span></div>
-  <p class="mu" style="font-size:.65rem;opacity:.6">نسخة M</p></div>`}
+  <p class="mu" style="font-size:.65rem;opacity:.6">نسخة N</p></div>`}
 function provScreen(nw){return `<div class="st">${nw?`<svg viewBox="0 0 190 130" width="190" class="ill" aria-hidden="true"><ellipse cx="95" cy="82" rx="92" ry="34" fill="#E4EEDC"/><circle cx="78" cy="38" r="24" fill="#1B7B43"/><path d="M30 112c0-28 20-42 48-42s48 14 48 42z" fill="#1B7B43"/><circle cx="126" cy="99" r="24" fill="#0C5B2E" stroke="#FAF5E4" stroke-width="4"/><path d="M126 88v22M115 99h22" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g stroke="#F5C518" stroke-width="4" stroke-linecap="round"><path d="M150 20l-8 10"/><path d="M164 38l-12 5"/><path d="M168 58l-12 0"/></g></svg><h1>تسجيل نشاط تجاري جديد</h1>`:`<svg viewBox="0 0 190 130" width="190" class="ill" aria-hidden="true"><ellipse cx="95" cy="82" rx="92" ry="34" fill="#E4EEDC"/><circle cx="78" cy="38" r="24" fill="#1B7B43"/><path d="M30 112c0-28 20-42 48-42s48 14 48 42z" fill="#1B7B43"/><circle cx="126" cy="99" r="24" fill="#0C5B2E" stroke="#FAF5E4" stroke-width="4"/><path d="M114 99h22M128 89l10 10-10 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#F5C518" stroke-width="4" stroke-linecap="round"><path d="M150 20l-8 10"/><path d="M164 38l-12 5"/><path d="M168 58l-12 0"/></g></svg><h1>دخول إلى حساب نشاطك</h1>`}<p class="sub">تابع باستخدام حسابك المفضل</p>${provBtns()}
   <div class="inf"><span class="ii">i</span><span>${nw?"بعد المتابعة سيتم التحقق من حسابك ثم الانتقال لإضافة بيانات نشاطك التجاري":"بالاستمرار، سيتم التحقق من حسابك ثم نقلك إلى لوحة نشاطك"}</span></div>
   ${nw?"":'<p style="margin:.2rem 0"><button type="button" class="lnk" data-a="me">الدخول بالإيميل</button></p>'}
-  <a class="bkl" href="index.html">← رجوع للسوق</a><p class="mu" style="font-size:.65rem;opacity:.6">نسخة M</p></div>`}
+  <a class="bkl" href="index.html">← رجوع للسوق</a><p class="mu" style="font-size:.65rem;opacity:.6">نسخة N</p></div>`}
 function emailScreen(){return `<div class="st"><h1 style="font-size:1.6rem">الدخول بالإيميل</h1><div class="box" style="text-align:right"><label>الإيميل</label><input id="le" type="email" autocomplete="username"><label>الباسورد</label><input id="lp" type="password" autocomplete="current-password"><label class="rm"><input type="checkbox" id="rem"> تذكّرني على الجهاز ده</label><button class="w" data-a="li">دخول</button></div><p><button type="button" class="lnk" data-a="m1">← رجوع لخيارات الدخول</button></p></div>`}
 function authScreen(){return MODE=="start"?startScreen():MODE=="new"?provScreen(1):MODE=="email"?emailScreen():provScreen(0)}
 function step2(){const d=DR;return `<main class="s2"><div class="box"><h3>بيانات محلك</h3><p class="mu" style="margin:0 0 .3rem">${A?"حسابك جاهز. ":""}كمّل بيانات المحل وابعت الطلب.</p>
@@ -725,7 +746,49 @@ function step2(){const d=DR;return `<main class="s2"><div class="box"><h3>بيا
   <label>رقم الواتساب</label><div class="wa"><input id="sw" inputmode="tel" placeholder="01xxxxxxxxx" value="${esc(d.sw||"")}"><span class="wi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2z"/><path fill="#fff" d="M17 14.4c-.3-.1-1.7-.8-1.9-.9s-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a6.8 6.8 0 01-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.4 0-.5l-.9-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c0-.1-.2-.2-.5-.3z"/></svg></span></div>
   <p class="note bad" id="fe" hidden></p>
   <button class="w" data-a="${A?"ns":"su"}">إرسال طلب المحل</button>${A?"":'<p style="text-align:center;margin:.3rem 0 0"><button type="button" class="lnk" data-a="bk1">← تعديل الإيميل أو كلمة المرور</button></p>'}
-  <p class="mu" style="text-align:center;font-size:.65rem;opacity:.6">نسخة M</p></div></main>`}
+  <p class="mu" style="text-align:center;font-size:.65rem;opacity:.6">نسخة N</p></div></main>`}
+
+/* ===== v-N: nav + home + products ===== */
+let OS7=7;
+const dkey=d=>new Date(d).toDateString();
+function navHTML(){const nw=newOrders(),um=unreadMsgs(),tt0=(nw+um?"("+(nw+um)+") ":"")+"لوحة التاجر - سوق العاشر",tabs=[["home","🏠","الرئيسية"],["products","📦","المنتجات"],["orders","🧾","الطلبات"],["msg","💬","الرسائل"],["more","☰","المزيد"]];
+  document.title=tt0;return tabs.map(t=>{const on=TAB==t[0]||(t[0]=="more"&&(TAB=="shop"||TAB=="cart")),n=t[0]=="orders"?nw:t[0]=="msg"?um:0;return `<button class="${on?"on":""}" data-a="t" data-t="${t[0]}"><span>${t[1]}</span>${t[2]}${n?`<i class="bg">${n}</i>`:""}</button>`}).join("")}
+function moreTab(){const it=[["shop","⚙️","إعدادات النشاط","بيانات المحل والموقع والتوصيل"],["cart","🛒","إحصائيات السلة","الزوار اللي ضافوا منتجاتك للسلة"]];
+  return `<h2 style="margin:.6rem 0 0">المزيد</h2><div class="mlist">${it.map(x=>`<button type="button" class="mrow" data-a="t" data-t="${x[0]}"><span class="mi">${x[1]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span><span class="mc">‹</span></button>`).join("")}<button type="button" class="mrow" data-a="sup"><span class="mi">🎧</span><span><b>الدعم الفني</b><small>كلّم فريق سوق العاشر</small></span><span class="mc">‹</span></button><button type="button" class="mrow" data-a="out"><span class="mi">🚪</span><span><b>تسجيل الخروج</b><small>الخروج من لوحة التاجر</small></span><span class="mc">‹</span></button></div><p class="mu" style="text-align:center;font-size:.65rem;opacity:.6">نسخة N</p>`}
+function rate(){return RV.length?(RV.reduce((a,r)=>a+r.rating,0)/RV.length).toFixed(1):"—"}
+function shopCard(){const lg=su(SH.logo_url);return `<div class="sc2"><div class="sl">${lg?`<img src="${esc(lg)}" alt="">`:"🏪"}</div><div class="si"><h2>${esc(SH.name)}</h2><div class="mu">⭐ ${rate()} (${RV.length})</div><div class="chs"><span class="chip ok">● ظاهر في السوق</span>${SH.address?`<span class="chip">${esc(String(SH.address).slice(0,26))}</span>`:""}</div></div></div>`}
+function prodHead(){const cv=su(SH.cover_url),lg=su(SH.logo_url);return `<div class="ph"><div class="pcov"${cv?` style="background-image:url('${esc(cv)}')"`:""}></div><div class="plg">${lg?`<img src="${esc(lg)}" alt="">`:"🏪"}</div><div class="pnm"><h2>${esc(SH.name)}</h2><div class="mu">⭐ ${rate()} (${RV.length})</div><div class="chs" style="justify-content:center"><span class="chip ok">● ظاهر في السوق</span>${SH.address?`<span class="chip">${esc(String(SH.address).slice(0,26))}</span>`:""}</div></div></div>`}
+function salesStats(){const ok=OR.filter(o=>o.status=="delivered"||o.status=="done"),D=864e5,now=Date.now(),sm=a=>a.reduce((s,o)=>s+(Number(o.total)||0),0),w=(a,b)=>sm(ok.filter(o=>{const t=now-new Date(o.created_at).getTime();return t>=a*D&&t<b*D})),cur=w(0,7),prev=w(7,14);return{tot:sm(ok),g:prev?Math.round((cur-prev)/prev*100):(cur?100:0)}}
+function ordSeries(n){const o=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const k=d.toDateString();o.push({l:n<=7?d.toLocaleDateString("ar-EG",{weekday:"short"}):String(d.getDate()),n:OR.filter(x=>dkey(x.created_at)==k).length,s:OR.filter(x=>dkey(x.created_at)==k&&(x.status=="delivered"||x.status=="done")).reduce((a,x)=>a+(Number(x.total)||0),0)})}return o}
+function chart(S){const W=320,H=120,n=S.length,mx=Math.max(1,...S.map(x=>x.n)),P=S.map((x,i)=>[8+(i/(n-1||1))*(W-16),H-18-(x.n/mx)*(H-34)]),ln=P.map(q2=>q2[0].toFixed(1)+","+q2[1].toFixed(1)).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H}" class="chr"><polygon fill="#0C5B2E22" points="${P[0][0].toFixed(1)},${H-18} ${ln} ${P[n-1][0].toFixed(1)},${H-18}"/><polyline fill="none" stroke="#0C5B2E" stroke-width="2" points="${ln}"/>${n<=7?P.map(q2=>`<circle cx="${q2[0].toFixed(1)}" cy="${q2[1].toFixed(1)}" r="3" fill="#fff" stroke="#0C5B2E" stroke-width="2"/>`).join(""):""}${S.map((x,i)=>(n<=7||i%5==0)?`<text x="${P[i][0].toFixed(1)}" y="${H-3}" font-size="9" text-anchor="middle" fill="#667064">${x.l}</text>`:"").join("")}</svg>`}
+function spark(v){const W=90,H=36,mx=Math.max(1,...v),n=v.length,P=v.map((x,i)=>(8+(i/(n-1||1))*(W-16)).toFixed(1)+","+(H-4-(x/mx)*(H-10)).toFixed(1));return `<svg viewBox="0 0 ${W} ${H}" class="spk"><polyline fill="none" stroke="#0C5B2E" stroke-width="2" points="${P.join(" ")}"/></svg>`}
+function orderRow(o){const w=fixW(o.phone||"");return `<div class="orw"><b>#${esc(o.order_no||String(o.id).slice(0,5))}</b><span class="mu">${ago(o.created_at)}</span><b style="color:var(--lk)">${o.total?money(o.total)+" ج.م":""}</b><span class="chip ${o.status=="new"?"wt":o.status=="delivered"||o.status=="done"?"ok":""}">${esc(ST[o.status]||o.status||"")}</span>${w?`<a href="tel:${esc(w)}">📞 اتصال</a><a href="https://wa.me/${esc(w)}" target="_blank" rel="noopener">واتساب</a>`:""}</div>`}
+function homeTab(){
+  const nw=newOrders(),sl=salesStats(),S=ordSeries(OS7),proc=OR.filter(o=>["accepted","contacted","preparing","ready","shipped","out_for_delivery","pending_payment"].includes(o.status)).length,act=PR.filter(p=>p.in_stock!==false&&!p.is_hidden).length,vis=new Set(EV.filter(e=>e.type=="view").map(e=>e.visitor)).size,top=PR.slice().sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,3),tl=(i,l,v,h)=>`<div class="${h?"hot":""}"><span class="ti">${i}</span><small>${l}</small><b>${v}</b></div>`;
+  return shopCard()+pushBox(true)+`<div class="sal"><div class="sv"><small>إجمالي المبيعات</small><b>${money(sl.tot)} ج.م</b></div>${spark(ordSeries(7).map(x=>x.s))}<span class="gr${sl.g<0?" neg":""}">${sl.g>=0?"+":""}${sl.g}%</span></div>
+  <div class="kp2">${tl("🛒","طلبات جديدة",nw,nw)}${tl("👁","مشاهدة متجرك",vis)}${tl("📦","المنتجات النشطة",act)}${tl("⏱","قيد المعالجة",proc)}${tl("💬","رسائل جديدة",unreadMsgs(),unreadMsgs())}${tl("⭐","تقييمات العملاء",RV.length)}</div>
+  ${checklist()}
+  <div class="box"><h3>📊 ملخص الطلبات <span class="seg2"><button class="${OS7==7?"":"g"} sm" data-a="os" data-n="7">7 أيام</button><button class="${OS7==30?"":"g"} sm" data-a="os" data-n="30">30 يوم</button></span></h3>${chart(S)}</div>
+  <div class="box"><h3>🔥 المنتجات الأكثر مشاهدة</h3>${top.length&&sum("views")?top.map(p=>`<div class="hbar"><span>${esc(p.name)}</span><i style="width:${Math.round((p.views||0)/Math.max(1,top[0].views||1)*45)}%"></i><b>${p.views||0}</b></div>`).join(""):`<p class="mu">لسه مفيش مشاهدات. شارك رابط محلك مع الناس.</p>`}</div>
+  <div class="box"><h3>🧾 أحدث الطلبات <button class="sm s" data-a="t" data-t="orders">الكل</button></h3>${OR.length?OR.slice(0,3).map(orderRow).join(""):`<p class="mu">لسه مفيش طلبات.</p>`}</div>`}
+function pCard(p){
+  const d=Number(p.old_price)>Number(p.price)?Math.round((1-p.price/p.old_price)*100):0,im=su((p.images&&p.images[0])||p.image_url),adds=CA.filter(c=>c.product_id==p.id).reduce((a,c)=>a+(c.qty||1),0);
+  return `<div class="pc" data-p="${esc(p.id)}"><div class="im">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:esc(p.emoji||"🛍️")}<div class="tg">${d?`<span class="tag r">خصم ${d}%</span>`:""}${p.in_stock===false?`<span class="tag o">نفد</span>`:""}</div></div>
+  <div class="bd"><b>${esc(p.name)}</b><div class="pr">${money(p.price)} ج.م${d?` <s>${money(p.old_price)}</s>`:""}</div><div class="mu">👁 ${p.views||0} · 🛒 ${adds}</div><button class="lnk2" data-a="pk">${p.in_stock===false?"خليه متوفر":"علّمه نفد"}</button></div>
+  <div class="ft"><button class="g" data-a="pd" style="color:var(--red)">🗑</button><button class="g${p.featured?" fv":""}" data-a="pfv">${p.featured?"★":"☆"}</button><button class="g" data-a="pe">✎ تعديل</button></div></div>`}
+function pList(){
+  let l=PR.slice();const k=PQ.toLowerCase();
+  if(k)l=l.filter(p=>String(p.name).toLowerCase().includes(k));
+  if(PF=="in")l=l.filter(p=>p.in_stock!==false);if(PF=="out")l=l.filter(p=>p.in_stock===false);if(PF=="feat")l=l.filter(p=>p.featured);
+  if(!PR.length)return `<div class="empty"><span class="ic">📦</span><b>لسه مضفتش منتجات</b><p>اضغط "إضافة منتج" وارفع أول منتج بصوره وفيديو.</p></div>`;
+  return l.length?`<div class="pg">${l.map(pCard).join("")}</div>`:`<div class="empty"><span class="ic">🔍</span>مفيش منتجات بالشكل ده.</div>`}
+function productsTab(){const fe=PR.filter(p=>p.featured).length,out=PR.filter(p=>p.in_stock===false).length;
+  return `<div class="ptt"><span>📦</span><h2>إدارة المنتجات</h2></div>
+  <div class="pst"><button type="button" class="padd" data-a="nw"><b>＋</b>إضافة منتج</button><div><b>${PR.length}</b><small>إجمالي المنتجات</small></div><div><b>${sum("views")}</b><small>إجمالي المشاهدات</small></div><div><b>${fe}</b><small>منتجات مميزة</small></div></div>
+  <div class="tools"><input id="pq" type="search" placeholder="🔍 ابحث عن منتج..." value="${esc(PQ)}"></div>
+  <div class="fl">${[["all","الكل ("+PR.length+")"],["in","متوفر ("+(PR.length-out)+")"],["out","غير متوفر ("+out+")"],["feat","مميز ("+fe+")"]].map(f=>`<button class="${PF==f[0]?"":"g"} sm" data-a="pf" data-f="${f[0]}">${f[1]}</button>`).join("")}</div>
+  <div id="plist">${pList()}</div><button class="fab" data-a="nw">＋ إضافة منتج</button>`}
 
 (function(){const h=location.hash||"";const ok=h.indexOf("#access_token=")===0,er=h.indexOf("#error")===0;if(ok){const p=new URLSearchParams(h.slice(1));if(p.get("access_token")){A={t:p.get("access_token"),r:p.get("refresh_token")};REM=true;try{localStorage.setItem("mt_rem","1")}catch(e){}save();MSG=""}}else if(er){MSG="تعذّر الدخول بجوجل. جرّب تاني.";BAD=true}if(ok||er){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}})();
 if(A)load();else draw();
