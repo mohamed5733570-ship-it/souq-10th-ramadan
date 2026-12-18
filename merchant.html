@@ -165,13 +165,49 @@ input,select,textarea{padding:9px 11px;border-radius:10px}
 .promo .pt{color:#F5C518;font-weight:800;font-size:1.25rem;margin-bottom:.3rem}.promo p{margin:.2rem 0 .5rem;line-height:1.7;color:#E8F1EA}
 .promo ul{list-style:none;padding:0;margin:0 0 .8rem}.promo li{padding:.2rem 0}
 .pbtn{width:100%;background:#F5C518;color:#1D2A22;border:0;border-radius:.8rem;padding:.7rem;font-weight:800;font-size:1.05rem}
+.auth.s1 .seg{margin-top:.8rem}
+.or{display:flex;align-items:center;gap:.6rem;color:#667064;margin:.7rem 0;font-size:.95rem}.or:before,.or:after{content:"";flex:1;height:1px;background:#E6DFC8}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+.g3 button.ch,.auth .g3 button.ch{width:100%;text-align:center;padding:.45rem .15rem;min-height:2.6rem;line-height:1.25;font-size:.95rem;border-radius:.9rem}
+button.ch.cc.on{background:#0C5B2E;color:#fff;border-color:#0C5B2E}
+button.ch.sm2,.auth button.ch.sm2{font-size:.9rem;padding:.35rem .7rem;min-height:0}button.ch.sm2.on{background:#fff;color:#0C5B2E;border-color:#0C5B2E}
+.tgl{width:100%;margin:.5rem 0;background:#EFF6EE;color:#0C5B2E;border:1.5px solid #BFD9C4;border-radius:.9rem;padding:.6rem;font-weight:700}
+.subp{background:#F6F0D8;border-radius:.9rem;padding:.6rem .7rem;margin:.4rem 0}.subp b{display:block;margin-bottom:.3rem}
+.allb{background:#F6F0D8;border-radius:.9rem;padding:.4rem .7rem .7rem;margin-top:.4rem}
+.dmg{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-bottom:.5rem}
+.dmc{background:#FBF6E6;border:1.5px solid #E6DFC8;border-radius:.9rem;padding:.55rem .2rem;text-align:center;color:#1D2A22}.dmc b{display:block;font-size:.95rem}.dmc small{display:block;color:#667064;font-size:.8rem}
+.dmc.on{background:#0C5B2E;border-color:#0C5B2E;color:#fff}.dmc.on small{color:#D6E8DB}
+.wa{position:relative}.wa input{padding-left:2.4rem}.wa .wi{position:absolute;left:.7rem;top:38%;transform:translateY(-50%);display:flex}
+.lnk{background:none;border:0;color:#0C5B2E;font-weight:700;padding:.3rem}
+.rm{display:flex;align-items:center;gap:.5rem;font-weight:400}.rm input{width:auto;margin:0}
+.s2 .box{padding:.9rem 1rem}
+.dmc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.6rem}
+.rm input,.auth input[type=checkbox]{accent-color:#0C5B2E}
+.st{padding:.5rem .9rem 1rem;text-align:center}
+.ill{margin:.2rem auto 0;display:block}
+.st h1{font-size:1.9rem;color:#0C5B2E;margin:.3rem 0}
+.st .sub{color:#4a5a50;font-size:1.15rem;margin:.2rem 0 .9rem}
+.cardx{background:#fff;border:1px solid #E6DFC8;border-radius:1.2rem;padding:.9rem;margin:.7rem 0;box-shadow:var(--sh);text-align:right}
+.cardx .hd{display:flex;align-items:center;gap:.8rem}.cardx .ic{width:3.6rem;height:3.6rem;background:#EAF3EA;border-radius:1rem;display:flex;align-items:center;justify-content:center;flex:none;font-size:1.8rem}
+.cardx h3{margin:0;font-size:1.3rem;color:#0C5B2E}.cardx p{margin:.15rem 0 0;color:#667064}
+.cardx .go{width:100%;margin-top:.8rem;background:#0C5B2E;color:#fff;border:0;border-radius:.9rem;padding:.8rem;font-size:1.15rem;font-weight:700}
+.pv{display:flex;align-items:center;gap:.7rem;width:100%;border:0;border-radius:1.1rem;padding:.7rem 1rem;color:#fff;font-size:1.15rem;font-weight:700;margin:.5rem 0;box-shadow:0 6px 14px rgba(20,60,120,.25)}
+.pv .tx{flex:1;text-align:center}.pv .dv{width:1px;height:2.2rem;background:rgba(255,255,255,.5)}
+.pv .lg{width:3.3rem;height:3.3rem;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:50%;flex:none}.pv.f1 .lg{background:transparent}
+.pv .ch2{font-size:2rem;line-height:1}
+.pv.g1{background:linear-gradient(90deg,#0B63E5,#2B8CFF)}.pv.f1{background:linear-gradient(90deg,#27407f,#3b5fb5)}
+.inf{display:flex;align-items:center;gap:.7rem;background:#E3EFD9;border-radius:1rem;padding:.7rem .9rem;text-align:right;margin:.9rem 0;color:#0C5B2E;font-weight:600}
+.inf .ii{width:2rem;height:2rem;border-radius:50%;background:#0C5B2E;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;font-weight:800}
+.bkl{display:flex;align-items:center;gap:.7rem;color:#0C5B2E;font-weight:700;margin:.5rem 0}.bkl:before,.bkl:after{content:"";flex:1;height:1px;background:#D5DCCB}
+#bk{border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:.35rem .9rem;background:rgba(255,255,255,.12)}
+.pv .lg svg{width:100%;height:100%}.pv:not(.f1) .lg svg{width:2.4rem;height:2.4rem}
 </style>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body>
-<header class="top"><span class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E0A21B"/><path d="M13 16C13 5.5 27 5.5 27 16" fill="none" stroke="#1F6B47" stroke-width="2.2" stroke-linecap="round"/><path d="M10 16h20l2 18H8z" fill="#1F6B47" stroke="#1F6B47" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="#E0A21B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 23.4l1.9-1.4v8"/><ellipse cx="23" cy="26" rx="2.9" ry="4.1"/></g></svg><span><b>سوق العاشر</b><small>كل ما تحتاجه في مكان واحد</small></span></span><span class="acts"><button class="g sm" id="shr" data-a="share" hidden>🔗 شارك محلك</button><button class="g sm" id="out" data-a="out" hidden>خروج</button><a id="bk" href="index.html">رجوع للموقع</a></span></header>
+<header class="top"><span class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E0A21B"/><path d="M13 16C13 5.5 27 5.5 27 16" fill="none" stroke="#1F6B47" stroke-width="2.2" stroke-linecap="round"/><path d="M10 16h20l2 18H8z" fill="#1F6B47" stroke="#1F6B47" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="#E0A21B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 23.4l1.9-1.4v8"/><ellipse cx="23" cy="26" rx="2.9" ry="4.1"/></g></svg><span><b>سوق العاشر</b><small>كل ما تحتاجه في مكان واحد</small></span></span><span class="acts"><button class="g sm" id="shr" data-a="share" hidden>🔗 شارك محلك</button><button class="g sm" id="out" data-a="out" hidden>خروج</button><a id="bk" href="index.html">رجوع للسوق ←</a></span></header>
 <div class="wrap"><div id="app"></div></div>
 <nav class="bn" id="bn" hidden></nav>
 <div id="toast"></div>
@@ -216,7 +252,7 @@ const LGC={"بقالة":"سوبر ماركت","أجهزة منزلية":"أجه�
 const nzr=s=>String(s==null?"":s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
 let CS={m:-1,s:-1,o:"",src:null};
 function catParse(v){CS.src=v||"";CS.m=-1;CS.s=-1;CS.o="";if(!v)return;const i=v.indexOf(SEP),mn=i>-1?v.slice(0,i):(LGC[v]||v),m=T.findIndex(x=>x[0]==mn);if(m<0)return;CS.m=m;if(i<0)return;const r=v.slice(i+SEP.length),j=T[m][2].findIndex(x=>x[0]==r);if(j>-1)CS.s=j;else{CS.s=T[m][2].length;CS.o=r}}
-const DM={cart:"🛒 منتجات بالسلة",services:"🗓️ خدمات ومواعيد",materials:"📏 خامات ومقاسات",vehicles:"🏍️ جديد ومستعمل",wholesale:"🏭 مصنع أو مورد جملة"};
+const DM={cart:"🛒 منتجات بالسلة",services:"🗓️ خدمات ومواعيد",materials:"📏 خامات ومقاسات",vehicles:"🏍️ جديد ومستعمل",wholesale:"🏭 مصنع أو مورد جملة",realestate:"🏠 عقارات"};
 let CATS=null,MC=new Set(),CQ="",CLD=0;
 function loadCats(){if(CLD)return;CLD=1;const hd={apikey:K,Authorization:"Bearer "+K},g=t=>fetch(U+"/rest/v1/"+t,{headers:hd}).then(r=>r.json());Promise.all([g("categories?select=id,name,icon,sort,sector_id&active=eq.true&order=sort"),g("sectors?select=id,name,sort&active=eq.true&order=sort").catch(()=>[])]).then(r=>{CATS=Array.isArray(r[0])?r[0]:[];SECS=Array.isArray(r[1])?r[1]:[];catRedraw()}).catch(()=>{CLD=0;CATS=[];catRedraw()})}
 let CALL=0,FS=2.75;try{const z=parseFloat(localStorage.getItem("fs"));if(z>=1.4&&z<=3.8){FS=z;document.documentElement.style.setProperty("--fs",z)}}catch(e){}
@@ -243,7 +279,7 @@ function saveCats(id){const ids=Array.from(MC);return api("shop_categories?shop_
 const BT={store:"🏪 محل فعلي",online:"🌐 أونلاين فقط",both:"🏪🌐 محل وأونلاين"};
 const ST={new:"جديد",pending_payment:"بانتظار تأكيد التحويل",accepted:"مقبول",contacted:"تم التواصل",preparing:"قيد التجهيز",ready:"جاهز للاستلام",shipped:"تم الشحن",out_for_delivery:"خرج للتوصيل",delivered:"تم التسليم",done:"تم التسليم (قديم)",rejected:"مرفوض",cancelled:"ملغي",returned:"مرتجع"};
 const COLORS=["#1F6B47","#1D5FA8","#B8322A","#6B3FA0","#D1661A","#0F7C86","#2B2B2B","#C2306B"];
-let A=null,SH=null,PR=[],OR=[],CA=[],MS=[],RV=[],EV=[],THR=null,BL=[],NS="off",OSI=null,SG=[],SVF=null,SVD="",PT=0,TAB="home",FORM=null,ALL=[],VD="",VF=null,PQ="",PF="all",OF="all",MSG="",BAD=false,MODE=location.hash=="#new"?"new":"login",TH="";
+let A=null,SH=null,PR=[],OR=[],CA=[],MS=[],RV=[],EV=[],THR=null,BL=[],NS="off",OSI=null,SG=[],SVF=null,SVD="",PT=0,TAB="home",FORM=null,ALL=[],VD="",VF=null,PQ="",PF="all",OF="all",MSG="",BAD=false,MODE=location.hash=="#new"?"new":location.hash=="#login"?"login":"start",TH="";
 let ZN=[],SZ={},CP=[],LG=[],RT=[],CR=[],TR={};
 const app=document.getElementById("app"),bn=document.getElementById("bn");
 let REM=false;try{REM=localStorage.getItem("mt_rem")==="1";if(!REM)localStorage.removeItem("mt");A=JSON.parse(sessionStorage.getItem("mt")||(REM?localStorage.getItem("mt"):null)||"null")}catch(e){}
@@ -282,7 +318,7 @@ function load(){
   app.innerHTML='<p class="empty">جاري التحميل...</p>';
   return api("shops?select=*&owner_id=eq."+q(uid())).then(s=>{
     SH=s[0]||null;PR=[];OR=[];CA=[];MS=[];BL=[];RV=[];EV=[];ZN=[];SZ={};TH=SH&&SH.theme_color||"";SG=SH&&SH.gallery?SH.gallery.map(u=>({u,f:null,b:""})):[];SVD=SH&&SH.video_url||"";SVF=null;
-    const mcp=SH?api("shop_categories?select=category_id&shop_id=eq."+q(SH.id)).then(r=>{MC=new Set((r||[]).map(x=>x.category_id))}).catch(()=>{}):Promise.resolve();
+    DMU=SH?1:0;const mcp=SH?api("shop_categories?select=category_id&shop_id=eq."+q(SH.id)).then(r=>{MC=new Set((r||[]).map(x=>x.category_id))}).then(()=>api("shop_subcategories?select=subcategory_id&shop_id=eq."+q(SH.id))).then(r=>{MSUB=new Set((r||[]).map(x=>x.subcategory_id))}).catch(()=>{}):Promise.resolve();
     if(!SH||SH.status!="approved"){if(SH&&SH.status=="pending")nsInit();return mcp}
     const since=new Date(Date.now()-30*864e5).toISOString();
     return Promise.all([
@@ -319,7 +355,7 @@ function cartStats(){
 function shopFields(){const s=SH||{};return `${SH?"":`<label>نوع نشاطك</label><select id="sb">${Object.keys(BT).map(k=>`<option value="${k}">${BT[k]}</option>`).join("")}</select>`}<label>اسم المحل</label><input id="sn" value="${esc(s.name)}" maxlength="80"><label>الأنشطة والأقسام (تقدر تختار أكتر من نشاط)</label>${catPicker()}<label>اختر طريقة عرض صفحتك</label><select id="sdm">${Object.keys(DM).map(k=>`<option value="${k}"${(s.display_mode||"cart")==k?" selected":""}>${DM[k]}</option>`).join("")}</select><label>رقم الواتساب</label><input id="sw" inputmode="tel" value="${esc(s.whatsapp)}">`}
 function shopOk(){const n=V("sn"),w=fixW(V("sw"));if(n.length<2||w.length<8||w.length>15){say("اكتب اسم المحل ورقم الواتساب بشكل صحيح.",true);return null}if(!CATS||!MC.size){ferr("اختار نشاط واحد على الأقل من الأقسام.");return null}const cv=CATS.filter(c=>MC.has(c.id))[0].name;return{name:n,category:cv,whatsapp:w,display_mode:V("sdm")||"cart",business_type:(document.getElementById("sb")||{value:"store"}).value}}
 const FB_ON=false;
-function authScreen(){
+function authScreenLogin(){
   return `<div class="auth"><div class="hero"><div class="lg">🏪</div><h1>لوحة التاجر</h1><p class="mu">اعرض منتجاتك أو خدماتك لأهل العاشر من رمضان</p></div>
   <div class="seg"><button class="${MODE=="login"?"on":""}" data-a="m1">دخول</button><button class="${MODE=="new"?"on":""}" data-a="m2">حساب جديد</button></div>
   <div class="sb2"><button type="button" class="gbtn" data-a="gg"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 010-9.4l-7.9-6.1a24 24 0 000 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> دخول بجوجل</button><button type="button" class="gbtn fbb" data-a="fb"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg> دخول بفيسبوك</button></div><p class="mu" style="text-align:center;margin:.3rem 0 .6rem">أو بالإيميل</p>
@@ -510,8 +546,8 @@ function draw(){
   document.getElementById("out").hidden=!A;document.getElementById("shr").hidden=!ap;
   applyTheme();
   const m=MSG?`<div class="note${BAD?" bad":""}" style="margin:14px 14px 0">${esc(MSG)}</div>`:"";
-  if(!A){bn.hidden=true;app.innerHTML=m+authScreen();return}
-  if(!SH){bn.hidden=true;app.innerHTML=m+`<main><div class="box"><h3>بيانات محلك</h3><p class="mu">حسابك جاهز. كمّل بيانات المحل وابعت الطلب.</p>${shopFields()}<button class="w" data-a="ns">إرسال طلب المحل</button></div></main>`;return}
+  if(!A){bn.hidden=true;app.innerHTML=m+(STEP2&&NS1?step2():authScreen());return}
+  if(!SH){bn.hidden=true;app.innerHTML=m+step2();return}
   if(!ap){bn.hidden=true;app.innerHTML=m+statusScreen();return}
   bn.hidden=false;bn.innerHTML=navHTML();
   let body;
@@ -524,8 +560,8 @@ function draw(){
 
 /* ===== actions ===== */
 const CNF="الحساب اتعمل بس Supabase لسه بيطلب تأكيد الإيميل. لازم تقفل خيار Confirm email من لوحة Supabase (Authentication ← Sign In / Providers ← Email) وبعدين سجّل دخول.";
-function afterSignup(d,s){A={t:d.access_token,r:d.refresh_token};save();return api("shops","POST",s).then(r=>saveCats(r[0].id)).then(()=>{MSG="تم إنشاء حسابك وإرسال طلب محلك. هنراجعه ونتواصل معاك على الواتساب.";BAD=false;load()})}
-function signup(){setRem();const s=shopOk(),e=V("se"),p=document.getElementById("sp").value;if(!s)return;if(!e||p.length<6){say("اكتب الإيميل، والباسورد 6 حروف على الأقل.",true);return}
+function afterSignup(d,s){NS1=null;STEP2=false;DR={};A={t:d.access_token,r:d.refresh_token};save();return api("shops","POST",s).then(r=>saveCats(r[0].id)).then(()=>{MSG="تم إنشاء حسابك وإرسال طلب محلك. هنراجعه ونتواصل معاك على الواتساب.";BAD=false;load()})}
+function signup(){const s=shopOk(),e=NS1?NS1.e:V("se"),p=NS1?NS1.p:document.getElementById("sp").value;if(!s)return;if(!e||p.length<6){say("اكتب الإيميل، والباسورد 6 حروف على الأقل.",true);return}
   say("جاري إنشاء الحساب...");
   authCall("signup",{email:e,password:p}).then(d=>{
     if(d.access_token)return afterSignup(d,s);
@@ -558,22 +594,29 @@ function readS(){
   s.theme_color=/^#[0-9a-f]{6}$/i.test(TH)?TH:null;
   return s;
 }
-app.addEventListener("input",e=>{const t=e.target;if(t.id=="csq"){CQ=t.value;catRedraw()}});
+app.addEventListener("input",e=>{const t=e.target;if(t.id=="csq"){CQ=t.value;catRedraw()}else if(t.id=="sn"||t.id=="sw")DR[t.id]=t.value});
+app.addEventListener("change",e=>{if(e.target.id=="sb")DR.sb=e.target.value});
 app.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;handle(b)});
 const csh=document.createElement("div");csh.id="csh";document.body.appendChild(csh);csh.addEventListener("input",e=>{if(e.target.id=="csq2"){SQ=e.target.value;const sb=document.getElementById("csb");if(sb)sb.innerHTML=sheetBody()}});
 [document.querySelector(".top"),bn,csh].forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)handle(b)}));
 function handle(b){
   const a=b.dataset.a;MSG="";
-  if(a=="m1"){MODE="login";draw()}else if(a=="m2"){MODE="new";draw()}else if(a=="li")login();else if(a=="su")signup();
+  if(a=="m1"){MODE="login";STEP2=false;draw()}else if(a=="m2"){MODE="new";STEP2=false;draw()}else if(a=="li")login();else if(a=="su")signup();
   else if(a=="re")load();
-  else if(a=="ct"){const i=+b.dataset.i;if(MC.has(i))MC.delete(i);else MC.add(i);catRedraw()}
+  else if(a=="me"){MODE="email";draw()}
+  else if(a=="m0"){MODE="start";draw()}
+  else if(a=="ct"){const i=+b.dataset.i;if(MC.has(i)){MC.delete(i);SUBS.filter(x=>x.category_id==i).forEach(x=>MSUB.delete(x.id))}else MC.add(i);autoDM();catRedraw()}
+  else if(a=="cs"){const i=+b.dataset.i;if(MSUB.has(i))MSUB.delete(i);else MSUB.add(i);catRedraw()}
+  else if(a=="dm"){DMU=1;setDM(b.dataset.v)}
+  else if(a=="bk1"){STEP2=false;draw()}
+  else if(a=="nx"){const e=V("se"),p=(document.getElementById("sp")||{}).value||"";NS1={e:e,p:p};if(!/^\S+@\S+\.\S+$/.test(e)){say("اكتب إيميل صحيح.",true);return}if(p.length<6){say("كلمة المرور 6 حروف على الأقل.",true);return}setRem();MSG="";STEP2=true;draw();window.scrollTo(0,0)}
   else if(a=="fsm"||a=="fsp"){FS=Math.max(1.4,Math.min(3.8,Math.round((FS+(a=="fsp"?.15:-.15))*100)/100));document.documentElement.style.setProperty("--fs",FS);try{localStorage.setItem("fs",FS)}catch(e){}toast("حجم الخط: "+Math.round(FS/2.75*100)+"%")}
   else if(a=="fb"){if(!FB_ON){toast("الدخول بفيسبوك هيتفعّل قريباً 🔜");return}location.href=U+"/auth/v1/authorize?provider=facebook&redirect_to="+encodeURIComponent(location.origin+location.pathname)}
   else if(a=="gg"){location.href=U+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.origin+location.pathname)}
-  else if(a=="cmore"){openSheet()}
+  else if(a=="cmore"){CALL=CALL?0:1;catRedraw()}
   else if(a=="cdone"){closeSheet()}
-  else if(a=="bt"||a=="dm"){document.querySelectorAll('[data-a="'+a+'"]').forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.textContent=(on?"✓ ":"")+x.dataset.t});document.getElementById(a=="bt"?"sb":"sdm").value=b.dataset.v}
+  else if(a=="bt"){document.querySelectorAll('[data-a="'+a+'"]').forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.textContent=(on?"✓ ":"")+x.dataset.t});document.getElementById(a=="bt"?"sb":"sdm").value=b.dataset.v}
   else if(a=="cm"){CS.m=+b.dataset.i;CS.s=-1;CS.o="";catRedraw()}
   else if(a=="cs"){CS.s=+b.dataset.i;catRedraw(CS.s==T[CS.m][2].length)}
   else if(a=="cp"){CS.m=+b.dataset.i;CS.s=+b.dataset.j;CS.o="";const q=document.getElementById("csq");if(q)q.value="";catRes("");catRedraw()}
@@ -640,6 +683,50 @@ app.addEventListener("change",e=>{
   else if(t.dataset.a=="os"){const d=t.closest(".ord"),o=OR.find(x=>x.id==d.dataset.o);api("orders?id=eq."+q(d.dataset.o),"PATCH",{status:t.value}).then(()=>{if(o)o.status=t.value;toast("تم تغيير حالة الطلب")}).catch(x=>{if(x.message!="auth")toast("حصلت مشكلة ("+x.message+")")})}
 });
 app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="lp")login()});
+/* ===== v-L: two-step signup + 37 sections ===== */
+let SUBS=[],MSUB=new Set(),DMU=0,DMV="cart",NS1=null,STEP2=false,DR={};
+const TOP=[1,2,3,4,5,20];
+const DM2={cart:["ببيع منتجات","سلة شراء"],services:["بقدم خدمة","مواعيد وأسعار"],materials:["خامات ومقاسات","حديد ونحاس"],vehicles:["جديد ومستعمل","مركبات وعجل"],wholesale:["مصنع أو جملة","توريد وكميات"],realestate:["عقارات","بيع وإيجار"]};
+function dmOf(i){return i<=12?"cart":i<=15?"materials":i<=19?"wholesale":i<=23?"vehicles":i==30?"realestate":i==32?"wholesale":"services"}
+function setDM(v){DMV=v;document.querySelectorAll('[data-a="dm"]').forEach(x=>x.classList.toggle("on",x.dataset.v==v));const e=document.getElementById("sdm");if(e)e.value=v}
+function autoDM(){if(DMU)return;const f=Array.from(MC)[0];if(f)setDM(dmOf(f))}
+function loadCats(){if(CLD)return;CLD=1;const hd={apikey:K,Authorization:"Bearer "+K},g=t=>fetch(U+"/rest/v1/"+t,{headers:hd}).then(r=>r.json());Promise.all([g("categories?select=id,name,icon,sort,sector_id&active=eq.true&order=sort"),g("sectors?select=id,name,sort&active=eq.true&order=sort").catch(()=>[]),g("subcategories?select=id,category_id,name,sort&active=eq.true&order=sort&limit=1000").catch(()=>[])]).then(r=>{CATS=Array.isArray(r[0])?r[0]:[];SECS=Array.isArray(r[1])?r[1]:[];SUBS=Array.isArray(r[2])?r[2]:[];catRedraw()}).catch(()=>{CLD=0;CATS=[];catRedraw()})}
+const ccn=(c,on)=>`<button type="button" class="ch cc${on?" on":""}" data-a="ct" data-i="${c.id}">${esc(c.name)}${on?" ✓":""}</button>`;
+function catBox(){if(!CATS){loadCats();return '<p class="mu">جاري تحميل الأقسام...</p>'}
+  const k=nzr(CQ).split(/\s+/).filter(Boolean),hit=c=>{const n=nzr(c.name);return k.every(w=>n.indexOf(w)>-1||SUBS.some(s=>s.category_id==c.id&&nzr(s.name).indexOf(w)>-1))};
+  const list=k.length?CATS.filter(hit):TOP.map(i=>CATS.find(c=>c.id==i)).filter(Boolean);
+  let h='<div class="g3">'+list.map(c=>ccn(c,MC.has(c.id))).join("")+'</div>';
+  if(k.length&&!list.length)h+='<p class="mu">مفيش نتيجة بالاسم ده.</p>';
+  if(!k.length)h+=`<button type="button" class="tgl" data-a="cmore">${CALL?"إخفاء باقي الأقسام ⌃":"عرض كل الأقسام ("+CATS.length+") ⌄"}</button>`;
+  CATS.filter(c=>MC.has(c.id)).forEach(c=>{const ss=SUBS.filter(s=>s.category_id==c.id);if(ss.length)h+=`<div class="subp"><b>أنشطة ${esc(c.name)}:</b><div class="cs">${ss.map(s=>{const on=MSUB.has(s.id);return `<button type="button" class="ch sm2${on?" on":""}" data-a="cs" data-i="${s.id}">${esc(s.name)}${on?" ✓":""}</button>`}).join("")}</div></div>`});
+  if(CALL&&!k.length)h+='<div class="allb">'+(SECS.length?SECS:[{id:null,name:"الأقسام"}]).map(sc=>{const L=CATS.filter(c=>(sc.id===null||c.sector_id==sc.id)&&TOP.indexOf(c.id)<0);return L.length?`<h4 class="sh4">${esc(sc.name)}:</h4><div class="g3">${L.map(c=>ccn(c,MC.has(c.id))).join("")}</div>`:""}).join("")+'</div>';
+  return h}
+function catPicker(){return `<div id="catpk"><input id="csq" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔍 دوّر على نشاطك (خضار، حديد، موتوسيكل)..." value="${esc(CQ)}"><div id="catbox">${catBox()}</div></div>`}
+function saveCats(id){const ids=Array.from(MC),sb=Array.from(MSUB);return api("shop_categories?shop_id=eq."+q(id),"DELETE").then(()=>ids.length?api("shop_categories","POST",ids.map(c=>({shop_id:id,category_id:c}))):null).then(()=>api("shop_subcategories?shop_id=eq."+q(id),"DELETE")).then(()=>sb.length?api("shop_subcategories","POST",sb.map(c=>({shop_id:id,subcategory_id:c}))):null)}
+const SEGH=()=>`<div class="seg"><button class="${MODE=="login"?"on":""}" data-a="m1">دخول</button><button class="${MODE=="new"?"on":""}" data-a="m2">حساب جديد</button></div>`;
+const GSV=`<svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 010-9.4l-7.9-6.1a24 24 0 000 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>`,FSV=`<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg>`;
+function provBtns(){return `<button type="button" class="pv g1" data-a="gg"><span class="ch2">‹</span><span class="tx">متابعة باستخدام Google</span><span class="dv"></span><span class="lg">${GSV}</span></button><button type="button" class="pv f1" data-a="fb"><span class="ch2">‹</span><span class="tx">متابعة باستخدام Facebook</span><span class="dv"></span><span class="lg">${FSV}</span></button>`}
+function startScreen(){return `<div class="st"><svg viewBox="0 0 190 130" width="190" class="ill" aria-hidden="true"><ellipse cx="95" cy="100" rx="90" ry="26" fill="#E4EEDC"/><path d="M42 52h100v62H42z" fill="#fff" stroke="#0C5B2E" stroke-width="5"/><path d="M50 20h84l14 32H36z" fill="#0C5B2E"/><path d="M50 20h17l-5 32H36z" fill="#F5C518"/><path d="M84 20h17l1 32H80z" fill="#F5C518"/><path d="M118 20h16l14 32h-26z" fill="#F5C518"/><rect x="54" y="66" width="34" height="28" fill="#BFE3DD" stroke="#0C5B2E" stroke-width="4"/><rect x="100" y="66" width="30" height="48" fill="#BFE3DD" stroke="#0C5B2E" stroke-width="4"/><circle cx="142" cy="104" r="18" fill="#0C5B2E"/><path d="M142 95v18M133 104h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g stroke="#F5C518" stroke-width="4" stroke-linecap="round"><path d="M150 20l-8 10"/><path d="M164 38l-12 5"/><path d="M168 58l-12 0"/></g></svg><h1>أضف نشاطك التجاري الآن</h1><p class="sub">اختر ما تريد القيام به على سوق العاشر</p>
+  <div class="cardx"><div class="hd"><span class="ic">📝</span><div><h3>تسجيل نشاط تجاري جديد</h3><p>لإضافة نشاطك لأول مرة</p></div></div><button type="button" class="go" data-a="m2">ابدأ الآن ←</button></div>
+  <div class="cardx"><div class="hd"><span class="ic">👤</span><div><h3>دخول إلى حساب نشاطك</h3><p>لديك حساب بالفعل؟ ادخل إلى نشاطك</p></div></div><button type="button" class="go" data-a="m1">متابعة ←</button></div>
+  <div class="inf"><span class="ii">i</span><span>بعد المتابعة سيتم التحقق من حسابك ثم الانتقال لإدارة نشاطك التجاري</span></div>
+  <p class="mu" style="font-size:.65rem;opacity:.6">نسخة M</p></div>`}
+function provScreen(nw){return `<div class="st">${nw?`<svg viewBox="0 0 190 130" width="190" class="ill" aria-hidden="true"><ellipse cx="95" cy="82" rx="92" ry="34" fill="#E4EEDC"/><circle cx="78" cy="38" r="24" fill="#1B7B43"/><path d="M30 112c0-28 20-42 48-42s48 14 48 42z" fill="#1B7B43"/><circle cx="126" cy="99" r="24" fill="#0C5B2E" stroke="#FAF5E4" stroke-width="4"/><path d="M126 88v22M115 99h22" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g stroke="#F5C518" stroke-width="4" stroke-linecap="round"><path d="M150 20l-8 10"/><path d="M164 38l-12 5"/><path d="M168 58l-12 0"/></g></svg><h1>تسجيل نشاط تجاري جديد</h1>`:`<svg viewBox="0 0 190 130" width="190" class="ill" aria-hidden="true"><ellipse cx="95" cy="82" rx="92" ry="34" fill="#E4EEDC"/><circle cx="78" cy="38" r="24" fill="#1B7B43"/><path d="M30 112c0-28 20-42 48-42s48 14 48 42z" fill="#1B7B43"/><circle cx="126" cy="99" r="24" fill="#0C5B2E" stroke="#FAF5E4" stroke-width="4"/><path d="M114 99h22M128 89l10 10-10 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#F5C518" stroke-width="4" stroke-linecap="round"><path d="M150 20l-8 10"/><path d="M164 38l-12 5"/><path d="M168 58l-12 0"/></g></svg><h1>دخول إلى حساب نشاطك</h1>`}<p class="sub">تابع باستخدام حسابك المفضل</p>${provBtns()}
+  <div class="inf"><span class="ii">i</span><span>${nw?"بعد المتابعة سيتم التحقق من حسابك ثم الانتقال لإضافة بيانات نشاطك التجاري":"بالاستمرار، سيتم التحقق من حسابك ثم نقلك إلى لوحة نشاطك"}</span></div>
+  ${nw?"":'<p style="margin:.2rem 0"><button type="button" class="lnk" data-a="me">الدخول بالإيميل</button></p>'}
+  <a class="bkl" href="index.html">← رجوع للسوق</a><p class="mu" style="font-size:.65rem;opacity:.6">نسخة M</p></div>`}
+function emailScreen(){return `<div class="st"><h1 style="font-size:1.6rem">الدخول بالإيميل</h1><div class="box" style="text-align:right"><label>الإيميل</label><input id="le" type="email" autocomplete="username"><label>الباسورد</label><input id="lp" type="password" autocomplete="current-password"><label class="rm"><input type="checkbox" id="rem"> تذكّرني على الجهاز ده</label><button class="w" data-a="li">دخول</button></div><p><button type="button" class="lnk" data-a="m1">← رجوع لخيارات الدخول</button></p></div>`}
+function authScreen(){return MODE=="start"?startScreen():MODE=="new"?provScreen(1):MODE=="email"?emailScreen():provScreen(0)}
+function step2(){const d=DR;return `<main class="s2"><div class="box"><h3>بيانات محلك</h3><p class="mu" style="margin:0 0 .3rem">${A?"حسابك جاهز. ":""}كمّل بيانات المحل وابعت الطلب.</p>
+  <label>نوع نشاطك</label><select id="sb">${Object.keys(BT).map(k=>`<option value="${k}"${(d.sb||"store")==k?" selected":""}>${BT[k]}</option>`).join("")}</select>
+  <label>اسم المحل</label><input id="sn" maxlength="80" value="${esc(d.sn||"")}">
+  <label>الأنشطة والأقسام (تقدر تختار أكتر من نشاط)</label>${catPicker()}
+  <label>اختر طريقة عرض صفحتك</label><input type="hidden" id="sdm" value="${DMV}"><div class="dmg">${Object.keys(DM2).map(k=>`<button type="button" class="dmc${DMV==k?" on":""}" data-a="dm" data-v="${k}"><b>${DM2[k][0]}</b><small>${DM2[k][1]}</small></button>`).join("")}</div>
+  <label>رقم الواتساب</label><div class="wa"><input id="sw" inputmode="tel" placeholder="01xxxxxxxxx" value="${esc(d.sw||"")}"><span class="wi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2z"/><path fill="#fff" d="M17 14.4c-.3-.1-1.7-.8-1.9-.9s-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a6.8 6.8 0 01-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.4 0-.5l-.9-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c0-.1-.2-.2-.5-.3z"/></svg></span></div>
+  <p class="note bad" id="fe" hidden></p>
+  <button class="w" data-a="${A?"ns":"su"}">إرسال طلب المحل</button>${A?"":'<p style="text-align:center;margin:.3rem 0 0"><button type="button" class="lnk" data-a="bk1">← تعديل الإيميل أو كلمة المرور</button></p>'}
+  <p class="mu" style="text-align:center;font-size:.65rem;opacity:.6">نسخة M</p></div></main>`}
+
 (function(){const h=location.hash||"";const ok=h.indexOf("#access_token=")===0,er=h.indexOf("#error")===0;if(ok){const p=new URLSearchParams(h.slice(1));if(p.get("access_token")){A={t:p.get("access_token"),r:p.get("refresh_token")};REM=true;try{localStorage.setItem("mt_rem","1")}catch(e){}save();MSG=""}}else if(er){MSG="تعذّر الدخول بجوجل. جرّب تاني.";BAD=true}if(ok||er){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}})();
 if(A)load();else draw();
 </script>
